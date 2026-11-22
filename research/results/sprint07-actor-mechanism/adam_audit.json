@@ -1,0 +1,3522 @@
+{
+  "identity": {
+    "revision": {
+      "git_head": "ad71ecd2fc325f4b59e88ac83be5cc6479de5dd7",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "script_sha256": "a87433f5e9936c0718d80fa8030a7d5906b2dee12de1de58a7c9a60ab2547ff7",
+    "plan_sha256": "daf991ca72c6f81ab5cfaf1116525961c0bebfaecbab3e5ada119ebcdf899f79",
+    "live_sha256": "7cfccfac42848d0dcd4047a90b9e0283e81f42b522ed3aced28399de7bc354a5",
+    "cases": [
+      "sticky",
+      "actions"
+    ],
+    "seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "repeats": [
+      0,
+      1,
+      2
+    ]
+  },
+  "rows": [
+    {
+      "seed": 200,
+      "repeat": 0,
+      "condition": "sticky",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "snapshot_sha256": "faeac9b349f54b5eefcff6fe3ea4a25f86afc3558cb9213e56ac38141adf7a36",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "2a97fa9dc148e29639854ca1d5b88971d4b942a0f56ee298b51037d7c1f4ef34",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 200,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "81a95e7fc8e44c58c15e68faad546d9563a9b07dbf3dd044e3ad0ce745615ea1",
+        "51d00ca8d2fdc59b8a980693cf304750d7933d1cf187daa9b5a30ffa927345f0"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2167780071,
+          "policy": 1220334855
+        },
+        "evaluation": {
+          "environment": 3567803231,
+          "policy": 4023867464
+        }
+      },
+      "order_seed": 3981499128,
+      "results": {
+        "keep": {
+          "gain": 1.4600344002246857e-05,
+          "norm": 0.0016845647478476167,
+          "clip_fraction": 0.0,
+          "step_sha256": "1e70127603c9b8f39853cacd24a0583e5a62e9795492e6754849006d3209a21c"
+        },
+        "reset": {
+          "gain": -9.795743972063065e-05,
+          "norm": 0.006712248548865318,
+          "clip_fraction": 0.0,
+          "step_sha256": "39882a4afa66d866f85b9d3617342864a850494a510490955d409025f883b360"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.3001802861690521,
+        "momentum_cosine": -0.1539754569530487
+      },
+      "batches": [
+        "2e0d64765943bfced5e82ed5d73ba75a818f665cd91192ef7c6865cc9265c8d3",
+        "eb25b490659062a501a2d0e1a8858d9cb47a6aecb9ee21459a43f9a9b90082bc"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "condition": "sticky",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "snapshot_sha256": "faeac9b349f54b5eefcff6fe3ea4a25f86afc3558cb9213e56ac38141adf7a36",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "597ac3f71ab253f50b057db71d6ce80c56cdc70602a1d3cd54c569b063e03137",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 200,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "81a95e7fc8e44c58c15e68faad546d9563a9b07dbf3dd044e3ad0ce745615ea1",
+        "51d00ca8d2fdc59b8a980693cf304750d7933d1cf187daa9b5a30ffa927345f0"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 3732114614,
+          "policy": 26048413
+        },
+        "evaluation": {
+          "environment": 3381523039,
+          "policy": 656965965
+        }
+      },
+      "order_seed": 234489246,
+      "results": {
+        "keep": {
+          "gain": 2.875225618481636e-05,
+          "norm": 0.001750524970702827,
+          "clip_fraction": 0.0,
+          "step_sha256": "ac66fdcedadd4ed1237e6e4192fc5a900e9029bd10f96a6f0ee46b57c280394c"
+        },
+        "reset": {
+          "gain": -1.1949101462960243e-05,
+          "norm": 0.006700347643345594,
+          "clip_fraction": 0.0,
+          "step_sha256": "32e00ca240009b5187504033fa9d84c672eb33f1230a7954c1bc2d3c63741dfa"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.2741033434867859,
+        "momentum_cosine": -0.12069106847047806
+      },
+      "batches": [
+        "6f38a56bb9cbb87598f47834a78d090f1fff41c383d2a737b7acbecf18caa5c5",
+        "46c6555f77e4350d6bab7bea1ff69ad599519a5722b70e4f7b2c59112b7d342d"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 2,
+      "condition": "sticky",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "snapshot_sha256": "faeac9b349f54b5eefcff6fe3ea4a25f86afc3558cb9213e56ac38141adf7a36",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "3648aac221eed3172ae040c9962d71e3ac585c0a58add1ae32c8a38f622ef2e6",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 200,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "81a95e7fc8e44c58c15e68faad546d9563a9b07dbf3dd044e3ad0ce745615ea1",
+        "51d00ca8d2fdc59b8a980693cf304750d7933d1cf187daa9b5a30ffa927345f0"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1452132413,
+          "policy": 315261312
+        },
+        "evaluation": {
+          "environment": 3297438029,
+          "policy": 1723676762
+        }
+      },
+      "order_seed": 3129016541,
+      "results": {
+        "keep": {
+          "gain": -1.337006688117981e-05,
+          "norm": 0.0018443496664986014,
+          "clip_fraction": 0.0,
+          "step_sha256": "8cb70f60132b089131467f4c5a5e69e619746f04e9345e3806f18c58eaeb9a01"
+        },
+        "reset": {
+          "gain": -5.466211587190628e-05,
+          "norm": 0.006748580373823643,
+          "clip_fraction": 0.0,
+          "step_sha256": "b8f93502db53f60f392353a41823b165ce057c41d1cbbc17fa2807bff3f78375"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.31910380721092224,
+        "momentum_cosine": -0.05482718348503113
+      },
+      "batches": [
+        "0ee9d2f0b8f339b3bb5e6307353f3226da5020e803df7cf8eebe9d1ff848cec5",
+        "796598997ef3ecb84f19ea2fb1634e83cdf8c01e9ab24e37908fd200316fa4c3"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 0,
+      "condition": "actions",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "snapshot_sha256": "faeac9b349f54b5eefcff6fe3ea4a25f86afc3558cb9213e56ac38141adf7a36",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "d36a5feeb6076baeeb490b8cf429b59fd689f5f66de75d82874a4333cc2080f5",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 200,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            2,
+            3,
+            0,
+            4,
+            5,
+            1
+          ]
+        }
+      },
+      "config_sha256": [
+        "2bb7a7b9a5a3b2b82f17610107aec943ceb297957c070bbe992020166666e46b",
+        "4adc7b317c89be01c1c87a7d2b7c972c6b94702dc2bf3dde39168d082040a80d"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2167780071,
+          "policy": 1220334855
+        },
+        "evaluation": {
+          "environment": 3567803231,
+          "policy": 4023867464
+        }
+      },
+      "order_seed": 3981499128,
+      "results": {
+        "keep": {
+          "gain": 1.9334256649017334e-06,
+          "norm": 0.0016656526131555438,
+          "clip_fraction": 0.0,
+          "step_sha256": "055ae888ec9a6dbb153b5b992b4b29aef48f2893a7c67d1658ddb99b10bb4406"
+        },
+        "reset": {
+          "gain": -0.0001527750864624977,
+          "norm": 0.006609470117837191,
+          "clip_fraction": 0.0,
+          "step_sha256": "77b2d05177740f7c30b4bdfeaf9619acf79021052eaf748f3b0d4d36a7027653"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.15356089174747467,
+        "momentum_cosine": -0.36271196603775024
+      },
+      "batches": [
+        "575bd4bbb85b0051f65118acfdf5289dfa4fe07bc8983bf2f8387f2e8558eca1",
+        "249bd2ac69d7ef339a8528c00f3b8dbdbd4aba3635e6132b984605cdbc2875a8"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "condition": "actions",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "snapshot_sha256": "faeac9b349f54b5eefcff6fe3ea4a25f86afc3558cb9213e56ac38141adf7a36",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "d01cd240938579572cd21e7532b4c9d378292c38f360133f41f03f93f589c9bd",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 200,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            2,
+            3,
+            0,
+            4,
+            5,
+            1
+          ]
+        }
+      },
+      "config_sha256": [
+        "2bb7a7b9a5a3b2b82f17610107aec943ceb297957c070bbe992020166666e46b",
+        "4adc7b317c89be01c1c87a7d2b7c972c6b94702dc2bf3dde39168d082040a80d"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 3732114614,
+          "policy": 26048413
+        },
+        "evaluation": {
+          "environment": 3381523039,
+          "policy": 656965965
+        }
+      },
+      "order_seed": 234489246,
+      "results": {
+        "keep": {
+          "gain": 6.566732190549374e-05,
+          "norm": 0.0017814277671277523,
+          "clip_fraction": 0.0,
+          "step_sha256": "c663810bc358587242afe4b3e23a93a7148d0faae6909cd50ae99b28685f30d7"
+        },
+        "reset": {
+          "gain": 0.0001804823987185955,
+          "norm": 0.006609675474464893,
+          "clip_fraction": 0.0,
+          "step_sha256": "b0d18f8b214127c9f5dcae6cd7e4be2ca264806536e98c64fe5fa3760607d7b6"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.2221062332391739,
+        "momentum_cosine": 0.01627671718597412
+      },
+      "batches": [
+        "d5b7f983d31b203328072ebceba031c420ed89bcac88a5360062192dd470378c",
+        "d90a45a5398b4fcc8d791f7eb4a0d7b77ec01c9a01c5416fb9865496e083c575"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 2,
+      "condition": "actions",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "snapshot_sha256": "faeac9b349f54b5eefcff6fe3ea4a25f86afc3558cb9213e56ac38141adf7a36",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "6ceb9fed2599a23f6555f11d512099c13423928579ae08b88e10d8d87f864504",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 200,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            2,
+            3,
+            0,
+            4,
+            5,
+            1
+          ]
+        }
+      },
+      "config_sha256": [
+        "2bb7a7b9a5a3b2b82f17610107aec943ceb297957c070bbe992020166666e46b",
+        "4adc7b317c89be01c1c87a7d2b7c972c6b94702dc2bf3dde39168d082040a80d"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1452132413,
+          "policy": 315261312
+        },
+        "evaluation": {
+          "environment": 3297438029,
+          "policy": 1723676762
+        }
+      },
+      "order_seed": 3129016541,
+      "results": {
+        "keep": {
+          "gain": 2.2990629076957703e-05,
+          "norm": 0.0018987073563039303,
+          "clip_fraction": 0.0,
+          "step_sha256": "a009c248f5e90ae1d0dc9c6526c5ab6b16caccb20cd1374f7ee63367998e45a8"
+        },
+        "reset": {
+          "gain": -4.106201231479645e-05,
+          "norm": 0.006602784618735313,
+          "clip_fraction": 0.0,
+          "step_sha256": "6e7fffc6a56f40f40bac8e8f1d619809e979974e4339c2e602f14c8fe6966609"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.2866267263889313,
+        "momentum_cosine": 0.15025779604911804
+      },
+      "batches": [
+        "3ebd24060ec073cbabd78c4b8aae9550b241c65a3fa7cd83e2373acd0463d128",
+        "0f7426e08591e87442fb67f8e440ab2f368005cadfcf0204b1a9b05425f35479"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "condition": "sticky",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "snapshot_sha256": "1bc112c4bb0c80e33e40d442a007997c9e503ccf8f9a5d0d7cba0145b9e275d3",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "42c94cba9468dcba8afda7df42e4822646f17fff40b759a08887aea90577034b",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 201,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "1a68af1f552b9609039aa295d087eec2ce85e8d72ae81a4fd39d07a269ddb1d5",
+        "f06c68ebd2b212edb96d6fba26fdf6145c8637093582e698ac671fb40f23d85f"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2901928310,
+          "policy": 2159300854
+        },
+        "evaluation": {
+          "environment": 3623740576,
+          "policy": 4279647946
+        }
+      },
+      "order_seed": 4010705289,
+      "results": {
+        "keep": {
+          "gain": 7.20042735338211e-05,
+          "norm": 0.0018068302888423204,
+          "clip_fraction": 0.0,
+          "step_sha256": "580c36b7ff18f80a4a127a4e4af379d56924bdfb3ce06ae3a641f0ed48759478"
+        },
+        "reset": {
+          "gain": 0.00011650100350379944,
+          "norm": 0.005707780830562115,
+          "clip_fraction": 0.0,
+          "step_sha256": "15940b76f0406c3c319876022b570a4347a9acb07b186b1bcbd96e18d6a99422"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.2892102003097534,
+        "momentum_cosine": 0.6142472624778748
+      },
+      "batches": [
+        "a8f80dd8c1d0785ea61537b83a40a7943c6f4fe3a1c528ffab6dbfeb23a18d28",
+        "f8800aaaa121a0bcd5916751f4c408b1a3304b82b2c1187dd03bb859f15ef26e"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "condition": "sticky",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "snapshot_sha256": "1bc112c4bb0c80e33e40d442a007997c9e503ccf8f9a5d0d7cba0145b9e275d3",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "fa16c802a6de64727c9d8bf0845f78a7b364ab3f2006be442ed4d67337a2aeaa",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 201,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "1a68af1f552b9609039aa295d087eec2ce85e8d72ae81a4fd39d07a269ddb1d5",
+        "f06c68ebd2b212edb96d6fba26fdf6145c8637093582e698ac671fb40f23d85f"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1379167579,
+          "policy": 3135258882
+        },
+        "evaluation": {
+          "environment": 2944852840,
+          "policy": 3633864553
+        }
+      },
+      "order_seed": 2786403205,
+      "results": {
+        "keep": {
+          "gain": -4.8197805881500244e-05,
+          "norm": 0.0016483102226629853,
+          "clip_fraction": 0.0,
+          "step_sha256": "7fe7d7c59ad44dcac8e877148edf63256a7d30984b37ad3fcf789c728834fe9d"
+        },
+        "reset": {
+          "gain": -9.268242865800858e-05,
+          "norm": 0.005706272553652525,
+          "clip_fraction": 0.0,
+          "step_sha256": "8c8f2fd8e9271c75f887d4dd263811dc72b647d956f9d554fcd7b7d3f3b72f4c"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.2900867164134979,
+        "momentum_cosine": 0.11389957368373871
+      },
+      "batches": [
+        "d070198139b021158adaa9524230fe308e1ed38b5d437da3e54c50b898f9df7e",
+        "69fac5c4a89b45e4719b2b7ed69dc6cee6b87268b588c6cf372cb88526c7124e"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 2,
+      "condition": "sticky",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "snapshot_sha256": "1bc112c4bb0c80e33e40d442a007997c9e503ccf8f9a5d0d7cba0145b9e275d3",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "c4c42b61c95c0818fc8093f53fa0c72ebfb0a8a4ff07b4c2369792ad149c1aa1",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 201,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "1a68af1f552b9609039aa295d087eec2ce85e8d72ae81a4fd39d07a269ddb1d5",
+        "f06c68ebd2b212edb96d6fba26fdf6145c8637093582e698ac671fb40f23d85f"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1100091130,
+          "policy": 3576397458
+        },
+        "evaluation": {
+          "environment": 327498274,
+          "policy": 3833661490
+        }
+      },
+      "order_seed": 2784313308,
+      "results": {
+        "keep": {
+          "gain": 6.581947673112154e-05,
+          "norm": 0.0014401142252609134,
+          "clip_fraction": 0.0,
+          "step_sha256": "adc312362ab5cc753345cd1bdb16ca02bc83890b890988325e887b4359cad09e"
+        },
+        "reset": {
+          "gain": -7.263896986842155e-05,
+          "norm": 0.005710608791559935,
+          "clip_fraction": 0.0,
+          "step_sha256": "81af52ea6b44cc0175b90ffaf57a50282b273a9da53f56757a8eb6f99675d1f5"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.3393821120262146,
+        "momentum_cosine": -0.1311378926038742
+      },
+      "batches": [
+        "aa75ac8f08db20771eb39d24766a07bc6a2fa0140052fd88ac87772211c5812a",
+        "085dbf0ef175181818804c651e088ec87fb5a3c0f1ba31113def6260259ea23b"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "condition": "actions",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "snapshot_sha256": "1bc112c4bb0c80e33e40d442a007997c9e503ccf8f9a5d0d7cba0145b9e275d3",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "227eda9ac95efd2b989c1df9a019cd94c86d2e44654e020b9b035cda3baf8ccc",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 201,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            4,
+            3,
+            1,
+            5,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "7b33d2398ca50f8f7e2400c314d32767e4a96e8cc642f229e031483aa41374e0",
+        "139de320f2e1b5c1d20a08aff3cf561346aefedd7440e6bf7ba4ecfd2049c997"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2901928310,
+          "policy": 2159300854
+        },
+        "evaluation": {
+          "environment": 3623740576,
+          "policy": 4279647946
+        }
+      },
+      "order_seed": 4010705289,
+      "results": {
+        "keep": {
+          "gain": 7.88150355219841e-05,
+          "norm": 0.0016380985034629703,
+          "clip_fraction": 0.0,
+          "step_sha256": "69aa5e266b00a88f9526f28eb0bc0fdfbd2a4fb73d55b00644afd34fba5199f3"
+        },
+        "reset": {
+          "gain": 0.00047817453742027283,
+          "norm": 0.005579907912760973,
+          "clip_fraction": 0.0,
+          "step_sha256": "a12419d84b62ebf01639b1c6c5a4ee4c421b381d6f36242a112882ad5f755f12"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.3597414791584015,
+        "momentum_cosine": -0.08453444391489029
+      },
+      "batches": [
+        "9bb1b909bc572d9afe4b77179e5d53467c3457a59b43de9df2c3fb058a87534c",
+        "77334fb87d1f053d6559cd7bde90a65282371e551a4ba6db4e96c276ea445114"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "condition": "actions",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "snapshot_sha256": "1bc112c4bb0c80e33e40d442a007997c9e503ccf8f9a5d0d7cba0145b9e275d3",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "842357b2128e7f116111f5cb74c332f9859427d45b663696f6eb28a58076ff5f",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 201,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            4,
+            3,
+            1,
+            5,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "7b33d2398ca50f8f7e2400c314d32767e4a96e8cc642f229e031483aa41374e0",
+        "139de320f2e1b5c1d20a08aff3cf561346aefedd7440e6bf7ba4ecfd2049c997"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1379167579,
+          "policy": 3135258882
+        },
+        "evaluation": {
+          "environment": 2944852840,
+          "policy": 3633864553
+        }
+      },
+      "order_seed": 2786403205,
+      "results": {
+        "keep": {
+          "gain": -3.399606794118881e-05,
+          "norm": 0.0016494359588250518,
+          "clip_fraction": 0.0,
+          "step_sha256": "8b4fabbccf54c9b1c8a90172c8dceacd6f9ce83729f8cbc895d990b3ad799dae"
+        },
+        "reset": {
+          "gain": 7.709674537181854e-05,
+          "norm": 0.005576643627136946,
+          "clip_fraction": 0.0,
+          "step_sha256": "1b2c4dcf3b471fa623a3460f54d123547bcef65b27b8a2f354fb8d838d6f8342"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.4564817249774933,
+        "momentum_cosine": -0.07264560461044312
+      },
+      "batches": [
+        "ddcf10de998a48356e2f70aeba7894b1999cc6ec82c5e7040b90040b2ec9fcd4",
+        "466ee80998a027f96f8b21ef68fa8cb8628b4657c677444a3cf3c5c50291e026"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 2,
+      "condition": "actions",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "snapshot_sha256": "1bc112c4bb0c80e33e40d442a007997c9e503ccf8f9a5d0d7cba0145b9e275d3",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "a57885291453ceb7bd3ce27687aff767a4747c909e40b0f6cdded540c7b893ac",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 201,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            4,
+            3,
+            1,
+            5,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "7b33d2398ca50f8f7e2400c314d32767e4a96e8cc642f229e031483aa41374e0",
+        "139de320f2e1b5c1d20a08aff3cf561346aefedd7440e6bf7ba4ecfd2049c997"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1100091130,
+          "policy": 3576397458
+        },
+        "evaluation": {
+          "environment": 327498274,
+          "policy": 3833661490
+        }
+      },
+      "order_seed": 2784313308,
+      "results": {
+        "keep": {
+          "gain": -1.2014992535114288e-05,
+          "norm": 0.0013878995086997747,
+          "clip_fraction": 0.0,
+          "step_sha256": "7bd7638a8351591189c7ae237df2453b9ed01417406a387c47b23d0951d6d3a7"
+        },
+        "reset": {
+          "gain": 0.0002435147762298584,
+          "norm": 0.005574471782892942,
+          "clip_fraction": 0.0,
+          "step_sha256": "b75ebc316583f92f7c8f24febd82bab8eb31df3a56e464481915b0d90c7594d8"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.1662621796131134,
+        "momentum_cosine": -0.6123196482658386
+      },
+      "batches": [
+        "195f9004a9adf74a3769cfd557f15e03225e855532a903c02a83a6d97a74e621",
+        "34c78a7b262895a312c3df43f892154d876d0fc551d7cb3cd0e5f2634efd9880"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "condition": "sticky",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "snapshot_sha256": "69ffac47f9ae1b225fb50bed63b3938d0d4486ea0edbca3897ef8dc75586646d",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "1ae8fb7a26aec1573535097185a4b2c08bea8bee18e978a29102df53d9419fbb",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 202,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "2485c5117d82fe2e5f37ac44bd2300e249be43bf44a2bdba6228e0b3e8325b66",
+        "dfe9ca5b44616ceac4ee5fb01d924af3d27ef9f0c4344cdc297966e574427518"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 576024760,
+          "policy": 2052442907
+        },
+        "evaluation": {
+          "environment": 2339084796,
+          "policy": 3824929690
+        }
+      },
+      "order_seed": 3379914938,
+      "results": {
+        "keep": {
+          "gain": 1.2665987014770508e-07,
+          "norm": 0.0020474493503570557,
+          "clip_fraction": 0.0,
+          "step_sha256": "041268c5ae086b4027201d7b191ecafaae7e76f05c854a7ecf2a3315e6fb68f9"
+        },
+        "reset": {
+          "gain": -2.8992071747779846e-05,
+          "norm": 0.006239939481019974,
+          "clip_fraction": 0.0,
+          "step_sha256": "fdfdeb20eb89442ae3422cf7729b3e2aca200198308bccaa371769d28deb04c7"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.4335435926914215,
+        "momentum_cosine": 0.2312028408050537
+      },
+      "batches": [
+        "bc5bfa01cc401fa51fb4b74fac16d946da3b1e9d3376ad4b1246bcf6b548157e",
+        "1fa745f028c737b63f7d547af509c2490ecb496ed09eb39dc23202517f10be37"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "condition": "sticky",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "snapshot_sha256": "69ffac47f9ae1b225fb50bed63b3938d0d4486ea0edbca3897ef8dc75586646d",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "8206bf02a5f3151318b9827497c2437b3e7a949eda894bb32284f050197648c0",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 202,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "2485c5117d82fe2e5f37ac44bd2300e249be43bf44a2bdba6228e0b3e8325b66",
+        "dfe9ca5b44616ceac4ee5fb01d924af3d27ef9f0c4344cdc297966e574427518"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2060538115,
+          "policy": 1509137307
+        },
+        "evaluation": {
+          "environment": 2523219744,
+          "policy": 1359873252
+        }
+      },
+      "order_seed": 2401229090,
+      "results": {
+        "keep": {
+          "gain": 6.231851875782013e-05,
+          "norm": 0.0020113661885261536,
+          "clip_fraction": 0.0,
+          "step_sha256": "c6b351bd2e00c5946743969acac2e58e9b2436cd132cec73c3846c4e4321cb48"
+        },
+        "reset": {
+          "gain": 2.9772520065307617e-05,
+          "norm": 0.006238673347979784,
+          "clip_fraction": 0.0,
+          "step_sha256": "142c38326accd5619fd954a70558bbeccb41204290e141fd2f06db9908fb21cf"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.41302886605262756,
+        "momentum_cosine": 0.2840900123119354
+      },
+      "batches": [
+        "d9d9a5daffdb45420d698f956e924ef91ecaa0cc62f510ba9af2fc50cb7edd28",
+        "4c5e6f3a3e0e2acec921ed3548146c97335e8486533fb604a9b43a03251fed1c"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 2,
+      "condition": "sticky",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "snapshot_sha256": "69ffac47f9ae1b225fb50bed63b3938d0d4486ea0edbca3897ef8dc75586646d",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "c46bdced1a070a18e37c25e1e7928cde70aab9430c63525db043a0b440321779",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 202,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "2485c5117d82fe2e5f37ac44bd2300e249be43bf44a2bdba6228e0b3e8325b66",
+        "dfe9ca5b44616ceac4ee5fb01d924af3d27ef9f0c4344cdc297966e574427518"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2260792870,
+          "policy": 3713340141
+        },
+        "evaluation": {
+          "environment": 2786658092,
+          "policy": 3468088770
+        }
+      },
+      "order_seed": 2788631059,
+      "results": {
+        "keep": {
+          "gain": -2.3324042558670044e-05,
+          "norm": 0.0021110051311552525,
+          "clip_fraction": 0.0,
+          "step_sha256": "c7e8cc8cb887ad603d414904dcebe1a9a63bb2cda70c1acf89e21a5cdc1abc02"
+        },
+        "reset": {
+          "gain": -7.90860503911972e-05,
+          "norm": 0.006243885029107332,
+          "clip_fraction": 0.0,
+          "step_sha256": "510d219deae23deffbb16af57df56d7bd95a54557d8a72ff4a548fc427cd8853"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.5396600365638733,
+        "momentum_cosine": 0.46722257137298584
+      },
+      "batches": [
+        "aee044eadeb6c6dcad8cd4ac8e60e0c343aa6a192980222a2a1b7f5465cabf68",
+        "e3ae56d47107a5fea12f0a789c2b225e1ea6c6afd303c8fdd3e28af0fb8c8259"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "condition": "actions",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "snapshot_sha256": "69ffac47f9ae1b225fb50bed63b3938d0d4486ea0edbca3897ef8dc75586646d",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "dd2b954d728adf8ec7ca85232ffcc8d083bab44116fd0adfeb7843f0952d1446",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 202,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            3,
+            5,
+            1,
+            4,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "59eeb7a5f75117704843f1f4947c307745eefdfc0f825fbc7adee5ad6a82d2aa",
+        "f52c1bd93ec7ea8e28437082392f76a0e43cb61163b64fa1904e8ee7c000609a"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 576024760,
+          "policy": 2052442907
+        },
+        "evaluation": {
+          "environment": 2339084796,
+          "policy": 3824929690
+        }
+      },
+      "order_seed": 3379914938,
+      "results": {
+        "keep": {
+          "gain": -8.914107456803322e-05,
+          "norm": 0.0016989530995488167,
+          "clip_fraction": 0.0,
+          "step_sha256": "0d43865185b1f0df6af9617b52f8584ef843780ad25d8a43a86746cf7c7d02af"
+        },
+        "reset": {
+          "gain": 0.00034798262640833855,
+          "norm": 0.006208942737430334,
+          "clip_fraction": 0.0,
+          "step_sha256": "19712316dda50ad625887128d43baf7ef81ed971b93900762d67f5b840862ba8"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.28369563817977905,
+        "momentum_cosine": -0.40455907583236694
+      },
+      "batches": [
+        "4465f6e1e1af354ac2b5bfd0a904fdbbee42c7d45112d62efe5a6d48aa91a38f",
+        "d33a1ae3744abc7651a9fc7590d7c2aa074979d7a87fb8661e4b0c6ae34b6620"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "condition": "actions",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "snapshot_sha256": "69ffac47f9ae1b225fb50bed63b3938d0d4486ea0edbca3897ef8dc75586646d",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "34574f39ed8d47e1ef8c450f7c6e9807613f9933e327fc862fd4302bce1f06b3",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 202,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            3,
+            5,
+            1,
+            4,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "59eeb7a5f75117704843f1f4947c307745eefdfc0f825fbc7adee5ad6a82d2aa",
+        "f52c1bd93ec7ea8e28437082392f76a0e43cb61163b64fa1904e8ee7c000609a"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2060538115,
+          "policy": 1509137307
+        },
+        "evaluation": {
+          "environment": 2523219744,
+          "policy": 1359873252
+        }
+      },
+      "order_seed": 2401229090,
+      "results": {
+        "keep": {
+          "gain": 0.00011589890345931053,
+          "norm": 0.0017064617713913321,
+          "clip_fraction": 0.0,
+          "step_sha256": "56df1f379e7c5b836e58089ba99f3a1ee1ac39cfa0770e0cb66d93a6a4a93e5a"
+        },
+        "reset": {
+          "gain": 0.0014489577151834965,
+          "norm": 0.00619752611964941,
+          "clip_fraction": 0.0,
+          "step_sha256": "8b8ffa5be449eb82d089d4a68984e6e0bef5efaab408ee390822a7b2c40b622b"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.821085512638092,
+        "momentum_cosine": -0.21778050065040588
+      },
+      "batches": [
+        "b1a4e5d95b16e983715619f61863c76acd42549ea70b189ff6ab98795490a8e1",
+        "e798534d215866bbe70d8b123e45708a8464a8d738a57d8030bf42b8d52636e1"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 2,
+      "condition": "actions",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "snapshot_sha256": "69ffac47f9ae1b225fb50bed63b3938d0d4486ea0edbca3897ef8dc75586646d",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "f3ecdcc4de7d2f42814475f1d5f8c25691951ce632fe70e71e94b97c1069a8a5",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 202,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            3,
+            5,
+            1,
+            4,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "59eeb7a5f75117704843f1f4947c307745eefdfc0f825fbc7adee5ad6a82d2aa",
+        "f52c1bd93ec7ea8e28437082392f76a0e43cb61163b64fa1904e8ee7c000609a"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2260792870,
+          "policy": 3713340141
+        },
+        "evaluation": {
+          "environment": 2786658092,
+          "policy": 3468088770
+        }
+      },
+      "order_seed": 2788631059,
+      "results": {
+        "keep": {
+          "gain": 0.00010141916573047638,
+          "norm": 0.001664389274083078,
+          "clip_fraction": 0.0,
+          "step_sha256": "747719d46e9b4f6f68bbed879d2b5e2de9a230868c73660b7ca56f0c790d9997"
+        },
+        "reset": {
+          "gain": 0.000998038798570633,
+          "norm": 0.006200402043759823,
+          "clip_fraction": 0.0,
+          "step_sha256": "8fdca06e223d2bad7e8dba7b8d6e83af497ddb850af1d9a7fbb3967a23379217"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.6075952053070068,
+        "momentum_cosine": -0.31981778144836426
+      },
+      "batches": [
+        "8adaed288c1b970b73659ab094ed0ad1d735c8e33d8255e866ac2c6bb4cc1421",
+        "081c8c0deda76014b22934e1bd6d8c0a25307626cf811489bab125386cacc106"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "condition": "sticky",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "snapshot_sha256": "a63dfe5ba303e6169c18522485bf16465059624cbd35a9be78d02b170f3be495",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "1124f5c47cbbbe219a9a44cb6e7826584faef2743e90dfbb64bdd5590896a360",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 203,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "48779547ffc49d42d63eb89e51f3027684b3e2a68a35ff2e7e5f19bdd07b4b2d",
+        "3e3d99e3418c2a45437f3f8d4fe70e993670425d1b74af0d31890a13eec01145"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 3541809373,
+          "policy": 2191033489
+        },
+        "evaluation": {
+          "environment": 2584477764,
+          "policy": 3878021413
+        }
+      },
+      "order_seed": 1258841664,
+      "results": {
+        "keep": {
+          "gain": -5.0203874707221985e-05,
+          "norm": 0.0014913601335138083,
+          "clip_fraction": 0.0,
+          "step_sha256": "cfac2841f6219abbf6243cc1b34a2bd18c4464b86f6b248f534ef601b48f1987"
+        },
+        "reset": {
+          "gain": -0.00019318051636219025,
+          "norm": 0.006184552330523729,
+          "clip_fraction": 0.0,
+          "step_sha256": "ad0bd376b59517aaf3af08cfd776755a0cc20b8528cebf6c846d2c170d6523d7"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.4194652736186981,
+        "momentum_cosine": 0.16384442150592804
+      },
+      "batches": [
+        "f3edd688095213f32f06998db370c6884efc82f89a3c217156c1698ebc281ec9",
+        "bf8263fef058c129963be22ab68afaba3fe4696221333858b3a5d24b76897207"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "condition": "sticky",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "snapshot_sha256": "a63dfe5ba303e6169c18522485bf16465059624cbd35a9be78d02b170f3be495",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "e44b7ce75442ff0c22152e58a52eaca493ab52c5153ff56d279b058120895022",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 203,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "48779547ffc49d42d63eb89e51f3027684b3e2a68a35ff2e7e5f19bdd07b4b2d",
+        "3e3d99e3418c2a45437f3f8d4fe70e993670425d1b74af0d31890a13eec01145"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 477901196,
+          "policy": 3039594317
+        },
+        "evaluation": {
+          "environment": 2103463591,
+          "policy": 2218835687
+        }
+      },
+      "order_seed": 4045396788,
+      "results": {
+        "keep": {
+          "gain": -5.080364644527435e-05,
+          "norm": 0.00156296300701797,
+          "clip_fraction": 0.0,
+          "step_sha256": "ffb7d7b87df40a296d3cdc39a40aefb85705e54631049d41f8df92971a7ffbc3"
+        },
+        "reset": {
+          "gain": -0.00011103600263595581,
+          "norm": 0.0061844633892178535,
+          "clip_fraction": 0.0,
+          "step_sha256": "f9b72fb987fddbc055d718b795e99066103fd06f69ff618341474b626f09e52c"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.5182151794433594,
+        "momentum_cosine": 0.19718948006629944
+      },
+      "batches": [
+        "a3ed79e283b496b7087010b8758a0f828596fe6ca1fe9ab871b75b66e62d2a02",
+        "c95f068a4582feef5101482ef150e44098261ade42a296fc3fe23e922cc24c84"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 2,
+      "condition": "sticky",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "snapshot_sha256": "a63dfe5ba303e6169c18522485bf16465059624cbd35a9be78d02b170f3be495",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "f0f92d8a398722635fd9adb997c6707ba1c798834e5180fc903d9c2d042ae0a4",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 203,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "48779547ffc49d42d63eb89e51f3027684b3e2a68a35ff2e7e5f19bdd07b4b2d",
+        "3e3d99e3418c2a45437f3f8d4fe70e993670425d1b74af0d31890a13eec01145"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 993895468,
+          "policy": 321883413
+        },
+        "evaluation": {
+          "environment": 361305,
+          "policy": 3405203586
+        }
+      },
+      "order_seed": 996335519,
+      "results": {
+        "keep": {
+          "gain": -9.968411177396774e-06,
+          "norm": 0.001512003131210804,
+          "clip_fraction": 0.0,
+          "step_sha256": "91495255b5bc4b26cddfe12a9f92aaf99e426220045e4e07e451782daf890862"
+        },
+        "reset": {
+          "gain": -3.314809873700142e-05,
+          "norm": 0.006213635206222534,
+          "clip_fraction": 0.0,
+          "step_sha256": "7424b4223ce501f4228f4690282bcf14a2b0bc6465ec7d4cc69c04e446cdb227"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.34786662459373474,
+        "momentum_cosine": 0.27947860956192017
+      },
+      "batches": [
+        "37848b1610bac2fbf55f38621518e989dfdab015f6d3b9725e031dfade160821",
+        "dca3106a57d772afd12eb3ebee8a5d14d4ed0c96db97308b8a377837d67fad17"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "condition": "actions",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "snapshot_sha256": "a63dfe5ba303e6169c18522485bf16465059624cbd35a9be78d02b170f3be495",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "a4d97a5efea8d0da5739dc25325c84e499e43a3f147c1531ded97f17807263e9",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 203,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            2,
+            3,
+            4,
+            5,
+            0,
+            1
+          ]
+        }
+      },
+      "config_sha256": [
+        "b6201e2b6d77e543d58fb10234cd7cdab26dfbaf114b00277ecbfc8b06d1972f",
+        "00a1993bbb5f0004e2e763beb197702a742e57f3084ca7591ed0f697357956a9"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 3541809373,
+          "policy": 2191033489
+        },
+        "evaluation": {
+          "environment": 2584477764,
+          "policy": 3878021413
+        }
+      },
+      "order_seed": 1258841664,
+      "results": {
+        "keep": {
+          "gain": 1.3073906302452087e-05,
+          "norm": 0.0012386281741783023,
+          "clip_fraction": 0.0,
+          "step_sha256": "a6e24452da8ac6489832ca7d436584e428d8e076229a0889f7e0370b7ce7bafb"
+        },
+        "reset": {
+          "gain": 0.00231020525097847,
+          "norm": 0.006139551755040884,
+          "clip_fraction": 0.0,
+          "step_sha256": "d509722f4866d9e48865d0223c439e5626f86319bb78cece426f8dd199dee511"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.8694955706596375,
+        "momentum_cosine": -0.4956395924091339
+      },
+      "batches": [
+        "eee5f5f282df0737156a46a33c5637f5abc6938a66ebeeeb1f54b175db24fb35",
+        "cbe2cb0f419794a60232bee5ba4ce278b4499ea5332ad69aa66ffc715c32a933"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "condition": "actions",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "snapshot_sha256": "a63dfe5ba303e6169c18522485bf16465059624cbd35a9be78d02b170f3be495",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "6af0e43df6367c9180b6c02a6004b8fe09ad3df37bd6d7c3c9ab899d24191e2f",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 203,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            2,
+            3,
+            4,
+            5,
+            0,
+            1
+          ]
+        }
+      },
+      "config_sha256": [
+        "b6201e2b6d77e543d58fb10234cd7cdab26dfbaf114b00277ecbfc8b06d1972f",
+        "00a1993bbb5f0004e2e763beb197702a742e57f3084ca7591ed0f697357956a9"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 477901196,
+          "policy": 3039594317
+        },
+        "evaluation": {
+          "environment": 2103463591,
+          "policy": 2218835687
+        }
+      },
+      "order_seed": 4045396788,
+      "results": {
+        "keep": {
+          "gain": 1.175515353679657e-05,
+          "norm": 0.0012136554578319192,
+          "clip_fraction": 0.0,
+          "step_sha256": "a87aadde2fc72508613e809db451d59ff9f64295523f464ff8d5b05829bda401"
+        },
+        "reset": {
+          "gain": 0.0029249126091599464,
+          "norm": 0.0061454931274056435,
+          "clip_fraction": 0.0,
+          "step_sha256": "b8928f18ec1da32c3726e7fcb636848a8623f0367c56f063d90ad6f4489f516a"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.9162367582321167,
+        "momentum_cosine": -0.5432799458503723
+      },
+      "batches": [
+        "07d402a2359299702f4f8fbef3e45f825e168b93e03fb0bac130b8af6b0d717a",
+        "7898b332f45c743f16bd4c71e8ffb14ce8ffbb8db2acc20b59f1018650f899a1"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 2,
+      "condition": "actions",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "snapshot_sha256": "a63dfe5ba303e6169c18522485bf16465059624cbd35a9be78d02b170f3be495",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "0382f042174974c452bf2c8e9d84660255429ab822c64073a4f36c5b3b52efa5",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 203,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            2,
+            3,
+            4,
+            5,
+            0,
+            1
+          ]
+        }
+      },
+      "config_sha256": [
+        "b6201e2b6d77e543d58fb10234cd7cdab26dfbaf114b00277ecbfc8b06d1972f",
+        "00a1993bbb5f0004e2e763beb197702a742e57f3084ca7591ed0f697357956a9"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 993895468,
+          "policy": 321883413
+        },
+        "evaluation": {
+          "environment": 361305,
+          "policy": 3405203586
+        }
+      },
+      "order_seed": 996335519,
+      "results": {
+        "keep": {
+          "gain": -0.00013042055070400238,
+          "norm": 0.0013280636630952358,
+          "clip_fraction": 0.0,
+          "step_sha256": "e5140e4ff4f21d057f32be673ea40b262222ac65d4d9d4c0e36d3574d2a87e83"
+        },
+        "reset": {
+          "gain": 0.002218150068074465,
+          "norm": 0.006137498654425144,
+          "clip_fraction": 0.0,
+          "step_sha256": "57fce97ce4c962a5e89e5e3f28cc915df9ab931cf7d51d9eb02b05f727c38d92"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.4141891896724701,
+        "momentum_cosine": -0.2565775215625763
+      },
+      "batches": [
+        "a8f74fa09105d233eff7ba526cf1758337ff81c670da02f2072d79c00638738f",
+        "a883c71220f52eda2e323abed99b033acbfc59c2ec18de42bc23a880633fb759"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "condition": "sticky",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "snapshot_sha256": "e266bee54a8e07b036b3a97cd81cc1b83dc1afbba70077a2574de441d7df42ff",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "4c3ae2aa3c72f7348df21ff190aa360c1bc7ba84d1f63dde57682f9a1d7481a0",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 204,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "97e8178e75ff1ccc08663ba737354fa0652012049f4dd2f5414b9e99412bebd7",
+        "e4c801c4492227e066c5665e328f400d15b015b27be4a3b23e8ab6f6dba5c378"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2468541580,
+          "policy": 2101959509
+        },
+        "evaluation": {
+          "environment": 1934495599,
+          "policy": 72991245
+        }
+      },
+      "order_seed": 1295034611,
+      "results": {
+        "keep": {
+          "gain": 2.888031303882599e-06,
+          "norm": 0.0019158576615154743,
+          "clip_fraction": 0.0,
+          "step_sha256": "9d95a93192c08504ddcab118e0ea594a1746b49739f576463d87a0774811be81"
+        },
+        "reset": {
+          "gain": -1.268833875656128e-05,
+          "norm": 0.006387943867594004,
+          "clip_fraction": 0.0,
+          "step_sha256": "b8db44feee808bb45495739896e1ccf4253988c0deedf9c8c9e6f5038959b3fc"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.6832746863365173,
+        "momentum_cosine": 0.302738755941391
+      },
+      "batches": [
+        "d7aaebbd64794121c356710419af5cee1a36ec27bce8b17ddeed4affe1552fce",
+        "b32ed12686d9be69f68d69ca8abc9edc6a3d495886f88ffe7be64982387ed7e1"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "condition": "sticky",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "snapshot_sha256": "e266bee54a8e07b036b3a97cd81cc1b83dc1afbba70077a2574de441d7df42ff",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "c9643736199ecf697c7110f21c20da3a51afda9bdf24df3a025fbc77e8993795",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 204,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "97e8178e75ff1ccc08663ba737354fa0652012049f4dd2f5414b9e99412bebd7",
+        "e4c801c4492227e066c5665e328f400d15b015b27be4a3b23e8ab6f6dba5c378"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1744858933,
+          "policy": 1943157977
+        },
+        "evaluation": {
+          "environment": 2193947539,
+          "policy": 181252286
+        }
+      },
+      "order_seed": 1912618404,
+      "results": {
+        "keep": {
+          "gain": 5.1895156502723694e-05,
+          "norm": 0.001620131079107523,
+          "clip_fraction": 0.0,
+          "step_sha256": "2504a86ea64a5b7976cd52b6df1951aa7c2d6bfc23a5eefe47f6cea03c7ba380"
+        },
+        "reset": {
+          "gain": 0.0002499707043170929,
+          "norm": 0.006391463335603476,
+          "clip_fraction": 0.0,
+          "step_sha256": "277a6adc487f40b184f0dbd7de1cf500164a77b71b45338ad480d43452e62831"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.36110955476760864,
+        "momentum_cosine": -0.12485957890748978
+      },
+      "batches": [
+        "7dfb381fae94147e882f31af74195868bb93e4c328885b026a5d0e79cf7c6999",
+        "7e8eec9bbe2795ca825b29901960d37577570ff1113cff2415b17fa71d717f2d"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 2,
+      "condition": "sticky",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "snapshot_sha256": "e266bee54a8e07b036b3a97cd81cc1b83dc1afbba70077a2574de441d7df42ff",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "94c0fbf151bf9b4f3829f85e8491ac0f117c0655b45a3d0eded3a98be6644201",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 204,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "97e8178e75ff1ccc08663ba737354fa0652012049f4dd2f5414b9e99412bebd7",
+        "e4c801c4492227e066c5665e328f400d15b015b27be4a3b23e8ab6f6dba5c378"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2094692417,
+          "policy": 3783092573
+        },
+        "evaluation": {
+          "environment": 1052270632,
+          "policy": 70202499
+        }
+      },
+      "order_seed": 491746043,
+      "results": {
+        "keep": {
+          "gain": 1.0428950190544128e-05,
+          "norm": 0.0016857690643519163,
+          "clip_fraction": 0.0,
+          "step_sha256": "ca397dcf8626fb7a5cb19a04183710a5e5cb0dfe32b50c7e6cf247f0233fa45e"
+        },
+        "reset": {
+          "gain": 4.957616329193115e-05,
+          "norm": 0.006413459777832031,
+          "clip_fraction": 0.0,
+          "step_sha256": "2a71e7107d499e72c30011c9e62e3c2cc3d1ac7a3e3e949fc0f767a261c9fc9c"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.4234175384044647,
+        "momentum_cosine": 0.1082090437412262
+      },
+      "batches": [
+        "50ef1dec6d5e53e632869801dce67daa5b886cb2827bf03a9f101815a7443646",
+        "c21e8bb9a0f8b007df343806d6c88a0c87876d43f7eb9659db5a1e46b6de482e"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "condition": "actions",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "snapshot_sha256": "e266bee54a8e07b036b3a97cd81cc1b83dc1afbba70077a2574de441d7df42ff",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "236ee2be4bef7368a378093217b1b2729242159f2850639c932c2bb9420f51c4",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 204,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            1,
+            4,
+            0,
+            2,
+            5,
+            3
+          ]
+        }
+      },
+      "config_sha256": [
+        "9a6ae233bfc62311b4eda1eb5de8a7dda75c40f0661c2a40b60b586ead612172",
+        "826ffa26888a49ca5faddd42a8ed3f7ddf39b991b144ff04634fba1d7e4f7139"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2468541580,
+          "policy": 2101959509
+        },
+        "evaluation": {
+          "environment": 1934495599,
+          "policy": 72991245
+        }
+      },
+      "order_seed": 1295034611,
+      "results": {
+        "keep": {
+          "gain": -0.00010942015796899796,
+          "norm": 0.0015708882128819823,
+          "clip_fraction": 0.0,
+          "step_sha256": "b28f8dc6e4169daf76a0d3247bf7380adc18ca5e7e92940fd3e8eab0175f2664"
+        },
+        "reset": {
+          "gain": 0.0001545315608382225,
+          "norm": 0.0063759698532521725,
+          "clip_fraction": 0.0,
+          "step_sha256": "a74734844b9ed3a837aa0b837729d9e45fdbdab3f2fdf0f7db121cffa83c7216"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.13190925121307373,
+        "momentum_cosine": -0.1551342010498047
+      },
+      "batches": [
+        "916ad84651fdf1634e7b768c5b1dfee8ee4b2bc519929cbb4b86b0f6d932f407",
+        "5735ee6b3b7806ae8f4f634851690f9ec9f2ff86e86b21c3e555d92ce2167489"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "condition": "actions",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "snapshot_sha256": "e266bee54a8e07b036b3a97cd81cc1b83dc1afbba70077a2574de441d7df42ff",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "2840dbb3fba2d8330715ad08a383e8260f7cf59c4be772b1edbac415b46d526b",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 204,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            1,
+            4,
+            0,
+            2,
+            5,
+            3
+          ]
+        }
+      },
+      "config_sha256": [
+        "9a6ae233bfc62311b4eda1eb5de8a7dda75c40f0661c2a40b60b586ead612172",
+        "826ffa26888a49ca5faddd42a8ed3f7ddf39b991b144ff04634fba1d7e4f7139"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1744858933,
+          "policy": 1943157977
+        },
+        "evaluation": {
+          "environment": 2193947539,
+          "policy": 181252286
+        }
+      },
+      "order_seed": 1912618404,
+      "results": {
+        "keep": {
+          "gain": -3.0333176255226135e-05,
+          "norm": 0.0017148586921393871,
+          "clip_fraction": 0.0,
+          "step_sha256": "5c126d30133bc01b5f16c564321027418ac5568f978ada66d016577637722f2d"
+        },
+        "reset": {
+          "gain": 0.00028245896100997925,
+          "norm": 0.006358119193464518,
+          "clip_fraction": 0.0,
+          "step_sha256": "689315d89f424589ba5e1e30d2488a2e9dedf4a4f491995fdc06de4061f5d586"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.3025813400745392,
+        "momentum_cosine": 0.027797404676675797
+      },
+      "batches": [
+        "507cb2ca81a3ec887306b0b650c798ba871c66ae2bce008088eb9201c05a4a0b",
+        "7cd9e4500ee2260c1f329eb43fca9a5c726db2f2bc705fee61d3f614d1b0a0bf"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 2,
+      "condition": "actions",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "snapshot_sha256": "e266bee54a8e07b036b3a97cd81cc1b83dc1afbba70077a2574de441d7df42ff",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "da6bb012fc6db8e17d39681756db95eb59202d57c945553378c56a49ecad5573",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 204,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            1,
+            4,
+            0,
+            2,
+            5,
+            3
+          ]
+        }
+      },
+      "config_sha256": [
+        "9a6ae233bfc62311b4eda1eb5de8a7dda75c40f0661c2a40b60b586ead612172",
+        "826ffa26888a49ca5faddd42a8ed3f7ddf39b991b144ff04634fba1d7e4f7139"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2094692417,
+          "policy": 3783092573
+        },
+        "evaluation": {
+          "environment": 1052270632,
+          "policy": 70202499
+        }
+      },
+      "order_seed": 491746043,
+      "results": {
+        "keep": {
+          "gain": -4.28762286901474e-05,
+          "norm": 0.00150677643250674,
+          "clip_fraction": 0.0,
+          "step_sha256": "741126c693dc5b7a66770a0d4186bd8c6ca637962fdd9e8fd5fb1c45ca61b918"
+        },
+        "reset": {
+          "gain": 0.0003702174872159958,
+          "norm": 0.006353828590363264,
+          "clip_fraction": 0.0,
+          "step_sha256": "72a0ff8e0900719362913c8763ab775ce4049fbbef7e39513223bbbf0141abeb"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.301643967628479,
+        "momentum_cosine": -0.4419361352920532
+      },
+      "batches": [
+        "c717614a76e73fe20cd3f202b527a94be87de1e2603be77aaa0320f539dfc553",
+        "49d4f23f995842ee1fa31a6bc356c843b32f67be8c8b462b840898a1017d7238"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "condition": "sticky",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "snapshot_sha256": "212dfc9c3d0a3daeea5cb83909d6e9e36b8f75842762c78c273f52c618d77e5c",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "7785dd60f0b6bf351a5a409f53bfc009bf2765521e6e9ddc7d6a15ab204bcbc1",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 205,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "d596c2774d450e7f21b3628cea9cae02b1aa35be41ea795407ff60837cd387e3",
+        "4830ddefb7eccae68388b4b6288bc99140f5a2de38fc3be3510254e779f14a7c"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2809595979,
+          "policy": 1946718839
+        },
+        "evaluation": {
+          "environment": 2599013319,
+          "policy": 2176021704
+        }
+      },
+      "order_seed": 3018083047,
+      "results": {
+        "keep": {
+          "gain": 2.738088369369507e-05,
+          "norm": 0.0013982191449031234,
+          "clip_fraction": 0.0,
+          "step_sha256": "91b73bff4375e58db8027f173f5729de97dce6a98077294c69019825b7e8ca52"
+        },
+        "reset": {
+          "gain": -1.066969707608223e-05,
+          "norm": 0.006020471453666687,
+          "clip_fraction": 0.0,
+          "step_sha256": "421eaf869d74fb6e03787af7934514b051c207334214228b0e7708da19f74332"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.19508954882621765,
+        "momentum_cosine": 0.20621918141841888
+      },
+      "batches": [
+        "9a8fa4671334e17a9af1f87a0000ced58a8a176e8c3e406d65ce767a86c761a8",
+        "aa69e34b02891b513c703ba91871bbe620520c77140fce7aed8ad5c44e13079a"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "condition": "sticky",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "snapshot_sha256": "212dfc9c3d0a3daeea5cb83909d6e9e36b8f75842762c78c273f52c618d77e5c",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "8ffffffd5874ae56c7680340ac9990b26d4caeb82863720dabba782d9bba794e",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 205,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "d596c2774d450e7f21b3628cea9cae02b1aa35be41ea795407ff60837cd387e3",
+        "4830ddefb7eccae68388b4b6288bc99140f5a2de38fc3be3510254e779f14a7c"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 617750669,
+          "policy": 3249661898
+        },
+        "evaluation": {
+          "environment": 3720228571,
+          "policy": 74043369
+        }
+      },
+      "order_seed": 1911989128,
+      "results": {
+        "keep": {
+          "gain": -1.5348196029663086e-06,
+          "norm": 0.0016962741501629353,
+          "clip_fraction": 0.0,
+          "step_sha256": "b3c8919dee3a76ac1a23b4efd2fcd617cf79c262fad33cbd6ac0317fe72a611d"
+        },
+        "reset": {
+          "gain": -4.0221959352493286e-05,
+          "norm": 0.006018378306180239,
+          "clip_fraction": 0.0,
+          "step_sha256": "66379dfe4a854d816fa44f055577637f24a32e36701e245cc32dadde2492a4ef"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.4380377233028412,
+        "momentum_cosine": 0.4679431915283203
+      },
+      "batches": [
+        "1a0631cdc7f769ed000c2cffca75f7b9a3c1fb56189e4cb93cf9d4b4a9a48d51",
+        "6e98fb36b64640d4a968ba95330818be83f036779180dd6296baee1da0f64d7a"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 2,
+      "condition": "sticky",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "snapshot_sha256": "212dfc9c3d0a3daeea5cb83909d6e9e36b8f75842762c78c273f52c618d77e5c",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "21f26a30b68f12a673894cef5cdae0cf2de735a060046eaf957001a69737625b",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 205,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer"
+      },
+      "config_sha256": [
+        "d596c2774d450e7f21b3628cea9cae02b1aa35be41ea795407ff60837cd387e3",
+        "4830ddefb7eccae68388b4b6288bc99140f5a2de38fc3be3510254e779f14a7c"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1973035194,
+          "policy": 767161603
+        },
+        "evaluation": {
+          "environment": 675099046,
+          "policy": 2599616078
+        }
+      },
+      "order_seed": 512287385,
+      "results": {
+        "keep": {
+          "gain": 1.866521779447794e-05,
+          "norm": 0.0015158165479078889,
+          "clip_fraction": 0.0,
+          "step_sha256": "471cd22cac601ca7e0c9b5b0a1274a7ca3b01ecd244f0dee5914241193ab2e79"
+        },
+        "reset": {
+          "gain": -8.885690476745367e-05,
+          "norm": 0.005987369921058416,
+          "clip_fraction": 0.0,
+          "step_sha256": "40bd2e7b1137c26a5fca6c7df6fd0397b26e53c6a0e30408fde9e5bbc4431dd5"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.384645015001297,
+        "momentum_cosine": 0.10776104778051376
+      },
+      "batches": [
+        "120956d9efc6d3c7da3a5a5f3eebb02094dc36e9e3edff761a7b6b3d10ca0cfc",
+        "b0ea643839db5fefb4c4a148a8e265266757d6735e5d264764c7d576fa058ffb"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "condition": "actions",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "snapshot_sha256": "212dfc9c3d0a3daeea5cb83909d6e9e36b8f75842762c78c273f52c618d77e5c",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "68d0f0422ce214d7c26a9a0e68cec84565d5261ca9fa85944006a35dcf951d02",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 205,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            3,
+            5,
+            1,
+            4,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "8e87c8e493db4a037bb990adcdcb1ab10c4f25b5aa92d67f507f637cf9e762e7",
+        "417747c50ff0f94c84853c95f7e65c6616793c39e5cd7a10dc0b1abf4bf59344"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 2809595979,
+          "policy": 1946718839
+        },
+        "evaluation": {
+          "environment": 2599013319,
+          "policy": 2176021704
+        }
+      },
+      "order_seed": 3018083047,
+      "results": {
+        "keep": {
+          "gain": -2.5140587240457535e-05,
+          "norm": 0.0014070805627852678,
+          "clip_fraction": 0.0,
+          "step_sha256": "11dbc1e63699d632422bb3ca7b430d5b381f860da50033cdf477ad92a58091f8"
+        },
+        "reset": {
+          "gain": -0.00019680941477417946,
+          "norm": 0.00597054697573185,
+          "clip_fraction": 0.0,
+          "step_sha256": "712d8e74f70b25d567812b9b9c3f1496a2a2e6bdd1eb0947e13e3fba0e79e127"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.13048113882541656,
+        "momentum_cosine": 0.0975048840045929
+      },
+      "batches": [
+        "15efd64d9acaf56e3e272b33af133b9fde788271bcf734222a9d5742e727bd2a",
+        "f2a707d24bdb5c0c1959ce9462757cdfa12b8529285306271b9d306f0940315b"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "condition": "actions",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "snapshot_sha256": "212dfc9c3d0a3daeea5cb83909d6e9e36b8f75842762c78c273f52c618d77e5c",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "1f35d18457c1cb048fe003fd71dccf69bf6c28521279e48d6c46950885900865",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 205,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            3,
+            5,
+            1,
+            4,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "8e87c8e493db4a037bb990adcdcb1ab10c4f25b5aa92d67f507f637cf9e762e7",
+        "417747c50ff0f94c84853c95f7e65c6616793c39e5cd7a10dc0b1abf4bf59344"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 617750669,
+          "policy": 3249661898
+        },
+        "evaluation": {
+          "environment": 3720228571,
+          "policy": 74043369
+        }
+      },
+      "order_seed": 1911989128,
+      "results": {
+        "keep": {
+          "gain": -2.306594979017973e-05,
+          "norm": 0.001414553727954626,
+          "clip_fraction": 0.0,
+          "step_sha256": "b54c2801fdafe2925a48ae6dbab15ec86fdf94b3a94b673bc50a46f3a85653b8"
+        },
+        "reset": {
+          "gain": 7.470743730664253e-05,
+          "norm": 0.005935802590101957,
+          "clip_fraction": 0.0,
+          "step_sha256": "6c33a313fa359afcd64f0965d157ca41a5d40959ab3d4bf6efd4b6a63c5d2524"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.2462560385465622,
+        "momentum_cosine": -0.06630132347345352
+      },
+      "batches": [
+        "d4f0a295ce5b289867d8cfe396f2d84267920af968934936f9bb75f9d04dd9e9",
+        "47b6f69859be5148be2c156c6694e6caa1e9ef54cd3d8b4c3e566f90e938420e"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 2,
+      "condition": "actions",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "snapshot_sha256": "212dfc9c3d0a3daeea5cb83909d6e9e36b8f75842762c78c273f52c618d77e5c",
+      "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1",
+      "inputs_sha256": "f9bb2d8d209a0ea27bb0c71718c5f91a2fef607abb37c3f8c48cb86706cfc6e4",
+      "train_config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 205,
+        "total_steps": 2048,
+        "num_envs": 8,
+        "num_steps": 256,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "source",
+        "run_kind": "s07_transfer",
+        "shift": {
+          "kind": "actions",
+          "round": 1,
+          "perm": [
+            3,
+            5,
+            1,
+            4,
+            0,
+            2
+          ]
+        }
+      },
+      "config_sha256": [
+        "8e87c8e493db4a037bb990adcdcb1ab10c4f25b5aa92d67f507f637cf9e762e7",
+        "417747c50ff0f94c84853c95f7e65c6616793c39e5cd7a10dc0b1abf4bf59344"
+      ],
+      "seeds": {
+        "train": {
+          "environment": 1973035194,
+          "policy": 767161603
+        },
+        "evaluation": {
+          "environment": 675099046,
+          "policy": 2599616078
+        }
+      },
+      "order_seed": 512287385,
+      "results": {
+        "keep": {
+          "gain": 5.155801773071289e-06,
+          "norm": 0.0013676141388714314,
+          "clip_fraction": 0.0,
+          "step_sha256": "69c2332f71f2101011dd3168f1d7da1d61856e07ad37931a900702efc6407de2"
+        },
+        "reset": {
+          "gain": 0.0003429194912314415,
+          "norm": 0.00593191385269165,
+          "clip_fraction": 0.0,
+          "step_sha256": "41208155760ff5f5ece2e28b41ec1337991ee0ffd0dae8a273f55f3cded99ba0"
+        }
+      },
+      "metrics": {
+        "gradient_norm": 0.3034686744213104,
+        "momentum_cosine": -0.40803369879722595
+      },
+      "batches": [
+        "64e52aca9e68c5372564b71103448180830148206e7718a8b335ef7e1effdbdf",
+        "dfd24fac4a12b1c3e14e4acec4db2b0bc5a3338fe17cd807e8cff461e6ce7a5b"
+      ],
+      "adam_steps": [
+        15616,
+        15616
+      ]
+    }
+  ],
+  "contrasts": {
+    "sticky": {
+      "mean": -3.552368919675549e-05,
+      "ci95": [
+        -9.342635553676252e-05,
+        2.237897714325154e-05
+      ],
+      "per_history": [
+        -6.485039678712685e-05,
+        -4.6148779802024364e-05,
+        -3.914224604765574e-05,
+        -7.546289513508479e-05,
+        7.388213028510411e-05,
+        -6.14199476937453e-05
+      ]
+    },
+    "actions": {
+      "mean": 0.0006745224107160337,
+      "ci95": [
+        -0.00033116309728358666,
+        0.0016802079187156539
+      ],
+      "per_history": [
+        -3.464869223535061e-05,
+        0.00025532736132542294,
+        0.0008889340485135714,
+        0.0025196198063592115,
+        0.0003299458573261897,
+        8.795608300715685e-05
+      ]
+    },
+    "actions_minus_sticky": {
+      "mean": 0.0007100460999127891,
+      "ci95": [
+        -0.00031286772011978345,
+        0.0017329599199453617
+      ],
+      "per_history": [
+        3.0201704551776246e-05,
+        0.0003014761411274473,
+        0.0009280762945612271,
+        0.002595082701494296,
+        0.0002560637270410856,
+        0.00014937603070090216
+      ]
+    }
+  },
+  "manifest_sha256": "93d581b6500c2c9d948d5b3d7645f6575d2b6c31ed864eeb2b6c725313f02bd1"
+}
