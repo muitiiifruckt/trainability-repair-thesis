@@ -1,0 +1,18 @@
+{
+  "summary.json": {
+    "source": "runs/causal-trainability/sprint07_shift_comparison_v2/summary.json",
+    "sha256": "a9693e21fbc92289d3ab0da23187ae08ba0770597b6a2c8cebfc40f8dbd7b2be"
+  },
+  "dependency_manifest.json": {
+    "source": "runs/causal-trainability/sprint07_shift_comparison_v2/dependency_manifest.json",
+    "sha256": "4368b473ab1945536b4dda72096b421150d3d2b8b26dbeb70bd9fbe0b1d0eaea"
+  },
+  "calibration_v2.json": {
+    "source": "runs/causal-trainability/sprint07_shift_comparison_v2/calibration/summary.json",
+    "sha256": "23c9216df41cb7a99df83dea44cf90c168e7bead48b8f8bc5347443c51e87701"
+  },
+  "calibration_v1.json": {
+    "source": "runs/causal-trainability/sprint07_shift_comparison_v1/calibration/summary.json",
+    "sha256": "d3dea0c68430f152d1862d7f6d2baf76860934e61b9f61097cca13531dccc9aa"
+  }
+}
