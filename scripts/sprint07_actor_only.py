@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import math
+import os
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from statistics import mean, median, stdev
@@ -21,21 +22,45 @@ from scripts import sprint07_transfer as transfer
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v6"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v7"
 PROTOCOL = ROOT / "notes/sprint07_actor_only.md"
 MODES = ("fresh_full", "aged_full", "fresh_head_only", "aged_head_only")
 DYNAMICS = (.10, .25)
 REPEATS = (0, 1, 2)
 CAL_SEEDS = (100, 101, 102, 103)
+CAL_GROUPS = 4
 UPDATES = 8
 LOG_POINTS = (0, 4, UPDATES)
 MARGIN = .001
 
 
+def probe_cpus():
+    return tuple(int(cpu) for cpu in os.environ.get("THESIS_ACTOR_PROBE_CPUS", "").split(",") if cpu)
+
+
+def pin_thread(cpu):
+    import ctypes
+    from ctypes import wintypes
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetCurrentThread.restype = wintypes.HANDLE
+    kernel.SetThreadAffinityMask.argtypes = (wintypes.HANDLE, ctypes.c_size_t)
+    kernel.SetThreadAffinityMask.restype = ctypes.c_size_t
+    if not kernel.SetThreadAffinityMask(kernel.GetCurrentThread(), 1 << cpu):
+        raise ctypes.WinError(ctypes.get_last_error())
+
+
+def background_executor():
+    cpus = probe_cpus()
+    if cpus:
+        return ThreadPoolExecutor(max_workers=1, initializer=pin_thread, initargs=(cpus[1],))
+    return ThreadPoolExecutor(max_workers=1)
+
+
 def identity():
     return dict(revision=code_revision(), script_sha256=digest(__file__), protocol_sha256=digest(PROTOCOL),
                 modes=list(MODES), dynamics=list(DYNAMICS), repeats=list(REPEATS), seeds=list(sources.SEEDS),
-                log_points=list(LOG_POINTS), calibration_groups=2)
+                log_points=list(LOG_POINTS), calibration_groups=CAL_GROUPS, cpus=list(probe_cpus()))
 
 
 def source_weights(seed, calibration):
@@ -105,7 +130,7 @@ class Logger:
         self.folder = folder
         self.cfg_hash = config_hash(cfg)
         self.adam_eps = cfg["adam_eps"]
-        self.threads = ThreadPoolExecutor(max_workers=1)
+        self.threads = background_executor()
         self.jobs = []
         self.initial = {}
         self.previous = {}
@@ -275,7 +300,7 @@ def group(job, seed, repeat, sticky, source, logging, calibration, sink):
 def run_pipeline(specs):
     pending = deque()
     results = []
-    with ThreadPoolExecutor(max_workers=1) as sink:
+    with background_executor() as sink:
         for spec in specs:
             if len(pending) == 2:
                 results.append(pending.popleft().result())
@@ -306,7 +331,7 @@ def read_verified(folder):
     return row
 
 
-def timing_pair(job, seed, companion, repeat, sticky, source, logging_first):
+def timing_pair(job, seeds, repeat, sticky, source, logging_first):
     path = job / "timing.json"
     if path.exists():
         return read(path)
@@ -314,14 +339,14 @@ def timing_pair(job, seed, companion, repeat, sticky, source, logging_first):
     outcomes = {}
     for on in (logging_first, not logging_first):
         root = attempt / str(int(on))
-        specs = [(root / f"s{s}", s, repeat, sticky, source[s], on, True) for s in (seed, companion)]
+        specs = [(root / f"s{s}", s, repeat, sticky, source[s], on, True) for s in seeds]
         started = perf_counter()
         rows = run_pipeline(specs)
         outcomes[on] = dict(seconds=perf_counter() - started, rows=rows)
     on, off = outcomes[True], outcomes[False]
     compared = ("batch_hash", "cells", "config_sha256", "seeds")
     equal = all(a[k] == b[k] for a, b in zip(on["rows"], off["rows"], strict=True) for k in compared)
-    row = dict(seed=seed, companion=companion, repeat=repeat, sticky=sticky, bit_equal=equal,
+    row = dict(seeds=list(seeds), repeat=repeat, sticky=sticky, bit_equal=equal,
                logging_first=logging_first, attempt=attempt.name, on_seconds=on["seconds"], off_seconds=off["seconds"],
                overhead=on["seconds"] / off["seconds"] - 1,
                train_overhead=sum(r["train_seconds"] for r in on["rows"]) / sum(r["train_seconds"] for r in off["rows"]) - 1)
@@ -332,15 +357,16 @@ def timing_pair(job, seed, companion, repeat, sticky, source, logging_first):
 def calibrate(root):
     source = {seed: source_weights(seed, True) for seed in (*CAL_SEEDS, 104)}
     for sticky in DYNAMICS:
-        run_pipeline([(root / f"p{sticky}/warmup/r{r}", 104, r, sticky, source[104], True, True) for r in (0, 1)])
+        run_pipeline([(root / f"p{sticky}/warmup/r{r}", 104, r, sticky, source[104], True, True)
+                      for r in range(CAL_GROUPS)])
     pairs = {sticky: [] for sticky in DYNAMICS}
     for i, seed in enumerate(CAL_SEEDS):
         order = DYNAMICS if i % 2 == 0 else DYNAMICS[::-1]
         for sticky in order:
             logging_first = (i // 2 + DYNAMICS.index(sticky)) % 2 == 0
             job = root / f"p{sticky}/pair_s{seed}"
-            companion = CAL_SEEDS[(i + 1) % len(CAL_SEEDS)]
-            row = timing_pair(job, seed, companion, i, sticky, source, logging_first)
+            seeds = CAL_SEEDS[i:] + CAL_SEEDS[:i]
+            row = timing_pair(job, seeds, i, sticky, source, logging_first)
             pairs[sticky].append(row)
             print("CAL", sticky, seed, round(row["overhead"] * 100, 2), row["bit_equal"], flush=True)
     cells = []
@@ -403,6 +429,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("calibrate", "science"))
     args = parser.parse_args()
+    cpus = probe_cpus()
+    if cpus:
+        if os.name != "nt" or len(cpus) != 2 or len(set(cpus)) != 2 or any(cpu not in range(64) for cpu in cpus):
+            parser.error("THESIS_ACTOR_PROBE_CPUS requires two distinct Windows CPU indices")
+        pin_thread(cpus[0])
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     manifest = OUT / "dependency_manifest.json"
