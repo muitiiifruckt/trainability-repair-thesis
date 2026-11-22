@@ -1,0 +1,3403 @@
+{
+  "dependencies": {
+    "revision": {
+      "git_head": "1c9366ba84a1d4650db4f289d565de66e6318733",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "script_sha256": "646aebeaf8daf587efd04b0f2fba70f652d44b7e99f68ff2229744442be3682f",
+    "protocol_sha256": "464b7d83202fcb417ed2aaf9a9c32ddcce98aa16cecb8f1130dd5018e36e4ba6",
+    "archive_identity": {
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "protocols": {
+        "notes/sprint04_common_batch_prereg.md": "f6ad4d95f1c4b4af040033161f580fe8731941fbe1c2a47cb1121b712eb2f2c0",
+        "notes/sprint05_execution_v2.md": "c1707d1fc1e920945dba04d9ee61ba424351366f3f644a921ea59970b80932f3"
+      }
+    },
+    "archive_summary": "d69096f7d6b90f9b83d0b1d1f26db65a10b0a5de8810663602bf58734e094f84",
+    "namespace": "s07-s05-out-of-batch"
+  },
+  "manifest_sha256": "c88f8b6066cf596493626e5fb787774ed299ae7342ab7d0bb26baef08b795582",
+  "rows": [
+    {
+      "history": 0,
+      "repeat": 0,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 0,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            2,
+            1,
+            4,
+            5,
+            3,
+            0
+          ]
+        }
+      },
+      "seeds": {
+        "env": 3211213203,
+        "ppo": 1358817425
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "8f23a508912d75d6f95dbda590f6b1cc8ecb99257f825fe4f96c43240aaa4b9f",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "55cc534dc74ef3e65de01a117456844cf534cfa870026f83c24ca86f4deaef33"
+      },
+      "training_batch_sha256": "a185c1f62cb9f5314cc50c022f44864102e40655b65ec2065febaa50f2b05b00",
+      "evaluation_batch_fingerprint": "aa469352c5a6a5acc1cffa98fbe2efa1c84d0d653efdd2d55887db8c509eb7be",
+      "evaluation_batch_sha256": "5c49b71cf35b469c61939d0f59da4b032a034aa2db350931dc69056136571e71",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 2.514570951461792e-08,
+            "value": 0.16991789266467094,
+            "entropy": 1.7917593717575073,
+            "total": 0.06704137776046991
+          },
+          "after": {
+            "policy": 0.0008133710362017155,
+            "value": 0.10833585634827614,
+            "entropy": 1.7874047458171844,
+            "total": 0.03710725175216794
+          },
+          "training_before": {
+            "policy": 2.0721927285194397e-08,
+            "value": 0.16072026640176773,
+            "entropy": 1.7917593717575073,
+            "total": 0.06244256020523607
+          },
+          "training_after": {
+            "policy": -0.004994441522285342,
+            "value": 0.10510330833494663,
+            "entropy": 1.787400722503662,
+            "total": 0.029683205420151352
+          },
+          "training_result_sha256": "b3af010b239d89d0e355947cfd2e3da3c8c7b8e2ede4a8599ead10fda898f0e5",
+          "training_final_sha256": "c0eb62ef6decadf24b788aac2728aef8bdf363538ce2b8f930640610e452eef7"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 2.514570951461792e-08,
+            "value": 0.16991789266467094,
+            "entropy": 1.7917593717575073,
+            "total": 0.06704137776046991
+          },
+          "after": {
+            "policy": -0.0020407605916261673,
+            "value": 0.1395926121622324,
+            "entropy": 1.7902680039405823,
+            "total": 0.04985286545008421
+          },
+          "training_before": {
+            "policy": 2.0721927285194397e-08,
+            "value": 0.16072026640176773,
+            "entropy": 1.7917593717575073,
+            "total": 0.06244256020523607
+          },
+          "training_after": {
+            "policy": -0.005734211998060346,
+            "value": 0.1326423566788435,
+            "entropy": 1.790268748998642,
+            "total": 0.042684278851374984
+          },
+          "training_result_sha256": "72a9263c6a4131501446d6c8c91b5ee73eae794731e1fe5fc1ed8f6b280d6cb2",
+          "training_final_sha256": "21425a8c397bd069716930aeeffa964d201360838f6c8f11dfe5766fbc68d399"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 2.514570951461792e-08,
+            "value": 0.16991789266467094,
+            "entropy": 1.7917593717575073,
+            "total": 0.06704137776046991
+          },
+          "after": {
+            "policy": -0.004474091809242964,
+            "value": 0.09988580644130707,
+            "entropy": 1.788689285516739,
+            "total": 0.02758191855624318
+          },
+          "training_before": {
+            "policy": 2.0721927285194397e-08,
+            "value": 0.16072026640176773,
+            "entropy": 1.7917593717575073,
+            "total": 0.06244256020523607
+          },
+          "training_after": {
+            "policy": -0.012184425722807646,
+            "value": 0.1005195826292038,
+            "entropy": 1.7886722385883331,
+            "total": 0.02018864320591092
+          },
+          "training_result_sha256": "5ce4f38b3663143767f0342b19dc19fa43f702c3303d9d6be4e67ef322219636",
+          "training_final_sha256": "f9ba92d87e1c57f016d2feaca019098a4df43407531b8cf5379ebc1f16207ef3"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 2.514570951461792e-08,
+            "value": 0.16991789266467094,
+            "entropy": 1.7917593717575073,
+            "total": 0.06704137776046991
+          },
+          "after": {
+            "policy": -0.00448162667453289,
+            "value": 0.10064513236284256,
+            "entropy": 1.7886896133422852,
+            "total": 0.027954043373465538
+          },
+          "training_before": {
+            "policy": 2.0721927285194397e-08,
+            "value": 0.16072026640176773,
+            "entropy": 1.7917593717575073,
+            "total": 0.06244256020523607
+          },
+          "training_after": {
+            "policy": -0.01194564625620842,
+            "value": 0.10104014165699482,
+            "entropy": 1.7886751294136047,
+            "total": 0.020687673278152942
+          },
+          "training_result_sha256": "b1b483b1a60795fe76b3a3d8f08ea68456885a9814bb88dd6642b3c4b68c2b33",
+          "training_final_sha256": "6ace5f471dfa7e06899195f8f8f9b9aa02ff2b599a991871dd18a8f6acfcfaab"
+        }
+      }
+    },
+    {
+      "history": 0,
+      "repeat": 1,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 0,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            2,
+            1,
+            4,
+            5,
+            3,
+            0
+          ]
+        }
+      },
+      "seeds": {
+        "env": 507365794,
+        "ppo": 1494720010
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "8f23a508912d75d6f95dbda590f6b1cc8ecb99257f825fe4f96c43240aaa4b9f",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "55cc534dc74ef3e65de01a117456844cf534cfa870026f83c24ca86f4deaef33"
+      },
+      "training_batch_sha256": "cb5fde31cf5f733704a886a5ad17fbd379e33edd5abe2ab399d701730d6fb03d",
+      "evaluation_batch_fingerprint": "1ce3c75cc08a4ba454d019c3e347c1b0166f667162d12bdd920821eb5acf0da6",
+      "evaluation_batch_sha256": "f1bedba15741c94018bbf6266ec12f5588d0713da6ce151db847993b165f9a63",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 3.259629011154175e-08,
+            "value": 0.1242261566221714,
+            "entropy": 1.7917593717575073,
+            "total": 0.044195517189800734
+          },
+          "after": {
+            "policy": 0.0010974789038300514,
+            "value": 0.07926816120743752,
+            "entropy": 1.7886677980422974,
+            "total": 0.022844881527125833
+          },
+          "training_before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.18464388698339462,
+            "entropy": 1.7917593717575073,
+            "total": 0.07440434767864644
+          },
+          "training_after": {
+            "policy": -0.004780151415616274,
+            "value": 0.11815850250422955,
+            "entropy": 1.7887006998062134,
+            "total": 0.03641209283843637
+          },
+          "training_result_sha256": "6d2088997faac6a180ba37aa2fd7cbfe8954d9e093a2cc5621e16800b49c3807",
+          "training_final_sha256": "ee9c190971873491c06b1c0d63ddc605ed28a51a0edd82b6f02099ad9bb8052d"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 3.259629011154175e-08,
+            "value": 0.1242261566221714,
+            "entropy": 1.7917593717575073,
+            "total": 0.044195517189800734
+          },
+          "after": {
+            "policy": -0.0011616693809628487,
+            "value": 0.10056720115244389,
+            "entropy": 1.790530115365982,
+            "total": 0.031216630041599275
+          },
+          "training_before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.18464388698339462,
+            "entropy": 1.7917593717575073,
+            "total": 0.07440434767864644
+          },
+          "training_after": {
+            "policy": -0.005694368155673146,
+            "value": 0.15308894962072372,
+            "entropy": 1.7905494570732117,
+            "total": 0.052944612083956594
+          },
+          "training_result_sha256": "cf58544e7040a942be12ca413a38c1589478b41ad084f904d8862acbab68285d",
+          "training_final_sha256": "bb13a3c5a2dc9e0003abe25ba56228f5c4d401bfef9ba09cc0ed8966c602140a"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 3.259629011154175e-08,
+            "value": 0.1242261566221714,
+            "entropy": 1.7917593717575073,
+            "total": 0.044195517189800734
+          },
+          "after": {
+            "policy": -0.004764780402183533,
+            "value": 0.09359683841466904,
+            "entropy": 1.7887068688869476,
+            "total": 0.024146570116281508
+          },
+          "training_before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.18464388698339462,
+            "entropy": 1.7917593717575073,
+            "total": 0.07440434767864644
+          },
+          "training_after": {
+            "policy": -0.01171031454578042,
+            "value": 0.11130558513104916,
+            "entropy": 1.7888426184654236,
+            "total": 0.026054051835089923
+          },
+          "training_result_sha256": "8a50fb01463b8abc2aaf35dd40737b62ccdc656af2a5c022e7117528eaff55c8",
+          "training_final_sha256": "593c91cfba8bc49e0b239f7d06e81cebf4b551c038e1e814e82c76bba9fab223"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 3.259629011154175e-08,
+            "value": 0.1242261566221714,
+            "entropy": 1.7917593717575073,
+            "total": 0.044195517189800734
+          },
+          "after": {
+            "policy": -0.005016074515879154,
+            "value": 0.09054793231189251,
+            "entropy": 1.7886149883270264,
+            "total": 0.022371741756796838
+          },
+          "training_before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.18464388698339462,
+            "entropy": 1.7917593717575073,
+            "total": 0.07440434767864644
+          },
+          "training_after": {
+            "policy": -0.011632233392447233,
+            "value": 0.11120962165296078,
+            "entropy": 1.7887543439865112,
+            "total": 0.026085033994168044
+          },
+          "training_result_sha256": "4ebcf5001254733e678efa7718b1c1b55f5cd255d223d30f4d7e119af5638da5",
+          "training_final_sha256": "ac323a5803b5e67a9094ea252d6ec525e6c5e29288ec7f37eaf05f34020619e7"
+        }
+      }
+    },
+    {
+      "history": 0,
+      "repeat": 2,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 0,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            2,
+            1,
+            4,
+            5,
+            3,
+            0
+          ]
+        }
+      },
+      "seeds": {
+        "env": 1633864208,
+        "ppo": 3210749423
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "8f23a508912d75d6f95dbda590f6b1cc8ecb99257f825fe4f96c43240aaa4b9f",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "55cc534dc74ef3e65de01a117456844cf534cfa870026f83c24ca86f4deaef33"
+      },
+      "training_batch_sha256": "165d557cd150cdfa8db76c88df2b0bbf300d4bf68623fd5bfeb624b4b57e55a1",
+      "evaluation_batch_fingerprint": "d429e6de0795872da92544916896de7186b106ebca9de2ce3095cbb9a16e6ddb",
+      "evaluation_batch_sha256": "0d0d6e11328fbf8d2bb66659a22425b2ed1c9bd638fbb3e80ad95b53f4a0df20",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 2.8405338525772095e-08,
+            "value": 0.20394716411828995,
+            "entropy": 1.7917593717575073,
+            "total": 0.08405601674690842
+          },
+          "after": {
+            "policy": -0.0028119850903749466,
+            "value": 0.1283651478588581,
+            "entropy": 1.7902974784374237,
+            "total": 0.04346761405467987
+          },
+          "training_before": {
+            "policy": -2.3050233721733093e-08,
+            "value": 0.17739852331578732,
+            "entropy": 1.7917593717575073,
+            "total": 0.07078164489008486
+          },
+          "training_after": {
+            "policy": -0.0030495867831632495,
+            "value": 0.11725715547800064,
+            "entropy": 1.790294349193573,
+            "total": 0.03767604746390134
+          },
+          "training_result_sha256": "8e7e956144f6730efae4f50289d419d5e4e2edbe4e4d7e371172c33a67633f09",
+          "training_final_sha256": "d50531a080949a1ce83a7cb7a196bdf8b79ded00a4635c702b7c12b84805cd90"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 2.8405338525772095e-08,
+            "value": 0.20394716411828995,
+            "entropy": 1.7917593717575073,
+            "total": 0.08405601674690842
+          },
+          "after": {
+            "policy": -0.0012187706306576729,
+            "value": 0.16940407268702984,
+            "entropy": 1.791553556919098,
+            "total": 0.06556773014366626
+          },
+          "training_before": {
+            "policy": -2.3050233721733093e-08,
+            "value": 0.17739852331578732,
+            "entropy": 1.7917593717575073,
+            "total": 0.07078164489008486
+          },
+          "training_after": {
+            "policy": -0.0014088436728343368,
+            "value": 0.14832508005201817,
+            "entropy": 1.7915528118610382,
+            "total": 0.05483816823456436
+          },
+          "training_result_sha256": "7315ad0403e642a786e93176654d17e460284c4d07d270bfaf88093d49164b38",
+          "training_final_sha256": "70e18fb73a3de0c4313e67cf0de712ce8a65fc4e508be6e786a7dc5c6754012b"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 2.8405338525772095e-08,
+            "value": 0.20394716411828995,
+            "entropy": 1.7917593717575073,
+            "total": 0.08405601674690842
+          },
+          "after": {
+            "policy": -0.004045521141961217,
+            "value": 0.11543755233287811,
+            "entropy": 1.788850724697113,
+            "total": 0.035784747777506704
+          },
+          "training_before": {
+            "policy": -2.3050233721733093e-08,
+            "value": 0.17739852331578732,
+            "entropy": 1.7917593717575073,
+            "total": 0.07078164489008486
+          },
+          "training_after": {
+            "policy": -0.00964629091322422,
+            "value": 0.11493833735585213,
+            "entropy": 1.788959950208664,
+            "total": 0.029933278262615205
+          },
+          "training_result_sha256": "61cb7daaeff90e7b5c95543d2982fa215d75094d1bef099fbd2bb6fe5353916b",
+          "training_final_sha256": "4c37d442eb3ef1ddf1aa71c23dfc392c7761b584991bc0894874a7551d7105bc"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 2.8405338525772095e-08,
+            "value": 0.20394716411828995,
+            "entropy": 1.7917593717575073,
+            "total": 0.08405601674690842
+          },
+          "after": {
+            "policy": -0.004237612709403038,
+            "value": 0.11728365533053875,
+            "entropy": 1.7890521883964539,
+            "total": 0.0365136930719018
+          },
+          "training_before": {
+            "policy": -2.3050233721733093e-08,
+            "value": 0.17739852331578732,
+            "entropy": 1.7917593717575073,
+            "total": 0.07078164489008486
+          },
+          "training_after": {
+            "policy": -0.009363147895783186,
+            "value": 0.11541247367858887,
+            "entropy": 1.7891499400138855,
+            "total": 0.030451589543372393
+          },
+          "training_result_sha256": "69cb92f1ba753e9c80623c8bb345816dab95e6667ec5e6b4f71e3da9da5f97f2",
+          "training_final_sha256": "9e1fae9bfa77313014abe6e874dfc09cb63563a2559414cd41ba53944f654d9e"
+        }
+      }
+    },
+    {
+      "history": 1,
+      "repeat": 0,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 1,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            4,
+            5,
+            2,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "seeds": {
+        "env": 2719862063,
+        "ppo": 619488503
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "3c93754e1db0aa65acd0e24d3855703332a9a1484efa4d5c261bc3f94337be04",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "f3af596f1f0a2b64c69b3c3940afc234892a71eabc2edfcc410c8a527ff96137"
+      },
+      "training_batch_sha256": "492d88595692474c7698afdf99a0bead11b7ce3fced698cd9e55f1286e3b6188",
+      "evaluation_batch_fingerprint": "f9fde230dc36c6178388383f0e683f54aaa44b7dd83e797dba224d9a0460d789",
+      "evaluation_batch_sha256": "fcf90aceff39c53a0049acb59d14d5466190c6253f59f4da1d8829beb2ba0773",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 2.444721758365631e-08,
+            "value": 0.19272999837994576,
+            "entropy": 1.7917593717575073,
+            "total": 0.07844742991961538
+          },
+          "after": {
+            "policy": 0.006841051625087857,
+            "value": 0.11035558022558689,
+            "entropy": 1.7878316938877106,
+            "total": 0.0441405247990042
+          },
+          "training_before": {
+            "policy": -1.8975697457790375e-08,
+            "value": 0.16035659052431583,
+            "entropy": 1.7917593717575073,
+            "total": 0.06226068256888538
+          },
+          "training_after": {
+            "policy": -0.0037869563093408942,
+            "value": 0.09801718406379223,
+            "entropy": 1.787829875946045,
+            "total": 0.02734333696309477
+          },
+          "training_result_sha256": "59b4f0870b4fa21caf179a22b19cfefcef781bac00dcb29091743ca840c1b68e",
+          "training_final_sha256": "2c09024ca40de53f3f20e4638eaf98b2c1fa462e8d085b00d784be0c1181bf35"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 2.444721758365631e-08,
+            "value": 0.19272999837994576,
+            "entropy": 1.7917593717575073,
+            "total": 0.07844742991961538
+          },
+          "after": {
+            "policy": 0.0018568261293694377,
+            "value": 0.1581559106707573,
+            "entropy": 1.7910351753234863,
+            "total": 0.06302442971151322
+          },
+          "training_before": {
+            "policy": -1.8975697457790375e-08,
+            "value": 0.16035659052431583,
+            "entropy": 1.7917593717575073,
+            "total": 0.06226068256888538
+          },
+          "training_after": {
+            "policy": -0.0028535694582387805,
+            "value": 0.13195222988724709,
+            "entropy": 1.7910347878932953,
+            "total": 0.04521219760645181
+          },
+          "training_result_sha256": "e8eb459b9aeeb2f6042649080a69e7805d68009506e0d875d31d7352ede4de5d",
+          "training_final_sha256": "48c2c7f269ab4a680d3b30e4031690a0adc1071e5977a1407eaebfe59a8d0232"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 2.444721758365631e-08,
+            "value": 0.19272999837994576,
+            "entropy": 1.7917593717575073,
+            "total": 0.07844742991961538
+          },
+          "after": {
+            "policy": 0.001177951693534851,
+            "value": 0.10947461239993572,
+            "entropy": 1.7890887260437012,
+            "total": 0.0380243706330657
+          },
+          "training_before": {
+            "policy": -1.8975697457790375e-08,
+            "value": 0.16035659052431583,
+            "entropy": 1.7917593717575073,
+            "total": 0.06226068256888538
+          },
+          "training_after": {
+            "policy": -0.0139033617451787,
+            "value": 0.10581306368112564,
+            "entropy": 1.7889516055583954,
+            "total": 0.021113654039800166
+          },
+          "training_result_sha256": "6e356cd2f65de97ad38fabd87389bb303d89226efeaa9ee8349c909ee5ff3208",
+          "training_final_sha256": "45c021c5388ab4c93a370b42ca20e8231067b2ef67453ea3469680c0d888e821"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 2.444721758365631e-08,
+            "value": 0.19272999837994576,
+            "entropy": 1.7917593717575073,
+            "total": 0.07844742991961538
+          },
+          "after": {
+            "policy": 0.0011424841359257698,
+            "value": 0.11242334730923176,
+            "entropy": 1.789198786020279,
+            "total": 0.03946216993033886
+          },
+          "training_before": {
+            "policy": -1.8975697457790375e-08,
+            "value": 0.16035659052431583,
+            "entropy": 1.7917593717575073,
+            "total": 0.06226068256888538
+          },
+          "training_after": {
+            "policy": -0.013501358451321721,
+            "value": 0.10699979774653912,
+            "entropy": 1.7890684008598328,
+            "total": 0.02210785641334951
+          },
+          "training_result_sha256": "fde4d6aa00027853079e21befbbde8ef805782349e723b75d3ba16521c7b807e",
+          "training_final_sha256": "26268ee3b3be529d510ee4520940a17858c26233ad242918cb535e95899da576"
+        }
+      }
+    },
+    {
+      "history": 1,
+      "repeat": 1,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 1,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            4,
+            5,
+            2,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "seeds": {
+        "env": 76119825,
+        "ppo": 3891626066
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "3c93754e1db0aa65acd0e24d3855703332a9a1484efa4d5c261bc3f94337be04",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "f3af596f1f0a2b64c69b3c3940afc234892a71eabc2edfcc410c8a527ff96137"
+      },
+      "training_batch_sha256": "67db2c082ff4712ec55d6c2bffb4180336f642c122c2c873c3230e9a6de87fad",
+      "evaluation_batch_fingerprint": "bd9f8776f0fedcb09bc1ed65041803d046b27e81f4b9a4f71db3542ee4e98359",
+      "evaluation_batch_sha256": "e6157a260ba603ad78d90c4dadf6832be120cee5b1c611912019fb394c79bd7a",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.17992248386144638,
+            "entropy": 1.7917593717575073,
+            "total": 0.07204364611767232
+          },
+          "after": {
+            "policy": 0.0014289547689259052,
+            "value": 0.1125019546598196,
+            "entropy": 1.786147266626358,
+            "total": 0.039818459432572124
+          },
+          "training_before": {
+            "policy": 7.916241884231567e-09,
+            "value": 0.1532595232129097,
+            "entropy": 1.7917593717575073,
+            "total": 0.058712175805121655
+          },
+          "training_after": {
+            "policy": -0.004623353714123368,
+            "value": 0.092581233009696,
+            "entropy": 1.7861193120479584,
+            "total": 0.02380606967024505
+          },
+          "training_result_sha256": "217f89ed28e31a44526b501e7365610187fb1bee8c3ccdecdc07da5ac16fac65",
+          "training_final_sha256": "b533c1ae3c3c34483610ee687e2238bf455f93064b2da78c38b407e7360d56e3"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.17992248386144638,
+            "entropy": 1.7917593717575073,
+            "total": 0.07204364611767232
+          },
+          "after": {
+            "policy": -0.0009898520074784756,
+            "value": 0.14951004832983017,
+            "entropy": 1.7906200587749481,
+            "total": 0.055858971569687124
+          },
+          "training_before": {
+            "policy": 7.916241884231567e-09,
+            "value": 0.1532595232129097,
+            "entropy": 1.7917593717575073,
+            "total": 0.058712175805121655
+          },
+          "training_after": {
+            "policy": -0.00405289395712316,
+            "value": 0.12504402361810207,
+            "entropy": 1.790616750717163,
+            "total": 0.040562950344756245
+          },
+          "training_result_sha256": "5893f85ed64f7f0f55248a7c38e9c9127b5eeecf02d0da628af91a73ec6ade43",
+          "training_final_sha256": "659d935b02826c533f2a283ccbd2f8a3a46bbcf1340b4f761a35aaec202536f3"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.17992248386144638,
+            "entropy": 1.7917593717575073,
+            "total": 0.07204364611767232
+          },
+          "after": {
+            "policy": -0.0016359465662389994,
+            "value": 0.11582162976264954,
+            "entropy": 1.7888518273830414,
+            "total": 0.03838635004125535
+          },
+          "training_before": {
+            "policy": 7.916241884231567e-09,
+            "value": 0.1532595232129097,
+            "entropy": 1.7917593717575073,
+            "total": 0.058712175805121655
+          },
+          "training_after": {
+            "policy": -0.011584732448682189,
+            "value": 0.0971094686537981,
+            "entropy": 1.788739413022995,
+            "total": 0.019082607747986913
+          },
+          "training_result_sha256": "a450d0b46c4dddb059531b20e80d691d72fa6d952ce0c48a6281e1a9e773cb7f",
+          "training_final_sha256": "63b83d25575efa723593801e9d5220bb4df61cf2fa478e59a48a9901ff90d9a1"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -2.0954757928848267e-09,
+            "value": 0.17992248386144638,
+            "entropy": 1.7917593717575073,
+            "total": 0.07204364611767232
+          },
+          "after": {
+            "policy": -0.0016810157103464007,
+            "value": 0.11788781732320786,
+            "entropy": 1.7889681458473206,
+            "total": 0.03937321149278432
+          },
+          "training_before": {
+            "policy": 7.916241884231567e-09,
+            "value": 0.1532595232129097,
+            "entropy": 1.7917593717575073,
+            "total": 0.058712175805121655
+          },
+          "training_after": {
+            "policy": -0.011381242424249649,
+            "value": 0.09883159212768078,
+            "entropy": 1.7888518571853638,
+            "total": 0.020146035067737104
+          },
+          "training_result_sha256": "cbf5e36d8f82173a5525e9ad3627c804d66b19cd7766e90b06caf4f5f7038ed2",
+          "training_final_sha256": "2f9ecd925768d1e04fe9da2c3608f3cbef65976f210084163ec8e6ae5c05a066"
+        }
+      }
+    },
+    {
+      "history": 1,
+      "repeat": 2,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 1,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            4,
+            5,
+            2,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "seeds": {
+        "env": 2049757541,
+        "ppo": 2954095575
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "3c93754e1db0aa65acd0e24d3855703332a9a1484efa4d5c261bc3f94337be04",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "f3af596f1f0a2b64c69b3c3940afc234892a71eabc2edfcc410c8a527ff96137"
+      },
+      "training_batch_sha256": "16f74f5c057f7281fe1ad63f8782a163a33a30078fbc4ff7d5d956612825943c",
+      "evaluation_batch_fingerprint": "0970c52edb461aab009f15b3d4762a16fa385d27f449d6731e8b407be2e7ee6b",
+      "evaluation_batch_sha256": "adac44b8621e67e196731ccc2f4a5ee2578a2876bf27e6b36c08778b36913985",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -7.450580596923828e-09,
+            "value": 0.14683042466640472,
+            "entropy": 1.7917593717575073,
+            "total": 0.05549761116504669
+          },
+          "after": {
+            "policy": 0.0002866387367248535,
+            "value": 0.0899210125207901,
+            "entropy": 1.7883215546607971,
+            "total": 0.027363929450511932
+          },
+          "training_before": {
+            "policy": -6.51925802230835e-09,
+            "value": 0.20943107828497887,
+            "entropy": 1.7917593717575073,
+            "total": 0.08679793890565633
+          },
+          "training_after": {
+            "policy": -0.004415374249219894,
+            "value": 0.11852558143436909,
+            "entropy": 1.7883443236351013,
+            "total": 0.036963973231613635
+          },
+          "training_result_sha256": "90edbe6b1be959c8e5704613597c9078a9fc6f9e5be72139d6540983a2c31059",
+          "training_final_sha256": "4f7acc8ea742bd7481b846cff8cbddda55575d1f87b69e7afaa677fbde8a18e8"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -7.450580596923828e-09,
+            "value": 0.14683042466640472,
+            "entropy": 1.7917593717575073,
+            "total": 0.05549761116504669
+          },
+          "after": {
+            "policy": -0.001425378955900669,
+            "value": 0.11998629756271839,
+            "entropy": 1.790613740682602,
+            "total": 0.04066163241863251
+          },
+          "training_before": {
+            "policy": -6.51925802230835e-09,
+            "value": 0.20943107828497887,
+            "entropy": 1.7917593717575073,
+            "total": 0.08679793890565633
+          },
+          "training_after": {
+            "policy": -0.004861452151089907,
+            "value": 0.1721946094185114,
+            "entropy": 1.7906213104724884,
+            "total": 0.0633296394534409
+          },
+          "training_result_sha256": "51e4fb4e7064ee52bcceff0d1ddd31e08c1c0d3dd86c71bd99ae75269e9416cf",
+          "training_final_sha256": "795a1bec668fd08a8eb3204eca4854652c98210e7088f17621f525044af90ecc"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -7.450580596923828e-09,
+            "value": 0.14683042466640472,
+            "entropy": 1.7917593717575073,
+            "total": 0.05549761116504669
+          },
+          "after": {
+            "policy": -0.000805865041911602,
+            "value": 0.11366412416100502,
+            "entropy": 1.7879388928413391,
+            "total": 0.03814680811017752
+          },
+          "training_before": {
+            "policy": -6.51925802230835e-09,
+            "value": 0.20943107828497887,
+            "entropy": 1.7917593717575073,
+            "total": 0.08679793890565633
+          },
+          "training_after": {
+            "policy": -0.014136363286525011,
+            "value": 0.11644505895674229,
+            "entropy": 1.788173258304596,
+            "total": 0.026204433608800176
+          },
+          "training_result_sha256": "a8a2d633ecb12ab4c2bbe1d959791f3a980bb77f865f015ffd1769dc4435c292",
+          "training_final_sha256": "5ab8093372a672cc0df5c6b241e71869966929f1e836bae9f4439821d8a464ee"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -7.450580596923828e-09,
+            "value": 0.14683042466640472,
+            "entropy": 1.7917593717575073,
+            "total": 0.05549761116504669
+          },
+          "after": {
+            "policy": -0.0013921568170189857,
+            "value": 0.10741246305406094,
+            "entropy": 1.788425236940384,
+            "total": 0.03442982234060764
+          },
+          "training_before": {
+            "policy": -6.51925802230835e-09,
+            "value": 0.20943107828497887,
+            "entropy": 1.7917593717575073,
+            "total": 0.08679793890565633
+          },
+          "training_after": {
+            "policy": -0.01404159003868699,
+            "value": 0.11855992674827576,
+            "entropy": 1.7886492609977722,
+            "total": 0.027351880725473163
+          },
+          "training_result_sha256": "4e2e7d22b3652b1b86b24caadb2597bcb3bf26ceabcfa4bb6f2c78308a6636ce",
+          "training_final_sha256": "0fb52b2a0180df943ce82de63ae2067162a16331e2c829e03b9189690c373a81"
+        }
+      }
+    },
+    {
+      "history": 2,
+      "repeat": 0,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 2,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            3,
+            4,
+            0,
+            2,
+            5,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 3246604782,
+        "ppo": 2341543942
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "3aa35d91f4e076095ba8a335c6608af48c36aebecd164954e4371e965561ab69",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "a57af3dfb1a3fbf5a9013ff7b0ba4c4f80265d131c8240d0404efac96c13661c"
+      },
+      "training_batch_sha256": "d6c1442348902c590ee8a1c73bb3145e8dfe95f54efc6ea57e38592111a97c0c",
+      "evaluation_batch_fingerprint": "a8dd84992741b869386cc2b09ec5629050cddbf1e8ec21c92a410a81f674feb4",
+      "evaluation_batch_sha256": "a4c852aad014cdd80a2cee842734cb90002173d2f5fd21178fa780d40f485e75",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -1.955777406692505e-08,
+            "value": 0.20418057218194008,
+            "entropy": 1.7917593717575073,
+            "total": 0.0841726728156209
+          },
+          "after": {
+            "policy": 0.004282386042177677,
+            "value": 0.126774987205863,
+            "entropy": 1.787368893623352,
+            "total": 0.04979619070887566
+          },
+          "training_before": {
+            "policy": -2.6891939342021942e-08,
+            "value": 0.23113065585494041,
+            "entropy": 1.7917593717575073,
+            "total": 0.09764770731795579
+          },
+          "training_after": {
+            "policy": -0.0054877601796761155,
+            "value": 0.14436283148825169,
+            "entropy": 1.7873628735542297,
+            "total": 0.04882002682890743
+          },
+          "training_result_sha256": "dcb8526a201874df4d2e9681655e4d8524ece44d661d39573d888140b69afc52",
+          "training_final_sha256": "3d7be2a3a658a2b0baf6fa9e8fc41ba8265098b3f4a661f0ac51b26e50d5cdb8"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -1.955777406692505e-08,
+            "value": 0.20418057218194008,
+            "entropy": 1.7917593717575073,
+            "total": 0.0841726728156209
+          },
+          "after": {
+            "policy": 0.0005726134404540062,
+            "value": 0.17412113025784492,
+            "entropy": 1.791230171918869,
+            "total": 0.06972087685018778
+          },
+          "training_before": {
+            "policy": -2.6891939342021942e-08,
+            "value": 0.23113065585494041,
+            "entropy": 1.7917593717575073,
+            "total": 0.09764770731795579
+          },
+          "training_after": {
+            "policy": -0.00314288679510355,
+            "value": 0.19809650629758835,
+            "entropy": 1.7912300825119019,
+            "total": 0.0779930655285716
+          },
+          "training_result_sha256": "0724a14541e51e8f3abc9941d64a1afa36c44b42a1a984f48b5bba42644e533c",
+          "training_final_sha256": "4141b68549b54ed6ea2267dc35c55f4d78e72b75d9c15f3788c38b7fb93d321c"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -1.955777406692505e-08,
+            "value": 0.20418057218194008,
+            "entropy": 1.7917593717575073,
+            "total": 0.0841726728156209
+          },
+          "after": {
+            "policy": -0.0010889749974012375,
+            "value": 0.10626912489533424,
+            "entropy": 1.789191722869873,
+            "total": 0.03415367022156715
+          },
+          "training_before": {
+            "policy": -2.6891939342021942e-08,
+            "value": 0.23113065585494041,
+            "entropy": 1.7917593717575073,
+            "total": 0.09764770731795579
+          },
+          "training_after": {
+            "policy": -0.013514702208340168,
+            "value": 0.11400607042014599,
+            "entropy": 1.7893007397651672,
+            "total": 0.02559532560408115
+          },
+          "training_result_sha256": "4662b02238d6f1ab05e7f7b69f4bc28b3bda525d02dd1d4aad5321c11945015b",
+          "training_final_sha256": "891daf38ed5fbec02fab7e92770f7b57ed7abf4c0a7e62b3b745154068c6e7a7"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -1.955777406692505e-08,
+            "value": 0.20418057218194008,
+            "entropy": 1.7917593717575073,
+            "total": 0.0841726728156209
+          },
+          "after": {
+            "policy": -0.0009749922901391983,
+            "value": 0.10292493924498558,
+            "entropy": 1.7891293466091156,
+            "total": 0.03259618386626244
+          },
+          "training_before": {
+            "policy": -2.6891939342021942e-08,
+            "value": 0.23113065585494041,
+            "entropy": 1.7917593717575073,
+            "total": 0.09764770731795579
+          },
+          "training_after": {
+            "policy": -0.013010065304115415,
+            "value": 0.11342943832278252,
+            "entropy": 1.7892332971096039,
+            "total": 0.025812320886179803
+          },
+          "training_result_sha256": "e4f948d8018e1a5ca5268963ad59e371b33eb4efe8fa6fcaf487c213074c8abb",
+          "training_final_sha256": "f9529c12c2f618a654c8943fbcf47ca590d6900872dc4e7816ba71b5c43b3ce7"
+        }
+      }
+    },
+    {
+      "history": 2,
+      "repeat": 1,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 2,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            3,
+            4,
+            0,
+            2,
+            5,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 1955725942,
+        "ppo": 4070536085
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "3aa35d91f4e076095ba8a335c6608af48c36aebecd164954e4371e965561ab69",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "a57af3dfb1a3fbf5a9013ff7b0ba4c4f80265d131c8240d0404efac96c13661c"
+      },
+      "training_batch_sha256": "d6cdd745777929df042b3311f7487e9c82555e3d54c0b15aea817d38bd5a8ed2",
+      "evaluation_batch_fingerprint": "8f02b238a931db4950125c20a7802f310faf704b7b7eb56567a12e4f3df79e02",
+      "evaluation_batch_sha256": "a456a3c48ddafbdbbbc74bdfd3bd3e5d08fde120300a9ee9328996ac4a208774",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.14805709198117256,
+            "entropy": 1.7917593717575073,
+            "total": 0.056110953669995065
+          },
+          "after": {
+            "policy": -0.0010606858413666487,
+            "value": 0.09198303706943989,
+            "entropy": 1.7875889241695404,
+            "total": 0.02705494345165789
+          },
+          "training_before": {
+            "policy": -5.3551048040390015e-09,
+            "value": 0.26843205466866493,
+            "entropy": 1.7917593717575073,
+            "total": 0.11629842826165258
+          },
+          "training_after": {
+            "policy": -0.003220602869987488,
+            "value": 0.17335618287324905,
+            "entropy": 1.7876454889774323,
+            "total": 0.06558103367686272
+          },
+          "training_result_sha256": "edd29bdafbc519560903c44ea577b9f10d199d68a144de310c0f7cb39429bb71",
+          "training_final_sha256": "711b6930bc4f228696a921fd2079ff719abd0995a4cbb34c5d86fa64072563ab"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.14805709198117256,
+            "entropy": 1.7917593717575073,
+            "total": 0.056110953669995065
+          },
+          "after": {
+            "policy": -0.0017708740197122097,
+            "value": 0.12473180890083313,
+            "entropy": 1.7912001013755798,
+            "total": 0.042683029416948556
+          },
+          "training_before": {
+            "policy": -5.3551048040390015e-09,
+            "value": 0.26843205466866493,
+            "entropy": 1.7917593717575073,
+            "total": 0.11629842826165258
+          },
+          "training_after": {
+            "policy": -0.002573148114606738,
+            "value": 0.2328208051621914,
+            "entropy": 1.7912095487117767,
+            "total": 0.09592515897937119
+          },
+          "training_result_sha256": "6bfb01812d7c75a282abc0de8581feff6959a375b7a8000860bc5e55b72b387b",
+          "training_final_sha256": "3fb04526f766bb2e3b85dab9669029bbc654d8c25daa73807a81ccfabce6eaed"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.14805709198117256,
+            "entropy": 1.7917593717575073,
+            "total": 0.056110953669995065
+          },
+          "after": {
+            "policy": -0.006850362056866288,
+            "value": 0.1140789296478033,
+            "entropy": 1.788947582244873,
+            "total": 0.03229962694458663
+          },
+          "training_before": {
+            "policy": -5.3551048040390015e-09,
+            "value": 0.26843205466866493,
+            "entropy": 1.7917593717575073,
+            "total": 0.11629842826165258
+          },
+          "training_after": {
+            "policy": -0.010171718895435333,
+            "value": 0.1342371590435505,
+            "entropy": 1.7889827191829681,
+            "total": 0.03905703343451023
+          },
+          "training_result_sha256": "fa14e2e39b62d287a9a8d73868d48ebb905fea5b48f3ce18e0ec5c294d56a6f9",
+          "training_final_sha256": "0afdba5cb47f1d318176631bef3f657a2383b3785549d7efad2166662bb574c5"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.14805709198117256,
+            "entropy": 1.7917593717575073,
+            "total": 0.056110953669995065
+          },
+          "after": {
+            "policy": -0.006914842640981078,
+            "value": 0.09553986042737961,
+            "entropy": 1.7895209789276123,
+            "total": 0.022959877783432604
+          },
+          "training_before": {
+            "policy": -5.3551048040390015e-09,
+            "value": 0.26843205466866493,
+            "entropy": 1.7917593717575073,
+            "total": 0.11629842826165258
+          },
+          "training_after": {
+            "policy": -0.009971858002245426,
+            "value": 0.134804155677557,
+            "entropy": 1.789528876543045,
+            "total": 0.03953493107110262
+          },
+          "training_result_sha256": "b23663bb3b927e0fbd99b5efdfe32a80f8fbd488df74f475d44fac7950761b9c",
+          "training_final_sha256": "6a3a4df6d994a1f4f734b8f7490d8e395836330dbfbd7d39c43428089496a4c1"
+        }
+      }
+    },
+    {
+      "history": 2,
+      "repeat": 2,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 2,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            3,
+            4,
+            0,
+            2,
+            5,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 407848842,
+        "ppo": 1013321645
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "3aa35d91f4e076095ba8a335c6608af48c36aebecd164954e4371e965561ab69",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "a57af3dfb1a3fbf5a9013ff7b0ba4c4f80265d131c8240d0404efac96c13661c"
+      },
+      "training_batch_sha256": "58124eae898cdbf1843e9fed9aa071b5276e91337dcdc4b2c4b2920a6f06472f",
+      "evaluation_batch_fingerprint": "c1eb9fcb3a577544562aa023797fb56d73b29e01ac86204be76a3ef4c08e3bc8",
+      "evaluation_batch_sha256": "5740c2fe1b6ac1fdcfec229e3f70c072e9158691533c94b924938dcbb15ab686",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 9.080395102500916e-09,
+            "value": 0.18239180743694305,
+            "entropy": 1.7917593717575073,
+            "total": 0.07327831908129155
+          },
+          "after": {
+            "policy": -0.0038934568874537945,
+            "value": 0.11800499260425568,
+            "entropy": 1.7879381477832794,
+            "total": 0.03722965793684125
+          },
+          "training_before": {
+            "policy": 3.725290298461914e-09,
+            "value": 0.157830024138093,
+            "entropy": 1.7917593717575073,
+            "total": 0.06099742207676172
+          },
+          "training_after": {
+            "policy": -0.005074450746178627,
+            "value": 0.09787968173623085,
+            "entropy": 1.7879357635974884,
+            "total": 0.025986032485961912
+          },
+          "training_result_sha256": "f6a940ca0999e1fc16cbaa67d38634364f8f86cca809153a541be059de0b0daf",
+          "training_final_sha256": "e9166d652f59b727b9390deed78313d0de9f334df2540ab4ffea3dbc3f80999a"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 9.080395102500916e-09,
+            "value": 0.18239180743694305,
+            "entropy": 1.7917593717575073,
+            "total": 0.07327831908129155
+          },
+          "after": {
+            "policy": -0.002045203698799014,
+            "value": 0.15609264932572842,
+            "entropy": 1.791293203830719,
+            "total": 0.058088188925758004
+          },
+          "training_before": {
+            "policy": 3.725290298461914e-09,
+            "value": 0.157830024138093,
+            "entropy": 1.7917593717575073,
+            "total": 0.06099742207676172
+          },
+          "training_after": {
+            "policy": -0.0027600396424531937,
+            "value": 0.1331596691161394,
+            "entropy": 1.7912946045398712,
+            "total": 0.0459068488702178
+          },
+          "training_result_sha256": "701ef7dae5e6dbd6420698e8bdc5d624affd19c55198a295651b700854795655",
+          "training_final_sha256": "c685c1f179dfb60cba2bdbf3f5ff429691cb261de1458baa84cfe9a14e422a13"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 9.080395102500916e-09,
+            "value": 0.18239180743694305,
+            "entropy": 1.7917593717575073,
+            "total": 0.07327831908129155
+          },
+          "after": {
+            "policy": -0.006375242490321398,
+            "value": 0.10413609631359577,
+            "entropy": 1.7892699837684631,
+            "total": 0.027800105828791857
+          },
+          "training_before": {
+            "policy": 3.725290298461914e-09,
+            "value": 0.157830024138093,
+            "entropy": 1.7917593717575073,
+            "total": 0.06099742207676172
+          },
+          "training_after": {
+            "policy": -0.008798647671937943,
+            "value": 0.08631311357021332,
+            "entropy": 1.7892381846904755,
+            "total": 0.016465527266263963
+          },
+          "training_result_sha256": "c1b26ca9dd65c31a56d6232367a6fbb1575bcb543b8d4940a2579496134840b9",
+          "training_final_sha256": "f6e32340f528f88fecd90ce1a741dc19ef6309256cd8768ff3fe1d5dffb685ef"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 9.080395102500916e-09,
+            "value": 0.18239180743694305,
+            "entropy": 1.7917593717575073,
+            "total": 0.07327831908129155
+          },
+          "after": {
+            "policy": -0.006159980781376362,
+            "value": 0.10468865931034088,
+            "entropy": 1.789395034313202,
+            "total": 0.02829039853066206
+          },
+          "training_before": {
+            "policy": 3.725290298461914e-09,
+            "value": 0.157830024138093,
+            "entropy": 1.7917593717575073,
+            "total": 0.06099742207676172
+          },
+          "training_after": {
+            "policy": -0.00883748009800911,
+            "value": 0.08591918647289276,
+            "entropy": 1.7893576622009277,
+            "total": 0.016228536516427992
+          },
+          "training_result_sha256": "ebd55ae28ba7152b914423f778fc7e70ab4dfdb4700248a9eda808f1ed656af9",
+          "training_final_sha256": "d75f1084e452cba6f9f0d359556abc5f38bda13d5df9d27c1c7d21302bcd3238"
+        }
+      }
+    },
+    {
+      "history": 3,
+      "repeat": 0,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 3,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            1,
+            0,
+            5,
+            4,
+            2,
+            3
+          ]
+        }
+      },
+      "seeds": {
+        "env": 1351589126,
+        "ppo": 1852127063
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "e22be4298da3f24323e5e847fa648931f78010cd51c1ef3d8f3792d37d70eb8d",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "868b0e9ad6a60bf14f45bbe226b813a4d4a9611ea383a3c4b9d7c7c5b59667d1"
+      },
+      "training_batch_sha256": "239105f7deaf58e1e2112884c4de4a4bcbd8185625aefb752e65c7f5b71b9800",
+      "evaluation_batch_fingerprint": "9b09a77c52c9dab20a4cb1944b54f0f2c7f815871576fc99b2f7bb38f0925b11",
+      "evaluation_batch_sha256": "76db04997e14d3bf0785e0ad7f5a93324048586c7ecafc46e9a95c680bec5310",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -1.1292286217212677e-08,
+            "value": 0.19185872748494148,
+            "entropy": 1.7917593717575073,
+            "total": 0.07801175873260945
+          },
+          "after": {
+            "policy": -0.000551211298443377,
+            "value": 0.1236447673290968,
+            "entropy": 1.7888761460781097,
+            "total": 0.04338241090532392
+          },
+          "training_before": {
+            "policy": 2.8870999813079834e-08,
+            "value": 0.18520259484648705,
+            "entropy": 1.7917593717575073,
+            "total": 0.07468373257666826
+          },
+          "training_after": {
+            "policy": -0.0026661353185772896,
+            "value": 0.11074064671993256,
+            "entropy": 1.7888716757297516,
+            "total": 0.03481547128409147
+          },
+          "training_result_sha256": "a0368b30518a8ef77c92bd92747fabdf9b06edb9d437b2e3b60333caaeb8dd63",
+          "training_final_sha256": "86a004298c7a1e134741ea3b960bd1d24698912d5c02ad9ed65cca58c3de8968"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -1.1292286217212677e-08,
+            "value": 0.19185872748494148,
+            "entropy": 1.7917593717575073,
+            "total": 0.07801175873260945
+          },
+          "after": {
+            "policy": -0.0016737753758206964,
+            "value": 0.16084416955709457,
+            "entropy": 1.791108101606369,
+            "total": 0.0608372283866629
+          },
+          "training_before": {
+            "policy": 2.8870999813079834e-08,
+            "value": 0.18520259484648705,
+            "entropy": 1.7917593717575073,
+            "total": 0.07468373257666826
+          },
+          "training_after": {
+            "policy": -0.0030896831303834915,
+            "value": 0.1520676389336586,
+            "entropy": 1.7911083698272705,
+            "total": 0.055033052638173104
+          },
+          "training_result_sha256": "2bba4589a7b562ac4b05078c734d6260c7e074baff814bbef5af9891381f59dc",
+          "training_final_sha256": "8e0dc9068f85a0e6c629669401f42c050e9983c924ad7639f819ee8a774ec770"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -1.1292286217212677e-08,
+            "value": 0.19185872748494148,
+            "entropy": 1.7917593717575073,
+            "total": 0.07801175873260945
+          },
+          "after": {
+            "policy": -0.0035118547966703773,
+            "value": 0.1237704623490572,
+            "entropy": 1.7898739278316498,
+            "total": 0.04047463709954172
+          },
+          "training_before": {
+            "policy": 2.8870999813079834e-08,
+            "value": 0.18520259484648705,
+            "entropy": 1.7917593717575073,
+            "total": 0.07468373257666826
+          },
+          "training_after": {
+            "policy": -0.012363338842988014,
+            "value": 0.105066804215312,
+            "entropy": 1.78988716006279,
+            "total": 0.02227119166404009
+          },
+          "training_result_sha256": "c89e84faf3ef4e5310817af8a5aa766cc7c577b802c27836b7e768000b559b82",
+          "training_final_sha256": "86ecd54ef793acc652d2d91737217a59e3b5df5e9ebfd900671a46e482500612"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -1.1292286217212677e-08,
+            "value": 0.19185872748494148,
+            "entropy": 1.7917593717575073,
+            "total": 0.07801175873260945
+          },
+          "after": {
+            "policy": -0.0037302564596757293,
+            "value": 0.12140695191919804,
+            "entropy": 1.7899788916110992,
+            "total": 0.039073430583812296
+          },
+          "training_before": {
+            "policy": 2.8870999813079834e-08,
+            "value": 0.18520259484648705,
+            "entropy": 1.7917593717575073,
+            "total": 0.07468373257666826
+          },
+          "training_after": {
+            "policy": -0.012002991512417793,
+            "value": 0.10484808497130871,
+            "entropy": 1.7900088131427765,
+            "total": 0.022520962841808795
+          },
+          "training_result_sha256": "95226e07e7859c5a3a4bdc81e6efc5791a3109c317d3333525ec18e69c9fc874",
+          "training_final_sha256": "9d209f5399b3be4698b7b51647013db070bd5ef1092ef7c2a641c6e6656ab5b6"
+        }
+      }
+    },
+    {
+      "history": 3,
+      "repeat": 1,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 3,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            1,
+            0,
+            5,
+            4,
+            2,
+            3
+          ]
+        }
+      },
+      "seeds": {
+        "env": 1645633341,
+        "ppo": 2064471375
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "e22be4298da3f24323e5e847fa648931f78010cd51c1ef3d8f3792d37d70eb8d",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "868b0e9ad6a60bf14f45bbe226b813a4d4a9611ea383a3c4b9d7c7c5b59667d1"
+      },
+      "training_batch_sha256": "004c9c84785a552cb0c491141eadf3b97bfdcaf31759c5f94f85a41385858a5e",
+      "evaluation_batch_fingerprint": "1167888c7308b8ef475cfff672174c917b5df493c77bb2f4a75f0e5795857c32",
+      "evaluation_batch_sha256": "4151ef0253d0072b785799303438471f7888003f35a6eb699fb78d0dc64a0d80",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 3.4226104617118835e-08,
+            "value": 0.1839381605386734,
+            "entropy": 1.7917593717575073,
+            "total": 0.07405152077786624
+          },
+          "after": {
+            "policy": 0.002993821632117033,
+            "value": 0.11763693206012249,
+            "entropy": 1.7884635627269745,
+            "total": 0.04392765203490853
+          },
+          "training_before": {
+            "policy": 1.4202669262886047e-08,
+            "value": 0.1429925039410591,
+            "entropy": 1.7917593717575073,
+            "total": 0.05357867245562374
+          },
+          "training_after": {
+            "policy": -0.0045107644982635975,
+            "value": 0.09198590368032455,
+            "entropy": 1.7884551584720612,
+            "total": 0.02359763575717807
+          },
+          "training_result_sha256": "cc986021370a7c2fd8d87b4d14568028461f6d74df73230a96889ff6d30038a8",
+          "training_final_sha256": "90714323bef1abe138dadc531521dd09b92da9ee36af404ccb9cc71a709596a3"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 3.4226104617118835e-08,
+            "value": 0.1839381605386734,
+            "entropy": 1.7917593717575073,
+            "total": 0.07405152077786624
+          },
+          "after": {
+            "policy": 0.0012994464486837387,
+            "value": 0.15318532846868038,
+            "entropy": 1.79082390666008,
+            "total": 0.05998387161642313
+          },
+          "training_before": {
+            "policy": 1.4202669262886047e-08,
+            "value": 0.1429925039410591,
+            "entropy": 1.7917593717575073,
+            "total": 0.05357867245562374
+          },
+          "training_after": {
+            "policy": -0.003603291464969516,
+            "value": 0.11787216179072857,
+            "entropy": 1.7908220291137695,
+            "total": 0.03742456913925707
+          },
+          "training_result_sha256": "da0bde195b590121542cd9e5b394d249feda5e26863bbd913aa2b98a4559471d",
+          "training_final_sha256": "e6f8eefc200fb604f5bd2e99030f136c5d65d0e2b83afc6840d87401e9edf64e"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 3.4226104617118835e-08,
+            "value": 0.1839381605386734,
+            "entropy": 1.7917593717575073,
+            "total": 0.07405152077786624
+          },
+          "after": {
+            "policy": 0.002762307529337704,
+            "value": 0.10607048124074936,
+            "entropy": 1.7888470590114594,
+            "total": 0.03790907755959779
+          },
+          "training_before": {
+            "policy": 1.4202669262886047e-08,
+            "value": 0.1429925039410591,
+            "entropy": 1.7917593717575073,
+            "total": 0.05357867245562374
+          },
+          "training_after": {
+            "policy": -0.011596900410950184,
+            "value": 0.09234267100691795,
+            "entropy": 1.7887961864471436,
+            "total": 0.016686473228037357
+          },
+          "training_result_sha256": "bc636439277eedf4c5dce5e884c78601904bba4d74e8031020a0c9dbad0602e8",
+          "training_final_sha256": "d9d10413f082b67ba21fcfe87a744ed277cffe19c7f3101d42d13d479f5a724c"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 3.4226104617118835e-08,
+            "value": 0.1839381605386734,
+            "entropy": 1.7917593717575073,
+            "total": 0.07405152077786624
+          },
+          "after": {
+            "policy": 0.0029659601859748363,
+            "value": 0.10780139453709126,
+            "entropy": 1.7888228297233582,
+            "total": 0.03897842915728689
+          },
+          "training_before": {
+            "policy": 1.4202669262886047e-08,
+            "value": 0.1429925039410591,
+            "entropy": 1.7917593717575073,
+            "total": 0.05357867245562374
+          },
+          "training_after": {
+            "policy": -0.011367084924131632,
+            "value": 0.09365301951766014,
+            "entropy": 1.7888061106204987,
+            "total": 0.017571363728493453
+          },
+          "training_result_sha256": "8e0c5d77ffcf61935650c64bdb6eb80f5ffab499d8cf6ac653f8a67d2f3d0999",
+          "training_final_sha256": "1abb5dc9f3166433071bb32780f56556d77fa2e2f1d4ede8a7578bf43fb12118"
+        }
+      }
+    },
+    {
+      "history": 3,
+      "repeat": 2,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 3,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            1,
+            0,
+            5,
+            4,
+            2,
+            3
+          ]
+        }
+      },
+      "seeds": {
+        "env": 3045252211,
+        "ppo": 2711210307
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "e22be4298da3f24323e5e847fa648931f78010cd51c1ef3d8f3792d37d70eb8d",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "868b0e9ad6a60bf14f45bbe226b813a4d4a9611ea383a3c4b9d7c7c5b59667d1"
+      },
+      "training_batch_sha256": "09740ab9f27738dc26530305e614f6a9de2af58d4952b8de004c98c287869a47",
+      "evaluation_batch_fingerprint": "0d5d5fbb4c3a02823584f6e77cd2213198f109b85f5dce44304be97fcba4afb9",
+      "evaluation_batch_sha256": "47ad6055008e360004d8a9459d6d85bba2b2ccd5595594cb3af7ca32b89b26ec",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -1.4202669262886047e-08,
+            "value": 0.1699556540697813,
+            "entropy": 1.7917593717575073,
+            "total": 0.06706021911464631
+          },
+          "after": {
+            "policy": 0.0040838459972292185,
+            "value": 0.10349640808999538,
+            "entropy": 1.788346141576767,
+            "total": 0.03794858862645924
+          },
+          "training_before": {
+            "policy": -1.6763806343078613e-08,
+            "value": 0.2011249177157879,
+            "entropy": 1.7917593717575073,
+            "total": 0.08264484837651252
+          },
+          "training_after": {
+            "policy": -0.0026772916316986084,
+            "value": 0.12656882219016552,
+            "entropy": 1.788349837064743,
+            "total": 0.042723621092736724
+          },
+          "training_result_sha256": "037b9c300936d174862519d46b298a9306bc38325cfdb20115ebc1d5a82a5c05",
+          "training_final_sha256": "bb7125edd4d833d3ffbf1fe1ec91f734ce35ffda406cb1aa9bf898fc6e0a7d8d"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -1.4202669262886047e-08,
+            "value": 0.1699556540697813,
+            "entropy": 1.7917593717575073,
+            "total": 0.06706021911464631
+          },
+          "after": {
+            "policy": 0.0009422691655345261,
+            "value": 0.13967546820640564,
+            "entropy": 1.7911946177482605,
+            "total": 0.052868057091254736
+          },
+          "training_before": {
+            "policy": -1.6763806343078613e-08,
+            "value": 0.2011249177157879,
+            "entropy": 1.7917593717575073,
+            "total": 0.08264484837651252
+          },
+          "training_after": {
+            "policy": -0.0021832138299942017,
+            "value": 0.1681569665670395,
+            "entropy": 1.791196197271347,
+            "total": 0.06398330748081207
+          },
+          "training_result_sha256": "55be730559c3d617207c6c5d45f63357c09f68e1e5178adb4432b8bffc03fe53",
+          "training_final_sha256": "b50b7377edc20d794cf47f4f25d8adf6f7faa3d9d678cbb29f9997e179e337d3"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -1.4202669262886047e-08,
+            "value": 0.1699556540697813,
+            "entropy": 1.7917593717575073,
+            "total": 0.06706021911464631
+          },
+          "after": {
+            "policy": 0.0042524393065832555,
+            "value": 0.10698175802826881,
+            "entropy": 1.7895463705062866,
+            "total": 0.03984785461565479
+          },
+          "training_before": {
+            "policy": -1.6763806343078613e-08,
+            "value": 0.2011249177157879,
+            "entropy": 1.7917593717575073,
+            "total": 0.08264484837651252
+          },
+          "training_after": {
+            "policy": -0.011224043555557728,
+            "value": 0.11983359046280384,
+            "entropy": 1.7894278466701508,
+            "total": 0.030798473209142686
+          },
+          "training_result_sha256": "2e45778121037cab7f7aab9a3ade5e49aa9cbd08544d150490a80241bdd2a3b8",
+          "training_final_sha256": "48fc86278f82ca800b64d6a923c7440488169bc1d638548aa339e5b90a1a7de3"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -1.4202669262886047e-08,
+            "value": 0.1699556540697813,
+            "entropy": 1.7917593717575073,
+            "total": 0.06706021911464631
+          },
+          "after": {
+            "policy": 0.004320883192121983,
+            "value": 0.10544914938509464,
+            "entropy": 1.7895910143852234,
+            "total": 0.03914954774081707
+          },
+          "training_before": {
+            "policy": -1.6763806343078613e-08,
+            "value": 0.2011249177157879,
+            "entropy": 1.7917593717575073,
+            "total": 0.08264484837651252
+          },
+          "training_after": {
+            "policy": -0.01096520060673356,
+            "value": 0.11972684413194656,
+            "entropy": 1.7894920706748962,
+            "total": 0.031003300752490758
+          },
+          "training_result_sha256": "1930d3e456ce59b0a8987cc7792f3bca43e2cf5f90be8d3024861a4d7863a2ba",
+          "training_final_sha256": "1413c72a2606a8067d2709aeff1fb583cc83f0a18f8c328cf22c007a1a3ddb04"
+        }
+      }
+    },
+    {
+      "history": 4,
+      "repeat": 0,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 4,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            3,
+            0,
+            2,
+            5,
+            4,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 2566979527,
+        "ppo": 2185394680
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "bf70be2f3a4e41140ce98cf4be19bd468874187fb6a9573aa951bdc309e493ed",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "d5a5702f21001a59a51626f5a7389ea591f72533bb109785b920e68c701db261"
+      },
+      "training_batch_sha256": "e982e12032529bb8575e63b5765c9416af8c23dba725dece382b50c8feb2d5b2",
+      "evaluation_batch_fingerprint": "fc96d785755139583a76887dfc32e8585238ce34abeb4477c58fa02967432239",
+      "evaluation_batch_sha256": "1288e649bb63f22fe06555031cab77f176ac1d7daafbed83d9def351b8ec1adf",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -1.3969838619232178e-09,
+            "value": 0.16624468564987183,
+            "entropy": 1.7917593717575073,
+            "total": 0.06520474771037697
+          },
+          "after": {
+            "policy": -0.001964395516552031,
+            "value": 0.1053700651973486,
+            "entropy": 1.7894288301467896,
+            "total": 0.032826348780654366
+          },
+          "training_before": {
+            "policy": -2.0081643015146255e-08,
+            "value": 0.15626929886639118,
+            "entropy": 1.7917593717575073,
+            "total": 0.0602170356339775
+          },
+          "training_after": {
+            "policy": -0.0033900149282999337,
+            "value": 0.10246970690786839,
+            "entropy": 1.7894294559955597,
+            "total": 0.02995054396567866
+          },
+          "training_result_sha256": "2a10c6c2f3536c54b35f7fd155a15c4e6e0c9b89af811f0daf75c75de12c4162",
+          "training_final_sha256": "e751127305193ce711a381f9fe1904e56e0b73ac644e0ed44b4c2caaf44f5b2c"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -1.3969838619232178e-09,
+            "value": 0.16624468564987183,
+            "entropy": 1.7917593717575073,
+            "total": 0.06520474771037697
+          },
+          "after": {
+            "policy": -0.0019013708806596696,
+            "value": 0.13880746625363827,
+            "entropy": 1.7911113798618317,
+            "total": 0.04959124844754115
+          },
+          "training_before": {
+            "policy": -2.0081643015146255e-08,
+            "value": 0.15626929886639118,
+            "entropy": 1.7917593717575073,
+            "total": 0.0602170356339775
+          },
+          "training_after": {
+            "policy": -0.003203094645868987,
+            "value": 0.13143259845674038,
+            "entropy": 1.7911105155944824,
+            "total": 0.04460209942655638
+          },
+          "training_result_sha256": "2cd27f3294e838586ff43a8f3bb31fd1d76171b032e60489f7827b701d41469a",
+          "training_final_sha256": "796f93e450f75cac1365eeab2b12f848fdd8275ae6e0a940194fee12e464b688"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -1.3969838619232178e-09,
+            "value": 0.16624468564987183,
+            "entropy": 1.7917593717575073,
+            "total": 0.06520474771037697
+          },
+          "after": {
+            "policy": -0.0039458011742681265,
+            "value": 0.10148380510509014,
+            "entropy": 1.7893460988998413,
+            "total": 0.02890264038927853
+          },
+          "training_before": {
+            "policy": -2.0081643015146255e-08,
+            "value": 0.15626929886639118,
+            "entropy": 1.7917593717575073,
+            "total": 0.0602170356339775
+          },
+          "training_after": {
+            "policy": -0.010876892367377877,
+            "value": 0.10039054788649082,
+            "entropy": 1.789340078830719,
+            "total": 0.021424980787560343
+          },
+          "training_result_sha256": "a3be4e7c19c497073a95fc3101fd4cf41c85090d3f98c1b38ce521c35d11dc50",
+          "training_final_sha256": "f79b4d76408cd6a958b55563988eaec9621bb3b60223ada7eda3fb00915f3f7d"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -1.3969838619232178e-09,
+            "value": 0.16624468564987183,
+            "entropy": 1.7917593717575073,
+            "total": 0.06520474771037697
+          },
+          "after": {
+            "policy": -0.004140853998251259,
+            "value": 0.10266804695129395,
+            "entropy": 1.7892544269561768,
+            "total": 0.029300625207833945
+          },
+          "training_before": {
+            "policy": -2.0081643015146255e-08,
+            "value": 0.15626929886639118,
+            "entropy": 1.7917593717575073,
+            "total": 0.0602170356339775
+          },
+          "training_after": {
+            "policy": -0.01073812274262309,
+            "value": 0.1013464666903019,
+            "entropy": 1.7892488837242126,
+            "total": 0.02204262176528573
+          },
+          "training_result_sha256": "064265be772816033db8eff5c2e30cd5a84ceee0fd8c174ca4be1911bae8270b",
+          "training_final_sha256": "5f74aa3eea205b8a4bacde99fea2c19039f239c0e9198c5c2b6c8eeeb0ed17d8"
+        }
+      }
+    },
+    {
+      "history": 4,
+      "repeat": 1,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 4,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            3,
+            0,
+            2,
+            5,
+            4,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 3739652298,
+        "ppo": 181801194
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "bf70be2f3a4e41140ce98cf4be19bd468874187fb6a9573aa951bdc309e493ed",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "d5a5702f21001a59a51626f5a7389ea591f72533bb109785b920e68c701db261"
+      },
+      "training_batch_sha256": "aa6e2e1d549eb2699e32d7275eda38937058ed2e25cdb839194e4dfcf88d5c77",
+      "evaluation_batch_fingerprint": "ecb0258c68d91fb2a7368b69e360155afca3af35be3b237ebc296168ff5cfb53",
+      "evaluation_batch_sha256": "6fd8b1edf6e6f1e6ade0edd7322ef062d0bb53f3ff52976a06f83e2c27f902c1",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 1.0244548320770264e-08,
+            "value": 0.1464163437485695,
+            "entropy": 1.7917593717575073,
+            "total": 0.05529058840125799
+          },
+          "after": {
+            "policy": 0.0012133242562413216,
+            "value": 0.0961114764213562,
+            "entropy": 1.787445306777954,
+            "total": 0.03139460939913988
+          },
+          "training_before": {
+            "policy": -1.6530975699424744e-08,
+            "value": 0.1671151015907526,
+            "entropy": 1.7917593717575073,
+            "total": 0.06563994054682552
+          },
+          "training_after": {
+            "policy": -0.005111862672492862,
+            "value": 0.10738855972886086,
+            "entropy": 1.7874329388141632,
+            "total": 0.030708087803795935
+          },
+          "training_result_sha256": "5a06eef6677250d3b93a265e703eba87d799ab6912a3a22d77212ab5210ff92e",
+          "training_final_sha256": "1fab750740d09ef7550c0eb3f401e11d6d588318057ccea8c7fe39c06be6806c"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 1.0244548320770264e-08,
+            "value": 0.1464163437485695,
+            "entropy": 1.7917593717575073,
+            "total": 0.05529058840125799
+          },
+          "after": {
+            "policy": -0.0018288022838532925,
+            "value": 0.12264860048890114,
+            "entropy": 1.790778934955597,
+            "total": 0.0415877086110413
+          },
+          "training_before": {
+            "policy": -1.6530975699424744e-08,
+            "value": 0.1671151015907526,
+            "entropy": 1.7917593717575073,
+            "total": 0.06563994054682552
+          },
+          "training_after": {
+            "policy": -0.0052447449415922165,
+            "value": 0.13994265720248222,
+            "entropy": 1.7907774448394775,
+            "total": 0.046818809211254114
+          },
+          "training_result_sha256": "d2b10d30165f6eddc6190d789bc8a34dcd56a2a3377f3602427f824c3e2dbf73",
+          "training_final_sha256": "a128ee2d9beeceb23c35bae9465d8244754db8ec45fa641eed6758d9cc85c393"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 1.0244548320770264e-08,
+            "value": 0.1464163437485695,
+            "entropy": 1.7917593717575073,
+            "total": 0.05529058840125799
+          },
+          "after": {
+            "policy": -0.006322674220427871,
+            "value": 0.0998992994427681,
+            "entropy": 1.7887411713600159,
+            "total": 0.025739563787356017
+          },
+          "training_before": {
+            "policy": -1.6530975699424744e-08,
+            "value": 0.1671151015907526,
+            "entropy": 1.7917593717575073,
+            "total": 0.06563994054682552
+          },
+          "training_after": {
+            "policy": -0.013583363499492407,
+            "value": 0.10462058149278164,
+            "entropy": 1.7885388433933258,
+            "total": 0.020841538812965153
+          },
+          "training_result_sha256": "e699aae760b1dfd173b97de8098feb1f21cad117c663d3a90dff1b1aa7a4ee9f",
+          "training_final_sha256": "9dad2153298be4d58d140c48f2b5ab5dde1f52f72fdc85a385496543b6e1bfca"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 1.0244548320770264e-08,
+            "value": 0.1464163437485695,
+            "entropy": 1.7917593717575073,
+            "total": 0.05529058840125799
+          },
+          "after": {
+            "policy": -0.006092917639762163,
+            "value": 0.0987587682902813,
+            "entropy": 1.788821041584015,
+            "total": 0.025398256089538336
+          },
+          "training_before": {
+            "policy": -1.6530975699424744e-08,
+            "value": 0.1671151015907526,
+            "entropy": 1.7917593717575073,
+            "total": 0.06563994054682552
+          },
+          "training_after": {
+            "policy": -0.013377082534134388,
+            "value": 0.10542820021510124,
+            "entropy": 1.78864386677742,
+            "total": 0.02145057890564203
+          },
+          "training_result_sha256": "97c8848d77ea3b1353ca215218e8c7ca1bf292e17285d235ab7c2bc630828703",
+          "training_final_sha256": "483c08ea8d2ed12126f6e4f0d4ebcf0a690ae047842c70512626a35c57360e11"
+        }
+      }
+    },
+    {
+      "history": 4,
+      "repeat": 2,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 4,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            3,
+            0,
+            2,
+            5,
+            4,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 553002834,
+        "ppo": 3649445665
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "bf70be2f3a4e41140ce98cf4be19bd468874187fb6a9573aa951bdc309e493ed",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "d5a5702f21001a59a51626f5a7389ea591f72533bb109785b920e68c701db261"
+      },
+      "training_batch_sha256": "190f0568abdac3ef7889f641adf707ef7cd88e334568cd589f6a136d291eada0",
+      "evaluation_batch_fingerprint": "6c56a2bbce9e556b4de1ca58e46f5549c780516eed1e7764af240636805dd514",
+      "evaluation_batch_sha256": "f9493be7766fb95c9de64e57c2b668142f54d7d4ca12fea97a8d73d31da8d143",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -4.656612873077393e-10,
+            "value": 0.14386292174458504,
+            "entropy": 1.7917593717575073,
+            "total": 0.05401386668905615
+          },
+          "after": {
+            "policy": 0.0004416524898260832,
+            "value": 0.09268924407660961,
+            "entropy": 1.790138691663742,
+            "total": 0.02888488761149347
+          },
+          "training_before": {
+            "policy": -1.0477378964424133e-08,
+            "value": 0.22059698030352592,
+            "entropy": 1.7917593717575073,
+            "total": 0.09238088595680892
+          },
+          "training_after": {
+            "policy": -0.002524671144783497,
+            "value": 0.14013995416462421,
+            "entropy": 1.790153682231903,
+            "total": 0.04964376911520958
+          },
+          "training_result_sha256": "141a9bd366a94a02132722f40ef2bdd07b030c17da7158ce6bb4c23834754ad9",
+          "training_final_sha256": "7288daec2656bae7f4931a4f63a3b93e644cdc2bab0b2088ae2a760b498ad244"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -4.656612873077393e-10,
+            "value": 0.14386292174458504,
+            "entropy": 1.7917593717575073,
+            "total": 0.05401386668905615
+          },
+          "after": {
+            "policy": 4.570488817989826e-05,
+            "value": 0.12010818719863892,
+            "entropy": 1.7915343642234802,
+            "total": 0.04218445484526455
+          },
+          "training_before": {
+            "policy": -1.0477378964424133e-08,
+            "value": 0.22059698030352592,
+            "entropy": 1.7917593717575073,
+            "total": 0.09238088595680892
+          },
+          "training_after": {
+            "policy": -0.0013524489477276802,
+            "value": 0.18711833283305168,
+            "entropy": 1.7915361821651459,
+            "total": 0.0742913556471467
+          },
+          "training_result_sha256": "4181e8e8c1e956f596e741d84e0b43477b5002751ee7bbc77f8b7b48058b00af",
+          "training_final_sha256": "b7edb68b129ff8bb220a256b7943336dbd0c9e63762631d44929b177300fdc8e"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -4.656612873077393e-10,
+            "value": 0.14386292174458504,
+            "entropy": 1.7917593717575073,
+            "total": 0.05401386668905615
+          },
+          "after": {
+            "policy": -0.0027712786104530096,
+            "value": 0.11416353099048138,
+            "entropy": 1.789018303155899,
+            "total": 0.03642030385322868
+          },
+          "training_before": {
+            "policy": -1.0477378964424133e-08,
+            "value": 0.22059698030352592,
+            "entropy": 1.7917593717575073,
+            "total": 0.09238088595680892
+          },
+          "training_after": {
+            "policy": -0.011098945513367653,
+            "value": 0.12914879247546196,
+            "entropy": 1.7891675233840942,
+            "total": 0.035583775490522385
+          },
+          "training_result_sha256": "4d7c0cb1bc41c45e47b964ee428cd0238ab61fb90ed550afdde53b12cc3e01f4",
+          "training_final_sha256": "716847ada63f7d7b3702c7bdded17a555dcb006b9ce6bb7745fc1f88504f3f66"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -4.656612873077393e-10,
+            "value": 0.14386292174458504,
+            "entropy": 1.7917593717575073,
+            "total": 0.05401386668905615
+          },
+          "after": {
+            "policy": -0.002977877389639616,
+            "value": 0.106484679505229,
+            "entropy": 1.789053052663803,
+            "total": 0.032373931836336856
+          },
+          "training_before": {
+            "policy": -1.0477378964424133e-08,
+            "value": 0.22059698030352592,
+            "entropy": 1.7917593717575073,
+            "total": 0.09238088595680892
+          },
+          "training_after": {
+            "policy": -0.01087347511202097,
+            "value": 0.12942645512521267,
+            "entropy": 1.7892100811004639,
+            "total": 0.035947651639580726
+          },
+          "training_result_sha256": "4b59bb1373288b193f41a02dda6f95c05382ffcca031689c96a16b7adf0da6c3",
+          "training_final_sha256": "5f75b445b71afc513e148394b195da1bb2f0f12b5b076b190c5005b94d5ced16"
+        }
+      }
+    },
+    {
+      "history": 5,
+      "repeat": 0,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 5,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            0,
+            5,
+            3,
+            2,
+            4,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 2345642833,
+        "ppo": 1871393186
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "fb3b2d115dd7392143dcec82283e71f7439b561c9b04627e6d62c31a0b5435b7",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "841717d1bfcdb1258ee7d7c8246232949f2388f55c671f8f5f58a104541b05ec"
+      },
+      "training_batch_sha256": "2c1de0fa09ea26a1fe85e75b00a411f647799c901c071be1516a29c1bdd53ef1",
+      "evaluation_batch_fingerprint": "285b0ae29c0df473a82503df486b2991fbfa28acbc9884c2bc041d363225b463",
+      "evaluation_batch_sha256": "80162e9413ee07096624cdd718edfbcf7f60ad7187b44ed82f4caaf10179bc44",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -2.3283064365386963e-09,
+            "value": 0.17424990981817245,
+            "entropy": 1.7917593717575073,
+            "total": 0.06920735886320471
+          },
+          "after": {
+            "policy": 0.002655832562595606,
+            "value": 0.1219366081058979,
+            "entropy": 1.7888316810131073,
+            "total": 0.04573581980541348
+          },
+          "training_before": {
+            "policy": 9.66247171163559e-09,
+            "value": 0.17033196985721588,
+            "entropy": 1.7917593717575073,
+            "total": 0.06724840087350457
+          },
+          "training_after": {
+            "policy": -0.006079967133700848,
+            "value": 0.1174965389072895,
+            "entropy": 1.7888535261154175,
+            "total": 0.034779767058789726
+          },
+          "training_result_sha256": "855ff62fd1fe06be997acc9468116e76ecb9716bd5fd7b22e500a24dae850bf5",
+          "training_final_sha256": "37dfb0fa6a380dee707ca11517dbf92c33d9abbce841453b52e77f4de12f74a9"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -2.3283064365386963e-09,
+            "value": 0.17424990981817245,
+            "entropy": 1.7917593717575073,
+            "total": 0.06920735886320471
+          },
+          "after": {
+            "policy": 0.0003406498581171036,
+            "value": 0.15477937832474709,
+            "entropy": 1.7914032936096191,
+            "total": 0.05981630608439445
+          },
+          "training_before": {
+            "policy": 9.66247171163559e-09,
+            "value": 0.17033196985721588,
+            "entropy": 1.7917593717575073,
+            "total": 0.06724840087350457
+          },
+          "training_after": {
+            "policy": -0.0032665092730894685,
+            "value": 0.1506471261382103,
+            "entropy": 1.7914053201675415,
+            "total": 0.05414300059434027
+          },
+          "training_result_sha256": "d2801c8b4b4308273ab184c1da118a7572ed9870fe44107f0fb909748aeb2cec",
+          "training_final_sha256": "210abb8f2281b499b61f5e094ced1b7b3aa9482638178dee41023763b9ebc010"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -2.3283064365386963e-09,
+            "value": 0.17424990981817245,
+            "entropy": 1.7917593717575073,
+            "total": 0.06920735886320471
+          },
+          "after": {
+            "policy": -0.0015349581371992826,
+            "value": 0.10847336612641811,
+            "entropy": 1.7898059785366058,
+            "total": 0.034803665140643716
+          },
+          "training_before": {
+            "policy": 9.66247171163559e-09,
+            "value": 0.17033196985721588,
+            "entropy": 1.7917593717575073,
+            "total": 0.06724840087350457
+          },
+          "training_after": {
+            "policy": -0.014033114537596703,
+            "value": 0.10092093050479889,
+            "entropy": 1.789838820695877,
+            "total": 0.01852896250784397
+          },
+          "training_result_sha256": "7f016c02b8d4d102d9388d218dbe348791f138228908dd0054cf700e4719496d",
+          "training_final_sha256": "77200f87947e7eb2e91dffe2d983c25a95c58ea423e4237541effbe521be2cd2"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -2.3283064365386963e-09,
+            "value": 0.17424990981817245,
+            "entropy": 1.7917593717575073,
+            "total": 0.06920735886320471
+          },
+          "after": {
+            "policy": -0.001608529593795538,
+            "value": 0.10857383161783218,
+            "entropy": 1.789895385503769,
+            "total": 0.034779432360082865
+          },
+          "training_before": {
+            "policy": 9.66247171163559e-09,
+            "value": 0.17033196985721588,
+            "entropy": 1.7917593717575073,
+            "total": 0.06724840087350457
+          },
+          "training_after": {
+            "policy": -0.013573876116424799,
+            "value": 0.10189508274197578,
+            "entropy": 1.7899217009544373,
+            "total": 0.01947444824501872
+          },
+          "training_result_sha256": "b3c1b05abda0cfa5b331289e52bbca7c7a16cff0e0a7e8609763d5cdd897cb90",
+          "training_final_sha256": "64e99b89f17a36c781418c2c750e608039e3c03fb476126503d92f45396a38b2"
+        }
+      }
+    },
+    {
+      "history": 5,
+      "repeat": 1,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 5,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            0,
+            5,
+            3,
+            2,
+            4,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 2818790465,
+        "ppo": 1350494850
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "fb3b2d115dd7392143dcec82283e71f7439b561c9b04627e6d62c31a0b5435b7",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "841717d1bfcdb1258ee7d7c8246232949f2388f55c671f8f5f58a104541b05ec"
+      },
+      "training_batch_sha256": "013500b70c9e944a9934fa4976ccadeb99ad67e9db954fe4d9158359a6bf3a02",
+      "evaluation_batch_fingerprint": "5954308a312ba1f8c6f4116896352749b81cdcbde0305fbbe01278a609bae5fd",
+      "evaluation_batch_sha256": "1885c14491dceb202e70eab1a2605c31b14c7c894c91b6b10b7760569d987780",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.19857146963477135,
+            "entropy": 1.7917593717575073,
+            "total": 0.08136814249679446
+          },
+          "after": {
+            "policy": -0.0008274293504655361,
+            "value": 0.13929618149995804,
+            "entropy": 1.788798838853836,
+            "total": 0.05093267301097512
+          },
+          "training_before": {
+            "policy": 1.3969838619232178e-08,
+            "value": 0.18146474473178387,
+            "entropy": 1.7917593717575073,
+            "total": 0.07281479261815547
+          },
+          "training_after": {
+            "policy": -0.004738669842481613,
+            "value": 0.12777347303926945,
+            "entropy": 1.7887865900993347,
+            "total": 0.04126020077615976
+          },
+          "training_result_sha256": "ca9efa084d8495a9f13877c7ab68ab97ac372ba64f91210f9275ebe6c5cf3225",
+          "training_final_sha256": "34a2f03ebd47633e3e3c55455689e612e2b8f745715293717218412d63ad9a27"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.19857146963477135,
+            "entropy": 1.7917593717575073,
+            "total": 0.08136814249679446
+          },
+          "after": {
+            "policy": -0.0007591261528432369,
+            "value": 0.1770781297236681,
+            "entropy": 1.7914537489414215,
+            "total": 0.0698654012195766
+          },
+          "training_before": {
+            "policy": 1.3969838619232178e-08,
+            "value": 0.18146474473178387,
+            "entropy": 1.7917593717575073,
+            "total": 0.07281479261815547
+          },
+          "training_after": {
+            "policy": -0.002268729731440544,
+            "value": 0.16168786399066448,
+            "entropy": 1.7914524376392365,
+            "total": 0.060660677887499334
+          },
+          "training_result_sha256": "d9bdef380dc0cf9226a9ac2f1f46035ee4d1396ee142613a7a144a0fd7b76335",
+          "training_final_sha256": "2ad3ff616362c1355f6ba50b5ba12f83fab02009b376ae1e57976b8b93c7a0bb"
+        },
+        "aged_full": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.19857146963477135,
+            "entropy": 1.7917593717575073,
+            "total": 0.08136814249679446
+          },
+          "after": {
+            "policy": -0.0017706030048429966,
+            "value": 0.11449818685650826,
+            "entropy": 1.7892782986164093,
+            "total": 0.03758570743724704
+          },
+          "training_before": {
+            "policy": 1.3969838619232178e-08,
+            "value": 0.18146474473178387,
+            "entropy": 1.7917593717575073,
+            "total": 0.07281479261815547
+          },
+          "training_after": {
+            "policy": -0.013204073533415794,
+            "value": 0.11337524093687534,
+            "entropy": 1.7892273962497711,
+            "total": 0.025591272972524167
+          },
+          "training_result_sha256": "55fe0e34719b9a97a11b1a112a895906b839e09590fb4c89ed4ffd125d9d66c1",
+          "training_final_sha256": "7601dfc0b9baff02b63c51b8ba384d7b14cf194455fc4a9a6a3ae4d4f8888978"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": 1.3969838619232178e-09,
+            "value": 0.19857146963477135,
+            "entropy": 1.7917593717575073,
+            "total": 0.08136814249679446
+          },
+          "after": {
+            "policy": -0.0019232048653066158,
+            "value": 0.11709928326308727,
+            "entropy": 1.789268672466278,
+            "total": 0.03873375004157424
+          },
+          "training_before": {
+            "policy": 1.3969838619232178e-08,
+            "value": 0.18146474473178387,
+            "entropy": 1.7917593717575073,
+            "total": 0.07281479261815547
+          },
+          "training_after": {
+            "policy": -0.012832341715693474,
+            "value": 0.1149216964840889,
+            "entropy": 1.7891976237297058,
+            "total": 0.026736530289053918
+          },
+          "training_result_sha256": "12c29f5db004b26069d198b502bc15a0ebc5477feed0af5842d93f5399894ad0",
+          "training_final_sha256": "58dbf8b7818734c861132de86b78e78ca36a8bdfc099d6884e1bcc3b5fcb56ad"
+        }
+      }
+    },
+    {
+      "history": 5,
+      "repeat": 2,
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 5,
+        "total_steps": 1024,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 4,
+        "snapshot_fractions": [],
+        "checkpoint_fractions": [],
+        "shift": {
+          "kind": "actions",
+          "round": 4,
+          "perm": [
+            0,
+            5,
+            3,
+            2,
+            4,
+            1
+          ]
+        }
+      },
+      "seeds": {
+        "env": 820411062,
+        "ppo": 1410403056
+      },
+      "sources": {
+        "fresh": {
+          "tag": "age0.00",
+          "path": "checkpoints/age0.00.pt",
+          "sha256": "fb3b2d115dd7392143dcec82283e71f7439b561c9b04627e6d62c31a0b5435b7",
+          "global_step": 1024,
+          "iteration": 1
+        },
+        "chain_sha256": "841717d1bfcdb1258ee7d7c8246232949f2388f55c671f8f5f58a104541b05ec"
+      },
+      "training_batch_sha256": "aa8c93f4b24b9c40efeb40ede3d534fac0bbac4beb8ffda354de8f537a49c388",
+      "evaluation_batch_fingerprint": "75090d7f4fa7c3e986cd187c07d91ee0ea3028019a831d2c18215b92b7749179",
+      "evaluation_batch_sha256": "3298df73fc0d1ceac126639d4d0d2c7b97e9bde05cc936167f479f5a8aa37dd0",
+      "cells": {
+        "fresh_full": {
+          "before": {
+            "policy": -1.7229467630386353e-08,
+            "value": 0.1998697817325592,
+            "entropy": 1.7917593717575073,
+            "total": 0.0820172799192369
+          },
+          "after": {
+            "policy": -0.0012398944236338139,
+            "value": 0.13988381437957287,
+            "entropy": 1.7891148030757904,
+            "total": 0.050810864735394715
+          },
+          "training_before": {
+            "policy": 1.4435499906539917e-08,
+            "value": 0.15796785056591034,
+            "entropy": 1.7917593717575073,
+            "total": 0.06106634600088
+          },
+          "training_after": {
+            "policy": -0.004504374228417873,
+            "value": 0.11103390343487263,
+            "entropy": 1.7891112565994263,
+            "total": 0.033121464923024174
+          },
+          "training_result_sha256": "00c0439344506890cc4b9fbc3f98c0956df0e76e5b031e9e294c8641d3a32ea6",
+          "training_final_sha256": "616bd23427a2e709c13199f9ead43b6a508cfaf3955fc21681bca2a8b91e5667"
+        },
+        "fresh_head_only": {
+          "before": {
+            "policy": -1.7229467630386353e-08,
+            "value": 0.1998697817325592,
+            "entropy": 1.7917593717575073,
+            "total": 0.0820172799192369
+          },
+          "after": {
+            "policy": -0.000712111359462142,
+            "value": 0.17793553322553635,
+            "entropy": 1.7914514243602753,
+            "total": 0.07034114100970328
+          },
+          "training_before": {
+            "policy": 1.4435499906539917e-08,
+            "value": 0.15796785056591034,
+            "entropy": 1.7917593717575073,
+            "total": 0.06106634600088
+          },
+          "training_after": {
+            "policy": -0.00214603403583169,
+            "value": 0.14014342427253723,
+            "entropy": 1.791452795267105,
+            "total": 0.05001115014776587
+          },
+          "training_result_sha256": "bcda02e385342c9fc9292e2f8bae0c1ee93303da066b7ff14ee40d1b8e2d6f7d",
+          "training_final_sha256": "ac6fef2cc590dc00c59820dd6b9379a9b8c57367df72fd724cf75abf1430c39a"
+        },
+        "aged_full": {
+          "before": {
+            "policy": -1.7229467630386353e-08,
+            "value": 0.1998697817325592,
+            "entropy": 1.7917593717575073,
+            "total": 0.0820172799192369
+          },
+          "after": {
+            "policy": -0.005640847608447075,
+            "value": 0.11223842576146126,
+            "entropy": 1.7890642881393433,
+            "total": 0.032587722390890125
+          },
+          "training_before": {
+            "policy": 1.4435499906539917e-08,
+            "value": 0.15796785056591034,
+            "entropy": 1.7917593717575073,
+            "total": 0.06106634600088
+          },
+          "training_after": {
+            "policy": -0.014730176888406277,
+            "value": 0.10208065435290337,
+            "entropy": 1.7887361943721771,
+            "total": 0.018422788344323635
+          },
+          "training_result_sha256": "dd53d36e5410d0b5c809abc7bb26436d40a383dd6cb5fa7f0e3d9b2d35b1ab8b",
+          "training_final_sha256": "10947ba1c048a6d13e96067f3e1e763c23b5500fe1b3cb30f65b6d7fbcb69b1a"
+        },
+        "aged_head_only": {
+          "before": {
+            "policy": -1.7229467630386353e-08,
+            "value": 0.1998697817325592,
+            "entropy": 1.7917593717575073,
+            "total": 0.0820172799192369
+          },
+          "after": {
+            "policy": -0.005867155501618981,
+            "value": 0.1154277753084898,
+            "entropy": 1.789216935634613,
+            "total": 0.033954562796279786
+          },
+          "training_before": {
+            "policy": 1.4435499906539917e-08,
+            "value": 0.15796785056591034,
+            "entropy": 1.7917593717575073,
+            "total": 0.06106634600088
+          },
+          "training_after": {
+            "policy": -0.014284877805039287,
+            "value": 0.10306085087358952,
+            "entropy": 1.7888906300067902,
+            "total": 0.019356641331687574
+          },
+          "training_result_sha256": "20bec5ae93a062d82ed0c679d95e815de56760428dc46aff7d4511013130683d",
+          "training_final_sha256": "0fbd974c51fe3123e60b6cd72eb2098533d5fca38c0b9c5cc235880bcd0c4d89"
+        }
+      }
+    }
+  ],
+  "contrasts": {
+    "heldout_full_policy": {
+      "mean": -0.003396411287313741,
+      "ci95": [
+        -0.004752212162029355,
+        -0.0020406104125981275
+      ],
+      "per_history": [
+        -0.004127752734348178,
+        -0.0032735016817847886,
+        -0.004547607619315386,
+        -0.0010078547638840973,
+        -0.00424344507822146,
+        -0.0031783058463285365
+      ],
+      "mean_gains": {
+        "fresh": -0.0007660671512389348,
+        "aged": 0.002630344136074806
+      }
+    },
+    "training_full_policy": {
+      "mean": -0.00792916541104205,
+      "ci95": [
+        -0.009094126364606733,
+        -0.006764204457477366
+      ],
+      "per_history": [
+        -0.006905617153582473,
+        -0.008932924402567247,
+        -0.006234084993290405,
+        -0.008443363786985477,
+        -0.008177550878220549,
+        -0.008881451251606146
+      ],
+      "mean_gains": {
+        "fresh": 0.0042020219973185,
+        "aged": 0.012131187408360548
+      }
+    },
+    "heldout_full_total": {
+      "mean": -0.0046706648622380775,
+      "ci95": [
+        -0.010394311316633514,
+        0.0010529815921573602
+      ],
+      "per_history": [
+        -0.005302170294647419,
+        0.001078205034136772,
+        -0.0066091297008097185,
+        -0.002342360763965795,
+        -0.0006811125871414928,
+        -0.014167420861000812
+      ],
+      "mean_gains": {
+        "fresh": 0.03035565106379282,
+        "aged": 0.03502631592603089
+      }
+    },
+    "training_full_total": {
+      "mean": -0.012168242685212235,
+      "ci95": [
+        -0.01701883501609621,
+        -0.007317650354328259
+      ],
+      "per_history": [
+        -0.009198457472957671,
+        -0.007237561489455401,
+        -0.019756402228958903,
+        -0.010460196677595379,
+        -0.010817368597878765,
+        -0.015539469644427295
+      ],
+      "mean_gains": {
+        "fresh": 0.03709695457739548,
+        "aged": 0.04926519726260772
+      }
+    },
+    "heldout_head_only_policy": {
+      "mean": -0.002016643592570391,
+      "ci95": [
+        -0.003957183058688805,
+        -7.610412645197651e-05
+      ],
+      "per_history": [
+        -0.0031047044321894646,
+        -0.0004574278524766366,
+        -0.0036021171448131404,
+        0.0009962155600078404,
+        -0.0031757269171066582,
+        -0.0027561007688442865
+      ],
+      "mean_gains": {
+        "fresh": 0.0006927931293224295,
+        "aged": 0.0027094367218928207
+      }
+    },
+    "training_head_only_policy": {
+      "mean": -0.00857002838812251,
+      "ci95": [
+        -0.010076633396548016,
+        -0.007063423379697004
+      ],
+      "per_history": [
+        -0.006701201239290337,
+        -0.00905209178260217,
+        -0.007781109617402156,
+        -0.008486362872645259,
+        -0.008396130617863188,
+        -0.011003274198931953
+      ],
+      "mean_gains": {
+        "fresh": 0.0033021739283059207,
+        "aged": 0.01187220231642843
+      }
+    },
+    "heldout_head_only_total": {
+      "mean": -0.021558703548895816,
+      "ci95": [
+        -0.028602348120836237,
+        -0.014515058976955396
+      ],
+      "per_history": [
+        -0.019932582477728528,
+        -0.015426609978700677,
+        -0.028881878337512414,
+        -0.01882924987080817,
+        -0.015430199590045955,
+        -0.030851701038579146
+      ],
+      "mean_gains": {
+        "fresh": 0.01429551418508506,
+        "aged": 0.03585421773398088
+      }
+    },
+    "training_head_only_total": {
+      "mean": -0.03121416584058251,
+      "ci95": [
+        -0.03943369092076423,
+        -0.022994640760400788
+      ],
+      "per_history": [
+        -0.02441425411806752,
+        -0.026499671732696396,
+        -0.04608309496815006,
+        -0.028448433978483078,
+        -0.028757137324816235,
+        -0.033082402921281756
+      ],
+      "mean_gains": {
+        "fresh": 0.01745847892352483,
+        "aged": 0.048672644764107334
+      }
+    }
+  }
+}
