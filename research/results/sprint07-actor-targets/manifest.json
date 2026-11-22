@@ -1,0 +1,14 @@
+{
+  "files": {
+    "calibration_v2.json": "2dd3ad506f185b56696ac4b52acecfe89749cb35f5ab9c070f5a4c0b84fd43c7",
+    "calibration_v3.json": "a91bf6909275b77100279eeab13c2533eb462b5f49030b3f520a8ed98e1750d5",
+    "calibration_v4.json": "a5410110efdf70f6601d8066cc52bd1676492baae3f5d1a7927012725376b9e1",
+    "summary.json": "79913c35c1002878695590cbd73fba17ebe4f7f114fc95ba36720bbaee57617b",
+    "dependency_manifest.json": "4332352f10c6af5e96e1d38b32ed0644016cc4ca9d96c0c2100a89e7981aec9f",
+    "transfer_preflight.json": "d24fcd52779a31230da1a3876f62c07c3cfa0e7e06fec7e81ebed495012712cc"
+  },
+  "run_root": "runs/causal-trainability/sprint07_actor_targets_v4",
+  "verified_matched_starts": 72,
+  "verified_target_arrays": 90,
+  "crossed_scores": 576
+}
