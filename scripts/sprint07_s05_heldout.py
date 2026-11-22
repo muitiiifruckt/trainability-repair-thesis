@@ -15,19 +15,19 @@ from scripts.sprint07_transfer import read
 
 ARCHIVE = ROOT / "runs/causal-trainability/sprint05_common_exception_20261116"
 PUBLISHED = ROOT / "research/results/sprint05/common_batch_summary.json"
-OUT = ROOT / "runs/causal-trainability/sprint07_s05_heldout_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_s05_heldout_v2"
 PROTOCOL = ROOT / "notes/sprint07_s05_heldout.md"
 NAMESPACE = "s07-s05-out-of-batch"
 
 
-def score_group(h, repeat, hashes, folder):
+def score_group(h, repeat, archive_identity, hashes, folder):
     history = f"breakout_cnn_s{h}"
     original = ARCHIVE / history / f"repeat{repeat}"
     seal = read(original / "result.json")
     attempt = original / seal["attempt"]
     source = read(attempt / "manifest.json")
     fresh, aged, sources = engine.sources(history)
-    assert source["identity"] == engine.identity() and source["sources"] == sources
+    assert source["identity"] == archive_identity and source["sources"] == sources
     global_rng = torch.get_rng_state().clone()
     cfg, batch, _, seeds, _ = engine.prepare(history, repeat, NAMESPACE, fresh, folder)
     assert cfg == source["config"] and all(seeds[k] != source["seeds"][k] for k in seeds)
@@ -90,18 +90,23 @@ def contrasts(rows):
 def main():
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
+    published = read(PUBLISHED)
+    archive_identity = published["identity"]
+    current = engine.identity()
+    assert archive_identity["protocols"] == current["protocols"]
+    assert all(current["files"].get(path) == sha for path, sha in archive_identity["files"].items())
     contract = dict(revision=code_revision(), script_sha256=digest(__file__), protocol_sha256=digest(PROTOCOL),
-                    archive_identity=engine.identity(), archive_summary=digest(PUBLISHED), namespace=NAMESPACE)
+                    archive_identity=archive_identity, archive_summary=digest(PUBLISHED), namespace=NAMESPACE)
     manifest = OUT / "dependency_manifest.json"
     if manifest.exists():
         assert read(manifest) == contract
     else:
         atomic_json(manifest, contract)
-    hashes = {k.replace("\\", "/"): v for k, v in read(PUBLISHED)["inputs_sha256"].items()}
+    hashes = {k.replace("\\", "/"): v for k, v in published["inputs_sha256"].items()}
     rows = []
     for h in range(6):
         for repeat in range(3):
-            rows.append(score_group(h, repeat, hashes, OUT / f"s{h}" / f"repeat{repeat}"))
+            rows.append(score_group(h, repeat, archive_identity, hashes, OUT / f"s{h}" / f"repeat{repeat}"))
         print("RESCORED", h, flush=True)
     output = contrasts(rows)
     atomic_json(OUT / "summary.json", dict(dependencies=contract, manifest_sha256=digest(manifest),
