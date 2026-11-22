@@ -1,0 +1,826 @@
+{
+  "revision": {
+    "git_head": "9445da44c57b5c0b018b9b4e8fa8386aa9af16c1",
+    "dirty_causal_trainability": false,
+    "files": {
+      "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+      "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+      "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+      "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+      "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+      "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+      "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+      "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+      "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+      "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+      "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+      "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+      "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+      "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+      "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+      "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+      "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+      "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+    },
+    "python": "3.13.12",
+    "torch": "2.12.1+cu126",
+    "numpy": "2.4.4",
+    "MinAtar": "1.0.15"
+  },
+  "script_sha256": "a07b8449b45d6bf78fc3ce79c5eb92f707f608137dff6b58f9db0c094dc57f91",
+  "first_step_sha256": "d3049216e03d130997e52e90ca5860558e4d7b06f153c464c2426e58ad266df5",
+  "live_sha256": "7cfccfac42848d0dcd4047a90b9e0283e81f42b522ed3aced28399de7bc354a5",
+  "histories": [
+    {
+      "seed": 200,
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "action_permutation": [
+        2,
+        3,
+        0,
+        4,
+        5,
+        1
+      ],
+      "live_return_fraction": 0.10135135135135134,
+      "live_reset_effect": 3.3702792791145644
+    },
+    {
+      "seed": 201,
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "action_permutation": [
+        4,
+        3,
+        1,
+        5,
+        0,
+        2
+      ],
+      "live_return_fraction": 0.09815950920245398,
+      "live_reset_effect": 3.47374440733517
+    },
+    {
+      "seed": 202,
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "action_permutation": [
+        3,
+        5,
+        1,
+        4,
+        0,
+        2
+      ],
+      "live_return_fraction": 0.01863354037267081,
+      "live_reset_effect": 0.5058866446673931
+    },
+    {
+      "seed": 203,
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "action_permutation": [
+        2,
+        3,
+        4,
+        5,
+        0,
+        1
+      ],
+      "live_return_fraction": 0.03289473684210526,
+      "live_reset_effect": 3.2465790194058917
+    },
+    {
+      "seed": 204,
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "action_permutation": [
+        1,
+        4,
+        0,
+        2,
+        5,
+        3
+      ],
+      "live_return_fraction": 0.04419889502762431,
+      "live_reset_effect": 1.3237490549984798
+    },
+    {
+      "seed": 205,
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "action_permutation": [
+        3,
+        5,
+        1,
+        4,
+        0,
+        2
+      ],
+      "live_return_fraction": 0.06666666666666667,
+      "live_reset_effect": 1.1920468888544207
+    }
+  ],
+  "compared": 72,
+  "gain_error": 8.381903171539307e-09,
+  "update_error": 2.9103830456733704e-11,
+  "rows": [
+    {
+      "seed": 200,
+      "repeat": 0,
+      "inputs_sha256": "e7b9472ac96ac8f5bc4ce798db69858a0f9f3e279aa9f3ea438aa54e0e1f7cea",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 5.357293412089348e-05,
+          "relabel_gain": 5.356874316930771e-05,
+          "gain_error": 4.190951585769653e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 6.874930113554001e-05,
+          "relabel_gain": 6.875582039356232e-05,
+          "gain_error": 6.51925802230835e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0004484318196773529,
+          "relabel_gain": 0.0004484308883547783,
+          "gain_error": 9.313225746154785e-10,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0009994087740778923,
+          "relabel_gain": 0.0009994106367230415,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "inputs_sha256": "5f092e96677a42c248e873e430aa69dd148cbe9ba272f21b40bbff55d170bc09",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 4.47775237262249e-05,
+          "relabel_gain": 4.478124901652336e-05,
+          "gain_error": 3.725290298461914e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 8.243945194408298e-05,
+          "relabel_gain": 8.244742639362812e-05,
+          "gain_error": 7.974449545145035e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0005850265733897686,
+          "relabel_gain": 0.0005850223824381828,
+          "gain_error": 4.190951585769653e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0009777701925486326,
+          "relabel_gain": 0.0009777668165042996,
+          "gain_error": 3.3760443329811096e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 200,
+      "repeat": 2,
+      "inputs_sha256": "d32bdd9da4acb65f47132aea37bed70eb9bb2e4a92c8393e4319ab1f536e4817",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 4.838407039642334e-05,
+          "relabel_gain": 4.838593304157257e-05,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 3.752484917640686e-05,
+          "relabel_gain": 3.751926124095917e-05,
+          "gain_error": 5.587935447692871e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0008415095508098602,
+          "relabel_gain": 0.0008415114134550095,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0009252727031707764,
+          "relabel_gain": 0.0009252745658159256,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "inputs_sha256": "59f464efa7b9aa6d6a9615e01f1c41319b623505e97ec49c458c45bd3bbd1589",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 0.0002244521165266633,
+          "relabel_gain": 0.00022445747163146734,
+          "gain_error": 5.3551048040390015e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00018240045756101608,
+          "relabel_gain": 0.00018240232020616531,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0009688977152109146,
+          "relabel_gain": 0.0009689009748399258,
+          "gain_error": 3.259629011154175e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0010006744414567947,
+          "relabel_gain": 0.001000674907118082,
+          "gain_error": 4.656612873077393e-10,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "inputs_sha256": "71d11f06f9f9f528ce41a21747ab0e763700d213034d107b7fd8ea94110e6e72",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 0.00013584084808826447,
+          "relabel_gain": 0.00013584084808826447,
+          "gain_error": 0.0,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.0001510772854089737,
+          "relabel_gain": 0.0001510772854089737,
+          "gain_error": 0.0,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0006531327962875366,
+          "relabel_gain": 0.0006531327962875366,
+          "gain_error": 0.0,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.000996466726064682,
+          "relabel_gain": 0.0009964630007743835,
+          "gain_error": 3.725290298461914e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 201,
+      "repeat": 2,
+      "inputs_sha256": "c96211529bbb5f98532fdc4f9b1a1ee3f6bea2718e310fbbc59f4730ce25903d",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 8.067768067121506e-05,
+          "relabel_gain": 8.06800089776516e-05,
+          "gain_error": 2.3283064365386963e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.000129208667203784,
+          "relabel_gain": 0.00012920203153043985,
+          "gain_error": 6.6356733441352844e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0006897794082760811,
+          "relabel_gain": 0.0006897849962115288,
+          "gain_error": 5.587935447692871e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.000723106088116765,
+          "relabel_gain": 0.0007230978226289153,
+          "gain_error": 8.265487849712372e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "inputs_sha256": "3dd7eba1c4232f1e69f605415b89e9a3c326fd4475ec8d396e0857f8f3a1199e",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 0.00011711101979017258,
+          "relabel_gain": 0.00011711008846759796,
+          "gain_error": 9.313225746154785e-10,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": -7.598381489515305e-05,
+          "relabel_gain": -7.59754329919815e-05,
+          "gain_error": 8.381903171539307e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0011937543749809265,
+          "relabel_gain": 0.0011937543749809265,
+          "gain_error": 0.0,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0010401057079434395,
+          "relabel_gain": 0.0010401010513305664,
+          "gain_error": 4.6566128730773926e-09,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "inputs_sha256": "e79f72efee1804bdcf3708b57b167aa00c78873ec2a7be838a8e4ac8e16196a2",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 8.516758680343628e-05,
+          "relabel_gain": 8.516479283571243e-05,
+          "gain_error": 2.7939677238464355e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00017480924725532532,
+          "relabel_gain": 0.00017480924725532532,
+          "gain_error": 0.0,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0007052076980471611,
+          "relabel_gain": 0.000705203041434288,
+          "gain_error": 4.6566128730773926e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.001351870596408844,
+          "relabel_gain": 0.0013518724590539932,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "repeat": 2,
+      "inputs_sha256": "a12f15b7821199694d76dc3c77dba4d873347cc97af8cd3bcf5b0b06a5b06c92",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 8.964678272604942e-05,
+          "relabel_gain": 8.964492008090019e-05,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00014002574607729912,
+          "relabel_gain": 0.00014002365060150623,
+          "gain_error": 2.0954757928848267e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0005822423845529556,
+          "relabel_gain": 0.0005822489038109779,
+          "gain_error": 6.51925802230835e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0011875422205775976,
+          "relabel_gain": 0.0011875506024807692,
+          "gain_error": 8.381903171539307e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "inputs_sha256": "1fabe3045f7db4bd21399120121fda28f22c5f13a9039726d847f4b293200b4e",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 0.00019598519429564476,
+          "relabel_gain": 0.00019599078223109245,
+          "gain_error": 5.587935447692871e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.000151769258081913,
+          "relabel_gain": 0.000151769258081913,
+          "gain_error": 0.0,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.001394461840391159,
+          "relabel_gain": 0.0013944627717137337,
+          "gain_error": 9.313225746154785e-10,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.001522451639175415,
+          "relabel_gain": 0.0015224581584334373,
+          "gain_error": 6.51925802230835e-09,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "inputs_sha256": "d27d5aa484d837bebb1f1a7b2bd5a5b6201184487319b07138f4ce9f9f0907eb",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 6.668921560049057e-05,
+          "relabel_gain": 6.668921560049057e-05,
+          "gain_error": 0.0,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00015882495790719986,
+          "relabel_gain": 0.00015882914885878563,
+          "gain_error": 4.190951585769653e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0008439850062131882,
+          "relabel_gain": 0.0008439850062131882,
+          "gain_error": 0.0,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0015951357781887054,
+          "relabel_gain": 0.0015951390378177166,
+          "gain_error": 3.259629011154175e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 203,
+      "repeat": 2,
+      "inputs_sha256": "36877dc5213311ac44940c5cdb10bfc53458ef2bf9323e3027117044e8f46e14",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": -5.2714720368385315e-05,
+          "relabel_gain": -5.272030830383301e-05,
+          "gain_error": 5.587935447692871e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 7.557682693004608e-07,
+          "relabel_gain": 7.573980838060379e-07,
+          "gain_error": 1.6298145055770874e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.000492459163069725,
+          "relabel_gain": 0.000492459163069725,
+          "gain_error": 0.0,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.000706894788891077,
+          "relabel_gain": 0.0007068936247378588,
+          "gain_error": 1.1641532182693481e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "inputs_sha256": "6e1de1c3c77c419f04868721d48753a142efd6581c42ff002c35284b50bef035",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 4.88117802888155e-05,
+          "relabel_gain": 4.881131462752819e-05,
+          "gain_error": 4.656612873077393e-10,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00016254070214927197,
+          "relabel_gain": 0.00016254279762506485,
+          "gain_error": 2.0954757928848267e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0007118885405361652,
+          "relabel_gain": 0.0007118904031813145,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0009524933993816376,
+          "relabel_gain": 0.0009524938650429249,
+          "gain_error": 4.656612873077393e-10,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "inputs_sha256": "dd666dcf324f192a5042fa300e1ab90ba90170a4c0223343a82ab1c5b5f274bd",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": -7.872004061937332e-05,
+          "relabel_gain": -7.871817797422409e-05,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 4.305923357605934e-05,
+          "relabel_gain": 4.3054111301898956e-05,
+          "gain_error": 5.122274160385132e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0004370948299765587,
+          "relabel_gain": 0.00043709948658943176,
+          "gain_error": 4.6566128730773926e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0004880228079855442,
+          "relabel_gain": 0.0004880223423242569,
+          "gain_error": 4.656612873077393e-10,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 204,
+      "repeat": 2,
+      "inputs_sha256": "06efd91ae20ba51d17a5964ff501688bc4da6c34c3b4ce74e4011d176fdee095",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 9.233783930540085e-05,
+          "relabel_gain": 9.2335045337677e-05,
+          "gain_error": 2.7939677238464355e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00021059182472527027,
+          "relabel_gain": 0.0002105901949107647,
+          "gain_error": 1.6298145055770874e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0006680814549326897,
+          "relabel_gain": 0.0006680833175778389,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0009409906342625618,
+          "relabel_gain": 0.000940993195399642,
+          "gain_error": 2.561137080192566e-09,
+          "max_update_error": 2.9103830456733704e-11
+        }
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "inputs_sha256": "c81743ec07ec70bc7538d013771c443578d65bbdde9fe6a3ea6eb710b4c1328a",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": -5.542859435081482e-05,
+          "relabel_gain": -5.542859435081482e-05,
+          "gain_error": 0.0,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": -7.700733840465546e-05,
+          "relabel_gain": -7.700175046920776e-05,
+          "gain_error": 5.587935447692871e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0004875063896179199,
+          "relabel_gain": 0.0004875063896179199,
+          "gain_error": 0.0,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0007814643904566765,
+          "relabel_gain": 0.0007814634591341019,
+          "gain_error": 9.313225746154785e-10,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "inputs_sha256": "d49edf2315a7402706799dde89715a8334679a41fdbccf25b8b63277436cbe8f",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 0.00012554973363876343,
+          "relabel_gain": 0.00012555159628391266,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00018907338380813599,
+          "relabel_gain": 0.00018907152116298676,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0006630057469010353,
+          "relabel_gain": 0.000663011334836483,
+          "gain_error": 5.587935447692871e-09,
+          "max_update_error": 0.0
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.001125263050198555,
+          "relabel_gain": 0.0011252649128437042,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 0.0
+        }
+      ]
+    },
+    {
+      "seed": 205,
+      "repeat": 2,
+      "inputs_sha256": "3e028454d6b67c3cffae48698079954e1a8dcdaa580328a6a4027897be5bf718",
+      "outcomes": [
+        {
+          "body": "fresh",
+          "target": "zero",
+          "original_gain": 2.7118250727653503e-05,
+          "relabel_gain": 2.7117319405078888e-05,
+          "gain_error": 9.313225746154785e-10,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "fresh",
+          "target": "trained",
+          "original_gain": 0.00014438200742006302,
+          "relabel_gain": 0.00014438293874263763,
+          "gain_error": 9.313225746154785e-10,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "zero",
+          "original_gain": 0.0002980688586831093,
+          "relabel_gain": 0.0002980707213282585,
+          "gain_error": 1.862645149230957e-09,
+          "max_update_error": 2.9103830456733704e-11
+        },
+        {
+          "body": "aged",
+          "target": "trained",
+          "original_gain": 0.0008271224796772003,
+          "relabel_gain": 0.0008271150290966034,
+          "gain_error": 7.450580596923828e-09,
+          "max_update_error": 0.0
+        }
+      ]
+    }
+  ]
+}
