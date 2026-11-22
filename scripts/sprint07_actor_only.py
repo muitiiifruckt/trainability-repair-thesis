@@ -1,0 +1,310 @@
+"""Measure actor-only policy gains on shared train and evaluation data."""
+import argparse
+import copy
+import json
+import math
+from concurrent.futures import ThreadPoolExecutor
+from statistics import mean, median, stdev
+from time import perf_counter
+
+import torch
+
+from causal_trainability.common_batch_v2 import zero_heads
+from causal_trainability.ppo_minatar import PPO, VecMinAtar, seed_of
+from causal_trainability.sprint03_live import atomic_json, digest
+from causal_trainability.sprint04_pilot import fingerprint
+from causal_trainability.telemetry import ROOT, Telemetry, TelemetryStore, code_revision, config_hash, record_artifact
+from scripts import sprint07_start_policy_rule as sources
+from scripts import sprint07_transfer as transfer
+from scripts.sprint07_transfer import read
+
+
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v1"
+PROTOCOL = ROOT / "notes/sprint07_actor_only.md"
+MODES = ("fresh_full", "aged_full", "fresh_head_only", "aged_head_only")
+DYNAMICS = (.10, .25)
+REPEATS = (0, 1, 2)
+CAL_SEEDS = (100, 101, 102, 103)
+UPDATES = 8
+MARGIN = .001
+
+
+def identity():
+    return dict(revision=code_revision(), script_sha256=digest(__file__), protocol_sha256=digest(PROTOCOL),
+                modes=list(MODES), dynamics=list(DYNAMICS), repeats=list(REPEATS), seeds=list(sources.SEEDS))
+
+
+def source_weights(seed, calibration):
+    out, row = (transfer.sealed(seed, "source", 0) if calibration else
+                sources.sealed(seed, "source", "source", 0))
+    assert row["config"]["sticky_action_prob"] == .10 and not row["config"].get("shift")
+    weights = torch.load(out / "final.pt", weights_only=True, map_location="cpu")
+    return weights, row["config"], row["final_sha256"]
+
+
+def learner(cfg, folder, weights):
+    with torch.random.fork_rng(devices=[]):
+        agent = PPO(cfg, folder)
+    agent.model.load_state_dict(weights)
+    zero_heads(agent.model)
+    return agent
+
+
+def collect(cfg, folder, initial, seeds):
+    agent = learner(cfg, folder, initial)
+    agent.envs = VecMinAtar(cfg, seeds["environment"])
+    agent.obs = torch.tensor(agent.envs.observations())
+    agent.generator.manual_seed(seeds["policy"])
+    batch = agent.rollout()
+    assert not batch["values"].any() and batch["logprobs"].unique().numel() == 1
+    assert batch["advantages"].var() > 1e-8
+    return batch
+
+
+def measure(model, batch, cfg):
+    advantages = batch["advantages"]
+    adv = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+    device_log_ratios = []
+    with torch.no_grad():
+        for start in range(0, len(adv), 1024):
+            sl = slice(start, start + 1024)
+            logits, critic = model(batch["obs"][sl])
+            assert not critic.any()
+            log_selected = logits.log_softmax(-1).gather(1, batch["actions"][sl, None]).squeeze(1)
+            device_log_ratios.append(log_selected - batch["logprobs"][sl])
+    ratio = torch.cat(device_log_ratios).exp()
+    loss = torch.maximum(-adv * ratio, -adv * ratio.clamp(1 - cfg["clip"], 1 + cfg["clip"]))
+    return dict(loss=float(loss.mean()), clip_fraction=float(((ratio - 1).abs() > cfg["clip"]).float().mean()))
+
+
+class Logger:
+    def __init__(self, folder, cfg):
+        self.store = TelemetryStore(folder, "actor_probe")
+        self.folder = folder
+        self.cfg_hash = config_hash(cfg)
+        self.threads = ThreadPoolExecutor(max_workers=1)
+        self.jobs = []
+        self.cells = {}
+
+    def write(self, name, update, model, optimizer):
+        if name not in self.cells:
+            self.cells[name] = Telemetry(self.folder, name, model.layers(), optimizer, every=1, store=self.store,
+                meta=dict(kind="s07_actor_probe", config_hash=self.cfg_hash))
+        telemetry = self.cells[name]
+        telemetry.layers, telemetry.optimizer = model.layers(), optimizer
+        telemetry.step(update)
+        if update in (0, 4, UPDATES):
+            telemetry.snapshot(update, model, optimizer)
+
+    def log(self, name, update, agent):
+        model, optimizer = copy.deepcopy((agent.model, agent.optimizer))
+        for original, copied in zip(agent.model.parameters(), model.parameters(), strict=True):
+            copied.grad = original.grad.detach().clone() if original.grad is not None else None
+        self.jobs.append(self.threads.submit(self.write, name, update, model, optimizer))
+
+    def close(self):
+        self.threads.shutdown()
+        self.store.close()
+        for job in self.jobs:
+            job.result()
+        for name in ("revision.json", "runs_index.jsonl"):
+            record_artifact(self.folder, self.folder / name, "telemetry_index")
+
+
+def cell(name, cfg, folder, weights, train, evaluation, order_seed, logger):
+    body, scope = name.split("_", 1)
+    agent = learner(cfg, folder, weights["model" if body == "aged" else "theta0"])
+    for key, param in agent.model.named_parameters():
+        param.requires_grad_(key.startswith("actor.") or (scope == "full" and not key.startswith("critic.")))
+    assert not agent.optimizer.state
+    agent.generator.manual_seed(order_seed)
+    before = measure(agent.model, evaluation, cfg)
+    assert before["clip_fraction"] == 0
+    unchanged = {key: param.detach().clone() for key, param in agent.model.named_parameters() if not param.requires_grad}
+    gradient_norms = []
+    update = 0
+
+    def on_step(*_):
+        nonlocal update
+        update += 1
+        if update <= 2:
+            gradient_norms.append({layer: math.sqrt(sum(float(p.grad.detach().square().sum())
+                                  for p in group if p.grad is not None))
+                                  for layer, group in agent.model.layers().items()})
+        if logger is not None:
+            logger.log(name, update, agent)
+
+    if logger is not None:
+        logger.log(name, 0, agent)
+    hook = agent.optimizer.register_step_post_hook(on_step)
+    started = perf_counter()
+    training = agent.learn(train)
+    train_seconds = perf_counter() - started
+    hook.remove()
+    assert update == UPDATES and gradient_norms[0]["conv"] == gradient_norms[0]["fc"] == 0
+    assert all(torch.equal(param, unchanged[key]) and param not in agent.optimizer.state
+               for key, param in agent.model.named_parameters() if key in unchanged)
+    after = measure(agent.model, evaluation, cfg)
+    state = dict(model=agent.model.state_dict(), optimizer=agent.optimizer.state_dict())
+    return dict(before=before, after=after, gain=before["loss"] - after["loss"], training=training,
+                gradients=gradient_norms, state=fingerprint(state),
+                generator=fingerprint(agent.generator.get_state())), train_seconds
+
+
+def group(folder, seed, repeat, sticky, source, logging, calibration):
+    if (folder / "result.json").exists():
+        saved = read_verified(folder)
+        assert (saved["seed"], saved["repeat"], saved["sticky"], saved["logging"], saved["source_sha256"]) == (
+                seed, repeat, sticky, logging, source[2])
+        return saved
+    started = perf_counter()
+    weights, source_cfg, source_sha = source
+    namespace = "calibration" if calibration else "science"
+    seeds = {split: {kind: seed_of("s07-actor-probe", namespace, seed, repeat, split, kind)
+                    for kind in ("environment", "policy")} for split in ("train", "evaluation")}
+    order_seed = seed_of("s07-actor-probe", namespace, seed, repeat, "order")
+    cfg = dict(source_cfg, sticky_action_prob=sticky, num_steps=256, total_steps=2048,
+               update_epochs=2, vf_coef=0., ent_coef=0.)
+    evaluation_cfg = dict(cfg, num_steps=1024, total_steps=8192)
+    global_rng = torch.get_rng_state().clone()
+    train = collect(cfg, folder, weights["theta0"], seeds["train"])
+    evaluation = collect(evaluation_cfg, folder, weights["theta0"], seeds["evaluation"])
+    batch_hash = {"train": fingerprint(train), "evaluation": fingerprint(evaluation)}
+    assert batch_hash["train"] != batch_hash["evaluation"]
+    folder.mkdir(parents=True, exist_ok=True)
+    logger = Logger(folder, cfg) if logging else None
+    results, durations = {}, []
+    try:
+        for name in MODES:
+            results[name], dt = cell(name, cfg, folder, weights, train, evaluation, order_seed, logger)
+            durations.append(dt)
+    finally:
+        if logger is not None:
+            logger.close()
+    assert len({r["before"]["loss"] for r in results.values()}) == 1
+    assert len({r["generator"] for r in results.values()}) == 1
+    assert all(math.isfinite(r["gain"]) for r in results.values())
+    torch.save(dict(train=train, evaluation=evaluation, theta0=weights["theta0"]), folder / "inputs.pt")
+    record_artifact(folder, folder / "inputs.pt", "fixed_batches_theta0")
+    assert torch.equal(global_rng, torch.get_rng_state()) and batch_hash == {
+        "train": fingerprint(train), "evaluation": fingerprint(evaluation)}
+    seconds = perf_counter() - started
+    row = dict(seed=seed, repeat=repeat, sticky=sticky, logging=logging, source_sha256=source_sha,
+               config=cfg, evaluation_config=evaluation_cfg, config_sha256=config_hash(cfg),
+               evaluation_config_sha256=config_hash(evaluation_cfg),
+               seeds=seeds, order_seed=order_seed, batch_hash=batch_hash, cells=results,
+               train_actions=fingerprint(train["actions"]), eval_actions=fingerprint(evaluation["actions"]),
+               artifacts_sha256=digest(folder / "artifacts.jsonl"), seconds=seconds, train_seconds=sum(durations))
+    atomic_json(folder / "result.json", row)
+    return read_verified(folder)
+
+
+def read_verified(folder):
+    row = read(folder / "result.json")
+    assert config_hash(row["config"]) == row["config_sha256"]
+    assert config_hash(row["evaluation_config"]) == row["evaluation_config_sha256"]
+    index = folder / "artifacts.jsonl"
+    assert digest(index) == row["artifacts_sha256"]
+    for line in index.read_text(encoding="utf-8").splitlines():
+        entry = json.loads(line)
+        assert digest(folder / entry["path"]) == entry["sha256"]
+    if row["logging"]:
+        logs = [json.loads(line) for line in (folder / "telemetry/actor_probe.jsonl").read_text().splitlines()]
+        snapshots = torch.load(folder / "snapshots/actor_probe.pt", weights_only=True, map_location="cpu")
+        for name in MODES:
+            metrics = [r for r in logs if r["run_id"] == name]
+            assert [r["update"] for r in metrics] == list(range(UPDATES + 1))
+            assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in metrics)
+            assert all(f"{name}_u{k}" in snapshots for k in (0, 4, UPDATES))
+            final = snapshots[f"{name}_u{UPDATES}"]
+            assert row["cells"][name]["state"] == fingerprint({k: final[k] for k in ("model", "optimizer")})
+    return row
+
+
+def calibrate(root):
+    source = {seed: source_weights(seed, True) for seed in (*CAL_SEEDS, 104)}
+    cells = []
+    for sticky in DYNAMICS:
+        base = root / f"p{sticky}"
+        group(base / "warmup", 104, 0, sticky, source[104], True, True)
+        pairs = []
+        for i, seed in enumerate(CAL_SEEDS):
+            pair = {}
+            for on in ((False, True) if i % 2 == 0 else (True, False)):
+                pair[on] = group(base / f"s{seed}_{int(on)}", seed, 0, sticky, source[seed], on, True)
+            equal = all(pair[True][k] == pair[False][k] for k in ("batch_hash", "cells", "config_sha256", "seeds"))
+            pairs.append(dict(seed=seed, bit_equal=equal, on_seconds=pair[True]["seconds"],
+                              off_seconds=pair[False]["seconds"], overhead=pair[True]["seconds"] / pair[False]["seconds"] - 1,
+                              train_overhead=pair[True]["train_seconds"] / pair[False]["train_seconds"] - 1))
+            print("CAL", sticky, seed, round(pairs[-1]["overhead"] * 100, 2), equal, flush=True)
+        overhead = [p["overhead"] for p in pairs]
+        cells.append(dict(sticky=sticky, pairs=pairs, mean=mean(overhead), median=median(overhead),
+                          passed=all(p["bit_equal"] for p in pairs) and max(mean(overhead), median(overhead)) <= .05))
+    result = dict(identity=identity(), passed=all(r["passed"] for r in cells), cells=cells)
+    atomic_json(root / "summary.json", result)
+    print("GATE", result["passed"], flush=True)
+
+
+def summarize(rows):
+    def effects(row):
+        g = {k: v["gain"] for k, v in row["cells"].items()}
+        full = g["fresh_full"] - g["aged_full"]
+        head = g["fresh_head_only"] - g["aged_head_only"]
+        return full, head, full - head
+
+    index = {(r["seed"], r["repeat"], r["sticky"]): r for r in rows}
+    out = {}
+    for tag, (slot, probabilities) in {
+            "changed_full": (0, (.25,)), "original_full": (0, (.10,)), "shift_interaction": (0, (.25, .10)),
+            "changed_head": (1, (.25,)), "changed_body_increment": (2, (.25,))}.items():
+        nested = [[sum((-1) ** i * effects(index[seed, repeat, p])[slot] for i, p in enumerate(probabilities))
+                   for repeat in REPEATS] for seed in sources.SEEDS]
+        values = [mean(v) for v in nested]
+        m = mean(values)
+        half = 2.570581835636314 * stdev(values) / math.sqrt(len(values))
+        out[tag] = dict(mean=m, ci95=[m - half, m + half], per_history=values,
+                        rms_repeat_sd=math.sqrt(mean(stdev(v) ** 2 for v in nested)), positive=sum(v > 0 for v in values))
+    main = out["changed_full"]
+    low, high = main["ci95"]
+    verdict = ("deficit" if low > MARGIN and main["positive"] >= 5 and main["mean"] > main["rms_repeat_sd"] else
+               "material_deficit_not_shown" if high < MARGIN else "uncertain")
+    return dict(contrasts=out, verdict=verdict)
+
+
+def science():
+    gate = read(OUT / "calibration/summary.json")
+    assert gate["identity"] == identity() and gate["passed"], "Actor-probe telemetry calibration is required"
+    rows = []
+    for seed in sources.SEEDS:
+        source = source_weights(seed, False)
+        for repeat in REPEATS:
+            paired = [group(OUT / "science" / f"s{seed}/r{repeat}/p{p}", seed, repeat, p, source, True, False)
+                      for p in DYNAMICS]
+            assert all(paired[0][k] == paired[1][k] for k in ("train_actions", "eval_actions", "seeds", "order_seed"))
+            rows.extend(paired)
+        print("SCIENCE", seed, flush=True)
+    result = summarize(rows)
+    atomic_json(OUT / "summary.json", dict(identity=identity(), gate_sha256=digest(OUT / "calibration/summary.json"),
+                                           rows=rows, **result))
+    print(result, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", choices=("calibrate", "science"))
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    manifest = OUT / "dependency_manifest.json"
+    if manifest.exists():
+        assert read(manifest) == identity()
+    else:
+        atomic_json(manifest, identity())
+    if args.phase == "calibrate":
+        calibrate(OUT / "calibration")
+    else:
+        science()
+
+
+if __name__ == "__main__":
+    main()
