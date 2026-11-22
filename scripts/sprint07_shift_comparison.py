@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 from statistics import mean, median, stdev
-from time import perf_counter
+from time import perf_counter, process_time
 
 import torch
 
@@ -21,10 +21,11 @@ from causal_trainability.telemetry import ROOT, Telemetry, code_revision, config
 from scripts import sprint07_transfer as transfer
 from scripts.sprint07_transfer import ARMS, BRANCH_STEPS, SEEDS, read, replay_last, score, state
 
-OUT = ROOT / "runs/causal-trainability/sprint07_shift_comparison_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_shift_comparison_v2"
 CAL = OUT / "calibration"
 PROTOCOL = ROOT / "notes/sprint07_shift_comparison.md"
 STICKY_EXPORT = ROOT / "research/results/sprint07-transfer"
+PAIR_ORDERS = ((True, False), (False, True), (False, True), (True, False))
 
 
 @lru_cache(maxsize=1)
@@ -57,7 +58,7 @@ def run(out, seed, repeat, arm, steps, enabled=True, source=None, origin=None, s
         with torch.no_grad():
             logp = ppo.model(reference_batch(cfg))[0].log_softmax(-1)
             evaluation["initial_entropy"] = float(-(logp.exp() * logp).sum(-1).mean())
-    started = perf_counter()
+    started, cpu_started = perf_counter(), process_time()
     telemetry = Telemetry(out, "initial", ppo.model.layers(), ppo.optimizer, every=64,
                           meta=dict(kind="s07_initial", config_hash=config_hash(cfg)), enabled=enabled)
     telemetry.step(0, force=True)
@@ -65,7 +66,7 @@ def run(out, seed, repeat, arm, steps, enabled=True, source=None, origin=None, s
     ppo.train(telemetry_enabled=enabled)
     if enabled:
         record_artifact(out, out / "runs_index.jsonl", "runs_index")
-    elapsed = perf_counter() - started
+    elapsed, cpu_elapsed = perf_counter() - started, process_time() - cpu_started
     assert ppo.global_step == steps and torch.equal(rng, torch.get_rng_state())
     final = dict(**state(ppo), theta0=ppo.theta0)
     torch.save(final, out / "final.pt")
@@ -82,7 +83,7 @@ def run(out, seed, repeat, arm, steps, enabled=True, source=None, origin=None, s
                config=cfg, config_sha256=config_hash(cfg), seeds=seeds, initial=initial, source_sha256=origin,
                steps=steps, resume_bit_equal=True, final_sha256=digest(out / "final.pt"),
                learner_fingerprint=fingerprint(final), rollout_fingerprint=fingerprint(ppo.last_rollout),
-               seconds=elapsed, logging=enabled, evaluation=evaluation, curve=ppo.curve,
+               seconds=elapsed, cpu_seconds=cpu_elapsed, logging=enabled, evaluation=evaluation, curve=ppo.curve,
                artifacts_sha256=digest(out / "artifacts.jsonl"),
                checkpoint_index_sha256=digest(out / "checkpoints.jsonl"))
     if scientific:
@@ -109,16 +110,17 @@ def calibrate():
             run(dest, 0, 0, arm, 4096, logging, source, origin)
             verify(dest)
         pairs = []
-        for i in range(3):
+        for i, order in enumerate(PAIR_ORDERS):
             measurements = {}
-            for logging in ((True, False) if i % 2 == 0 else (False, True)):
+            for logging in order:
                 dest = CAL / arm / f"pair{i}_{logging}"
                 run(dest, 0, 0, arm, BRANCH_STEPS, logging, source, origin)
                 measurements[logging] = verify(dest)
             on, off = measurements[True], measurements[False]
             for key in ("learner_fingerprint", "rollout_fingerprint", "curve", "initial"):
                 assert on[key] == off[key]
-            pairs.append(dict(on=on["seconds"], off=off["seconds"], bit_equal=True,
+            pairs.append(dict(on=on["seconds"], off=off["seconds"], bit_equal=True, order=list(order),
+                              cpu_on=on["cpu_seconds"], cpu_off=off["cpu_seconds"],
                               overhead=on["seconds"] / off["seconds"] - 1))
             print("CAL", arm, i + 1, pairs[-1]["overhead"], flush=True)
         times = [p["overhead"] for p in pairs]
@@ -127,6 +129,8 @@ def calibrate():
     atomic_json(CAL / "summary.json", dict(passed=passed, cells=cells, identity=identity(),
                                            revision=code_revision()))
     print("PASS", passed, flush=True)
+    if not passed:
+        raise SystemExit("Calibration exceeded the wall-time limit")
 
 
 def gate():
@@ -135,7 +139,8 @@ def gate():
     assert set(result["cells"]) == set(ARMS)
     for cell in result["cells"].values():
         pairs = cell["pairs"]
-        assert len(pairs) == 3 and all(p["bit_equal"] for p in pairs)
+        assert [p["order"] for p in pairs] == [list(order) for order in PAIR_ORDERS]
+        assert all(p["bit_equal"] for p in pairs)
         times = [p["on"] / p["off"] - 1 for p in pairs]
         assert cell["mean"] == mean(times) <= .05 and cell["median"] == median(times) <= .05
     return digest(CAL / "summary.json")

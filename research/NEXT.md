@@ -4,6 +4,8 @@
 
 Сравнение sticky и перестановки действий на одних исходных checkpoints, seeds 100–105. 24 новые ветки на sticky 0,10 с `shift_spec` round 1. Архивные sticky 0,25 ветки переиспользуются после сверки. Команды `-m scripts.sprint07_shift_comparison calibrate`, затем `-m scripts.sprint07_shift_comparison queue` после PASS. Корень `runs/causal-trainability/sprint07_shift_comparison_v1`. STOP прекращает выдачу новых веток. [Протокол](../notes/sprint07_shift_comparison.md)
 
+Калибровка v1 дала FAIL при побитовом совпадении, mean/median keep 7,69%/8,19%. Зафиксирована v2 с балансировкой порядка и записью CPU time для диагностики. Активный корень `runs/causal-trainability/sprint07_shift_comparison_v2`.
+
 ## 2026-11-19 — Sprint 07 завершён
 
 Обучены шесть новых агентов PPO Breakout cnn, seeds 100–105. Проверены 24 ветки после sticky 0,10 → 0,25, свежий Adam, два повтора на историю. Reset−keep −1,4406, 95% CI [−1,7009; −1,1804], отрицательный знак в 6/6. Результат относится к раннему AUC. Обе причины изменения эффекта между спринтами, тип смены и история обучения, пока не разделены. Следующий вопрос — сравнить виды смены из одних checkpoints. Активных очередей нет. Freeze `a9e9efc`. Команды воспроизведения `-m scripts.sprint07_transfer calibrate`, после PASS `-m scripts.sprint07_transfer queue`. Исходный корень `runs/causal-trainability/sprint07_transfer_v1` занят завершёнными артефактами. [Итоги](../sprints/sprint-07/review.md)
