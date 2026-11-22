@@ -223,7 +223,7 @@ def worker_init():
     torch.set_num_interop_threads(1)
 
 
-def run_block(slot, barrier, tasks, logging, cal):
+def run_block(slot, barrier, tasks, logging, cal, run_group=group):
     if sys.platform == "win32":
         os.environ["THESIS_ACTOR_PROBE_CPUS"] = ",".join(map(str, CORES[slot]))
         base.pin_thread(CORES[slot][0])
@@ -241,7 +241,7 @@ def run_block(slot, barrier, tasks, logging, cal):
     with base.background_executor() as sink:
         pending = None
         for folder, seed, repeat, sticky in tasks:
-            handle = group(folder, seed, repeat, sticky, weights[seed], logging, cal, sink)
+            handle = run_group(folder, seed, repeat, sticky, weights[seed], logging, cal, sink)
             if pending is not None:
                 rows.append(pending.result())
             pending = handle
@@ -250,8 +250,8 @@ def run_block(slot, barrier, tasks, logging, cal):
     return dict(start=started, end=perf_counter(), rows=rows)
 
 
-def run_concurrent(pool, root, tasks, logging, cal):
-    jobs = [pool.submit(run_block, i, root, tasks[i::len(CORES)], logging, cal) for i in range(len(CORES))]
+def run_concurrent(pool, root, tasks, logging, cal, run_group=group):
+    jobs = [pool.submit(run_block, i, root, tasks[i::len(CORES)], logging, cal, run_group) for i in range(len(CORES))]
     outcomes = [job.result() for job in jobs]
     return dict(seconds=max(x["end"] for x in outcomes) - min(x["start"] for x in outcomes),
                 worker_seconds=[x["end"] - x["start"] for x in outcomes], rows=[r for x in outcomes for r in x["rows"]])
