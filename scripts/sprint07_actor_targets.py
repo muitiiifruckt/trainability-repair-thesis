@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import io
+import json
 import math
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -18,7 +19,7 @@ from scripts.sprint07_start_policy_rule import SEEDS
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_targets_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_targets_v2"
 PROTOCOL = ROOT / "notes/sprint07_actor_targets.md"
 ARCHIVE = ROOT / "runs/causal-trainability/sprint07_actor_stream_v2"
 EXPORT = ROOT / "research/results/sprint07-actor-stream"
