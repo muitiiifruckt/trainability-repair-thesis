@@ -1,0 +1,5514 @@
+{
+  "identity": {
+    "script_sha256": "a782fe883b25a3a4f32dc60a9a29cf5e79ae093cd937cced0486eab48c2f36de",
+    "protocol_sha256": "859fe05484c704e3d2acf7c98b3ea92368dc4ff3577eac9c7d300beba576a584",
+    "sticky": {
+      "script": "47e879e5f30aa238b229b7058cd2db313373944226bcd9c9915042a369dc8721",
+      "protocol": "81a18126fc0e847209118a2654d7fc04572db1541df87daf35308625446ac86e",
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "runtime": {
+        "python": "3.13.12",
+        "torch": "2.12.1+cu126",
+        "numpy": "2.4.4",
+        "MinAtar": "1.0.15"
+      }
+    },
+    "actions": {
+      "script": "d06a5866478f60600c7ef057e80f6f85127c11be0a1d884af1c2037d0a9c60d5",
+      "protocol": "18c3b44a1e1ab46a719cbfdf041fb63728b3ed7168ceedc457caee5eb31f46e6",
+      "transfer": {
+        "script": "47e879e5f30aa238b229b7058cd2db313373944226bcd9c9915042a369dc8721",
+        "protocol": "81a18126fc0e847209118a2654d7fc04572db1541df87daf35308625446ac86e",
+        "files": {
+          "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+          "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+          "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+          "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+          "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+          "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+          "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+          "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+          "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+          "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+          "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+          "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+          "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+          "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+          "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+          "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+          "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+          "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+        },
+        "runtime": {
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        }
+      },
+      "sticky_sha256": "bbd091df9c4dd940baee74f39544cdd7968d169b87403e76fd36533895c5e6d7"
+    },
+    "gates": [
+      "4cf280b159ae48e8871f96aa4b0a8c021598f66c6ddd201d208ec3eecbde4d1d",
+      "23c9216df41cb7a99df83dea44cf90c168e7bead48b8f8bc5347443c51e87701"
+    ]
+  },
+  "revision": {
+    "git_head": "54c1f48202d4deab6df4582efdbf949a6bc05a18",
+    "dirty_causal_trainability": false,
+    "files": {
+      "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+      "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+      "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+      "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+      "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+      "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+      "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+      "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+      "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+      "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+      "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+      "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+      "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+      "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+      "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+      "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+      "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+      "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+    },
+    "python": "3.13.12",
+    "torch": "2.12.1+cu126",
+    "numpy": "2.4.4",
+    "MinAtar": "1.0.15"
+  },
+  "probes": [
+    {
+      "seed": 200,
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "values": {
+        "source": 4.933333333333334,
+        "sticky": 4.266666666666667,
+        "actions": 0.5
+      },
+      "choices": {
+        "sticky": "keep",
+        "actions": "reset"
+      },
+      "seconds": 2.426840000000084,
+      "episodes": 90,
+      "sha256": "b6e32f764c4cc0ed21b5b0e85343a1c5ae54bfd15e2e9cdba032e885051328a2"
+    },
+    {
+      "seed": 201,
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "values": {
+        "source": 5.433333333333334,
+        "sticky": 4.833333333333333,
+        "actions": 0.5333333333333333
+      },
+      "choices": {
+        "sticky": "keep",
+        "actions": "reset"
+      },
+      "seconds": 0.8844617999857292,
+      "episodes": 90,
+      "sha256": "4a0b49552beb6aebe6c3e84b40e98256ea3586f2fcb91166beb2c05266ec6491"
+    },
+    {
+      "seed": 202,
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "values": {
+        "source": 5.366666666666666,
+        "sticky": 4.733333333333333,
+        "actions": 0.1
+      },
+      "choices": {
+        "sticky": "keep",
+        "actions": "reset"
+      },
+      "seconds": 0.8348650000116322,
+      "episodes": 90,
+      "sha256": "47ea8b975b35f99e69b6b50be0538dc6406c65b93a94cac3d4fb17dd71ed6916"
+    },
+    {
+      "seed": 203,
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "values": {
+        "source": 5.066666666666666,
+        "sticky": 4.566666666666666,
+        "actions": 0.16666666666666666
+      },
+      "choices": {
+        "sticky": "keep",
+        "actions": "reset"
+      },
+      "seconds": 0.8105341000191402,
+      "episodes": 90,
+      "sha256": "9de793ba4255fe290ee741e29e4a75471198536ff6eedc9fc6f5073291b50d3b"
+    },
+    {
+      "seed": 204,
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "values": {
+        "source": 6.033333333333333,
+        "sticky": 4.466666666666667,
+        "actions": 0.26666666666666666
+      },
+      "choices": {
+        "sticky": "keep",
+        "actions": "reset"
+      },
+      "seconds": 0.8862527000019327,
+      "episodes": 90,
+      "sha256": "0c08a573f10e9c684c2b015a052ab3526ff9848bfd48c95264483b6c07ce187f"
+    },
+    {
+      "seed": 205,
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "values": {
+        "source": 5.0,
+        "sticky": 3.7333333333333334,
+        "actions": 0.3333333333333333
+      },
+      "choices": {
+        "sticky": "keep",
+        "actions": "reset"
+      },
+      "seconds": 0.7689764000242576,
+      "episodes": 90,
+      "sha256": "957c0574e40d0a6e9b0776f609666a011524faf68c34829d772f47ca6fcda67b"
+    }
+  ],
+  "records": [
+    {
+      "seed": 200,
+      "condition": "sticky",
+      "repeat": 0,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.577033009952984,
+          "windows": [
+            4.5574324324324325,
+            4.51077943615257,
+            4.601694915254237,
+            4.638225255972697
+          ],
+          "initial": {
+            "weights_sha256": "7598cb38a931a8da873cf6f872d6a3f677a154c7200b8ee780ed9c65d0148108",
+            "obs_sha256": "5ff6bd51ccd8e3f00c2797a45217be76e1664807ee56b5cc821df0d04006ab9d",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "b05f4536d54e04cc67b7799e7b23bacc9e392ab0035ae087a3c752ef1e5edefc"
+          },
+          "seeds": {
+            "env": 3019767181,
+            "ppo": 1863874206,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1499611307
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.433333333333334,
+            "initial_entropy": 0.8818225264549255,
+            "after": 5.033333333333333
+          },
+          "result_sha256": "5c2ab8bdc5857e2272c100598f7908bba61eb07e098d5219e142e3f940766334"
+        },
+        "reset": {
+          "auc": 3.2264426658998304,
+          "windows": [
+            1.5016835016835017,
+            3.438320209973753,
+            3.836734693877551,
+            4.129032258064516
+          ],
+          "initial": {
+            "weights_sha256": "5e3c6f7bc6994273df02fa8dc319bc8525ed87e9c1d97c68ff7cfdcbe0b2435f",
+            "obs_sha256": "5ff6bd51ccd8e3f00c2797a45217be76e1664807ee56b5cc821df0d04006ab9d",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "b05f4536d54e04cc67b7799e7b23bacc9e392ab0035ae087a3c752ef1e5edefc"
+          },
+          "seeds": {
+            "env": 3019767181,
+            "ppo": 1863874206,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1499611307
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.3333333333333333,
+            "initial_entropy": 1.7917094230651855,
+            "after": 4.633333333333334
+          },
+          "result_sha256": "fdaaa9f9e54329c1d9c5c7e115b6d47646a1a9869544c7ac1b3c75a14ad6ab94"
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "condition": "actions",
+      "repeat": 0,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 0.6790329003542473,
+          "windows": [
+            0.4481101857783472,
+            0.5013440860215054,
+            0.7323711340206186,
+            1.0343061955965183
+          ],
+          "initial": {
+            "weights_sha256": "7598cb38a931a8da873cf6f872d6a3f677a154c7200b8ee780ed9c65d0148108",
+            "obs_sha256": "5ff6bd51ccd8e3f00c2797a45217be76e1664807ee56b5cc821df0d04006ab9d",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "b05f4536d54e04cc67b7799e7b23bacc9e392ab0035ae087a3c752ef1e5edefc"
+          },
+          "seeds": {
+            "env": 3019767181,
+            "ppo": 1863874206,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1499611307
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                0,
+                4,
+                5,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.4666666666666667,
+            "initial_entropy": 0.9015411734580994,
+            "after": 1.3333333333333333
+          },
+          "result_sha256": "a62910ad0dc7176d3a24f034db531fb21b7887d09641fe0ee52fc3c59194ce3e"
+        },
+        "reset": {
+          "auc": 3.844646809534782,
+          "windows": [
+            1.7172619047619047,
+            4.1890625,
+            4.593908629441624,
+            4.878354203935599
+          ],
+          "initial": {
+            "weights_sha256": "5e3c6f7bc6994273df02fa8dc319bc8525ed87e9c1d97c68ff7cfdcbe0b2435f",
+            "obs_sha256": "5ff6bd51ccd8e3f00c2797a45217be76e1664807ee56b5cc821df0d04006ab9d",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "b05f4536d54e04cc67b7799e7b23bacc9e392ab0035ae087a3c752ef1e5edefc"
+          },
+          "seeds": {
+            "env": 3019767181,
+            "ppo": 1863874206,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1499611307
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                0,
+                4,
+                5,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5,
+            "initial_entropy": 1.791710615158081,
+            "after": 4.966666666666667
+          },
+          "result_sha256": "1ea5c0abae3be93e3158bd1228328d94db438f118b7a5486910d21979f79147f"
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "condition": "sticky",
+      "repeat": 1,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.577823958804537,
+          "windows": [
+            4.4858569051580695,
+            4.508333333333334,
+            4.587140439932318,
+            4.729965156794425
+          ],
+          "initial": {
+            "weights_sha256": "bdd890adcb4d659688cc6572e28237bb45100cd3ef8087ce12d9f1407e8a7c71",
+            "obs_sha256": "205bf9aba660eebb4130d6923545bc817b27e117dd1e6e2ce384dbcce0b149a1",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "89d2dc0c6f244cf4003e3ed5f0227ec409ec150aecc02550cf3daa0ff4a0953c"
+          },
+          "seeds": {
+            "env": 967433066,
+            "ppo": 4089356440,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1815879506
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.566666666666666,
+            "initial_entropy": 0.8818225264549255,
+            "after": 4.966666666666667
+          },
+          "result_sha256": "fa70ff0b765fcc28a7540a1354303e08d722ebef685b4b81d75a4a6bacb58918"
+        },
+        "reset": {
+          "auc": 3.382409980617081,
+          "windows": [
+            1.4656992084432718,
+            3.520107238605898,
+            4.130434782608695,
+            4.413398692810458
+          ],
+          "initial": {
+            "weights_sha256": "13b25116f00953b6f431e036e427bafb33f6a54444c873802767bce9dc76c23f",
+            "obs_sha256": "205bf9aba660eebb4130d6923545bc817b27e117dd1e6e2ce384dbcce0b149a1",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "89d2dc0c6f244cf4003e3ed5f0227ec409ec150aecc02550cf3daa0ff4a0953c"
+          },
+          "seeds": {
+            "env": 967433066,
+            "ppo": 4089356440,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1815879506
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.4666666666666667,
+            "initial_entropy": 1.7917094230651855,
+            "after": 4.3
+          },
+          "result_sha256": "456f9d1b48dd4a92c64e13583b52e8e5f0a60e8fc22a74d379c1002b9d55defa"
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "condition": "actions",
+      "repeat": 1,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 0.49645445627467233,
+          "windows": [
+            0.45907473309608543,
+            0.48919188560026605,
+            0.5208618331053352,
+            0.5166893732970027
+          ],
+          "initial": {
+            "weights_sha256": "bdd890adcb4d659688cc6572e28237bb45100cd3ef8087ce12d9f1407e8a7c71",
+            "obs_sha256": "205bf9aba660eebb4130d6923545bc817b27e117dd1e6e2ce384dbcce0b149a1",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "89d2dc0c6f244cf4003e3ed5f0227ec409ec150aecc02550cf3daa0ff4a0953c"
+          },
+          "seeds": {
+            "env": 967433066,
+            "ppo": 4089356440,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1815879506
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                0,
+                4,
+                5,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5,
+            "initial_entropy": 0.9015411734580994,
+            "after": 0.5333333333333333
+          },
+          "result_sha256": "ec413fd5eee6b59bf9f54cae24e534f232d6ce7dee1ce47e74b45c0acd368433"
+        },
+        "reset": {
+          "auc": 4.071399105323267,
+          "windows": [
+            1.7663125948406677,
+            4.439868204283361,
+            4.9296028880866425,
+            5.149812734082397
+          ],
+          "initial": {
+            "weights_sha256": "13b25116f00953b6f431e036e427bafb33f6a54444c873802767bce9dc76c23f",
+            "obs_sha256": "205bf9aba660eebb4130d6923545bc817b27e117dd1e6e2ce384dbcce0b149a1",
+            "non_actor_sha256": "8ae29983f827ad6c7c8ada5f02b22a70d4591d808d7cd5be5b69307e43932f2b",
+            "rng_sha256": "89d2dc0c6f244cf4003e3ed5f0227ec409ec150aecc02550cf3daa0ff4a0953c"
+          },
+          "seeds": {
+            "env": 967433066,
+            "ppo": 4089356440,
+            "eval_env": [
+              292748031,
+              3858058740,
+              4174037393,
+              1616257822,
+              3409893948,
+              2986831342,
+              2252062583,
+              923442915,
+              2752499288,
+              1066624915,
+              3752981975,
+              2901682944,
+              374305235,
+              3328376384,
+              1576165722,
+              3976764531,
+              2882030761,
+              3889804927,
+              1817712070,
+              2212237179,
+              1166858856,
+              1288261565,
+              2630117565,
+              965059336,
+              1445020904,
+              4259864866,
+              2492174199,
+              2492496349,
+              1720376943,
+              997592740
+            ],
+            "eval_policy": 1815879506
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 200,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                0,
+                4,
+                5,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5333333333333333,
+            "initial_entropy": 1.791710615158081,
+            "after": 4.766666666666667
+          },
+          "result_sha256": "d832ce280f36be7a04e2314f56e07cc80aa8f4691ba421b550ba5de86981bb09"
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "condition": "sticky",
+      "repeat": 0,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.69648197203842,
+          "windows": [
+            4.760984182776801,
+            4.626485568760611,
+            4.701906412478336,
+            4.696551724137931
+          ],
+          "initial": {
+            "weights_sha256": "0806d8645e6b0e6f8551dc54f4ec3f3bd7c8df3b7d0436a01d24810c5a13115a",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "c49f5f5eda866087bc0ffd3bd1a2c82d9ee9ec92dcd34726a95431a74020553b"
+          },
+          "seeds": {
+            "env": 4099611795,
+            "ppo": 3134956550,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 2183183864
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 5.066666666666666,
+            "initial_entropy": 0.7808876037597656,
+            "after": 4.633333333333334
+          },
+          "result_sha256": "80b58e80c6828f598f8acde23d9e4d43d4e74239594b2255dc532cf603ed9acb"
+        },
+        "reset": {
+          "auc": 3.216530417351841,
+          "windows": [
+            1.4092366901860167,
+            3.38671875,
+            3.911111111111111,
+            4.159055118110237
+          ],
+          "initial": {
+            "weights_sha256": "aa8abb215bfde983e83a1f054b15c8afa685b7a1c824f0bc1fb55d331f982b7d",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "c49f5f5eda866087bc0ffd3bd1a2c82d9ee9ec92dcd34726a95431a74020553b"
+          },
+          "seeds": {
+            "env": 4099611795,
+            "ppo": 3134956550,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 2183183864
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.43333333333333335,
+            "initial_entropy": 1.7916808128356934,
+            "after": 4.833333333333333
+          },
+          "result_sha256": "1b3fb0422a12437d3efe4c294af14322a6c955f5eec77218acf5c2fcb375b926"
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "condition": "actions",
+      "repeat": 0,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 0.4893984828530338,
+          "windows": [
+            0.49033977348434377,
+            0.4886968085106383,
+            0.4800658978583196,
+            0.4984914515588334
+          ],
+          "initial": {
+            "weights_sha256": "0806d8645e6b0e6f8551dc54f4ec3f3bd7c8df3b7d0436a01d24810c5a13115a",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "c49f5f5eda866087bc0ffd3bd1a2c82d9ee9ec92dcd34726a95431a74020553b"
+          },
+          "seeds": {
+            "env": 4099611795,
+            "ppo": 3134956550,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 2183183864
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                4,
+                3,
+                1,
+                5,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5666666666666667,
+            "initial_entropy": 0.7190566658973694,
+            "after": 0.5666666666666667
+          },
+          "result_sha256": "5cefc5717f6ac34bf2f4758f9d41307ab10ef0648f4e8db60aeb81e711e5a48a"
+        },
+        "reset": {
+          "auc": 3.972773461391627,
+          "windows": [
+            1.7074074074074075,
+            4.196540880503145,
+            4.8,
+            5.187145557655954
+          ],
+          "initial": {
+            "weights_sha256": "aa8abb215bfde983e83a1f054b15c8afa685b7a1c824f0bc1fb55d331f982b7d",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "c49f5f5eda866087bc0ffd3bd1a2c82d9ee9ec92dcd34726a95431a74020553b"
+          },
+          "seeds": {
+            "env": 4099611795,
+            "ppo": 3134956550,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 2183183864
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                4,
+                3,
+                1,
+                5,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.6666666666666666,
+            "initial_entropy": 1.7916804552078247,
+            "after": 5.266666666666667
+          },
+          "result_sha256": "223dcea821e462089db77e4121991ce629d9a13042a06543ec89b88c16e9bc09"
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "condition": "sticky",
+      "repeat": 1,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.799772034463393,
+          "windows": [
+            4.794690265486726,
+            4.65358361774744,
+            4.849557522123894,
+            4.901256732495511
+          ],
+          "initial": {
+            "weights_sha256": "a1fc4330a3ed48dcb01393354c4d5df5adf3f71ba5b8928e1f4ecbd13957c445",
+            "obs_sha256": "6bc12b0fafbf28930f91b6925f4b6109760540dc6c271faf11523cd5764c53c2",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "01a23b835275e64b7ad995e94d3d08016286d09ed1766c2930b532e69db1c96d"
+          },
+          "seeds": {
+            "env": 938931301,
+            "ppo": 2663998484,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 718593895
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.833333333333333,
+            "initial_entropy": 0.7808876037597656,
+            "after": 5.266666666666667
+          },
+          "result_sha256": "6affc81bcf64f8a61282540bc4b5a91ff40d5dea2cd308513993a8089989b467"
+        },
+        "reset": {
+          "auc": 3.343618442556413,
+          "windows": [
+            1.3809222994314592,
+            3.5630936227951153,
+            3.9505247376311843,
+            4.4799331103678925
+          ],
+          "initial": {
+            "weights_sha256": "887739e7689294425308ec658b6c5609ccd7e384f1490230239da04b2556a6a9",
+            "obs_sha256": "6bc12b0fafbf28930f91b6925f4b6109760540dc6c271faf11523cd5764c53c2",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "01a23b835275e64b7ad995e94d3d08016286d09ed1766c2930b532e69db1c96d"
+          },
+          "seeds": {
+            "env": 938931301,
+            "ppo": 2663998484,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 718593895
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.5,
+            "initial_entropy": 1.7916808128356934,
+            "after": 5.033333333333333
+          },
+          "result_sha256": "058623225b590299ac92c893b38999e07b71eb024fb1e313325100ccd24b1711"
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "condition": "actions",
+      "repeat": 1,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 0.4934766920284698,
+          "windows": [
+            0.47406434668417596,
+            0.4991613552499161,
+            0.5026917900403769,
+            0.4979892761394102
+          ],
+          "initial": {
+            "weights_sha256": "a1fc4330a3ed48dcb01393354c4d5df5adf3f71ba5b8928e1f4ecbd13957c445",
+            "obs_sha256": "6bc12b0fafbf28930f91b6925f4b6109760540dc6c271faf11523cd5764c53c2",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "01a23b835275e64b7ad995e94d3d08016286d09ed1766c2930b532e69db1c96d"
+          },
+          "seeds": {
+            "env": 938931301,
+            "ppo": 2663998484,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 718593895
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                4,
+                3,
+                1,
+                5,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5333333333333333,
+            "initial_entropy": 0.7190566658973694,
+            "after": 0.5666666666666667
+          },
+          "result_sha256": "8c122a18e2a7e66456a9f35f82a96d74e1685e3f5630e2453dcc7b4c9b3c27dd"
+        },
+        "reset": {
+          "auc": 3.9575905281602166,
+          "windows": [
+            1.6632727272727272,
+            4.184663536776212,
+            4.796819787985866,
+            5.1856060606060606
+          ],
+          "initial": {
+            "weights_sha256": "887739e7689294425308ec658b6c5609ccd7e384f1490230239da04b2556a6a9",
+            "obs_sha256": "6bc12b0fafbf28930f91b6925f4b6109760540dc6c271faf11523cd5764c53c2",
+            "non_actor_sha256": "8d0b1ad22bc8cfa2aacf3828185acfb2fccd74d10abfa7a413a351a047ae4af4",
+            "rng_sha256": "01a23b835275e64b7ad995e94d3d08016286d09ed1766c2930b532e69db1c96d"
+          },
+          "seeds": {
+            "env": 938931301,
+            "ppo": 2663998484,
+            "eval_env": [
+              101415511,
+              2506826918,
+              1469657574,
+              832714269,
+              1118267911,
+              4104229025,
+              2967959039,
+              2314428978,
+              2482955151,
+              2713144354,
+              134601053,
+              3456474910,
+              590150969,
+              2601003848,
+              1511684492,
+              12296650,
+              66087675,
+              3826176767,
+              3984162823,
+              63313760,
+              1227407776,
+              4006731998,
+              745098995,
+              1435160646,
+              1327997294,
+              3415785191,
+              4078651486,
+              3241210890,
+              2904362448,
+              951086350
+            ],
+            "eval_policy": 718593895
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 201,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                4,
+                3,
+                1,
+                5,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.3333333333333333,
+            "initial_entropy": 1.7916804552078247,
+            "after": 5.433333333333334
+          },
+          "result_sha256": "b9661e7907c299db2be808012c74cb686e7658738693682077fc8f7d11b12539"
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "condition": "sticky",
+      "repeat": 0,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.46390616737684,
+          "windows": [
+            4.265079365079365,
+            4.512437810945274,
+            4.494214876033058,
+            4.583892617449664
+          ],
+          "initial": {
+            "weights_sha256": "491dd555952f06fd139b86f7631e0324f9dabc98a11f2c68a90de445ce43e9c8",
+            "obs_sha256": "a328937886a868148712b85a4bcfda8cbb6dceac4e64768c677bd7cc097b95d9",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "4de83e8fa92712e186ee869784abbe563ae7194fb67301526a6ec1684c00a66d"
+          },
+          "seeds": {
+            "env": 3772626603,
+            "ppo": 4166334194,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 4041102038
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.566666666666666,
+            "initial_entropy": 0.927284836769104,
+            "after": 4.666666666666667
+          },
+          "result_sha256": "e3e3921d8745bc47835fc018343634e6df4e5a73352b9960886a17a993abdaf0"
+        },
+        "reset": {
+          "auc": 2.9841883221714003,
+          "windows": [
+            1.3908629441624365,
+            3.1052631578947367,
+            3.530201342281879,
+            3.910425844346549
+          ],
+          "initial": {
+            "weights_sha256": "429880c8959a75ec2c75fc18bda721f068496343998ebb6e861094dcc17aeffc",
+            "obs_sha256": "a328937886a868148712b85a4bcfda8cbb6dceac4e64768c677bd7cc097b95d9",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "4de83e8fa92712e186ee869784abbe563ae7194fb67301526a6ec1684c00a66d"
+          },
+          "seeds": {
+            "env": 3772626603,
+            "ppo": 4166334194,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 4041102038
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.3,
+            "initial_entropy": 1.7916924953460693,
+            "after": 4.333333333333333
+          },
+          "result_sha256": "6848b85738bff908686c61ab9a51d511fc63415360bce0d745c776d001381dbf"
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "condition": "actions",
+      "repeat": 0,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 3.3164605903547897,
+          "windows": [
+            0.6880032206119162,
+            3.294191919191919,
+            4.541038525963149,
+            4.742608695652174
+          ],
+          "initial": {
+            "weights_sha256": "491dd555952f06fd139b86f7631e0324f9dabc98a11f2c68a90de445ce43e9c8",
+            "obs_sha256": "a328937886a868148712b85a4bcfda8cbb6dceac4e64768c677bd7cc097b95d9",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "4de83e8fa92712e186ee869784abbe563ae7194fb67301526a6ec1684c00a66d"
+          },
+          "seeds": {
+            "env": 3772626603,
+            "ppo": 4166334194,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 4041102038
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.06666666666666667,
+            "initial_entropy": 0.8410021066665649,
+            "after": 4.6
+          },
+          "result_sha256": "c7e2e69ebeb423e2a4abc0267429958447625a221c8bdcfda438dbe155ff0e08"
+        },
+        "reset": {
+          "auc": 3.762797590508782,
+          "windows": [
+            1.573018080667594,
+            3.997014925373134,
+            4.5369127516778525,
+            4.944244604316546
+          ],
+          "initial": {
+            "weights_sha256": "429880c8959a75ec2c75fc18bda721f068496343998ebb6e861094dcc17aeffc",
+            "obs_sha256": "a328937886a868148712b85a4bcfda8cbb6dceac4e64768c677bd7cc097b95d9",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "4de83e8fa92712e186ee869784abbe563ae7194fb67301526a6ec1684c00a66d"
+          },
+          "seeds": {
+            "env": 3772626603,
+            "ppo": 4166334194,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 4041102038
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.43333333333333335,
+            "initial_entropy": 1.791686773300171,
+            "after": 5.466666666666667
+          },
+          "result_sha256": "2fa99998fcb89c7610b163801d8efeaf10ca205bd41d264a367d7d257064d265"
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "condition": "sticky",
+      "repeat": 1,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.4056917932360475,
+          "windows": [
+            4.366288492706645,
+            4.182098765432099,
+            4.459901800327332,
+            4.614478114478114
+          ],
+          "initial": {
+            "weights_sha256": "7bc4e3c1e6e516becee5471e34ab9081a8ed5f3147b35729c318f4f233b71829",
+            "obs_sha256": "6db5ee0661e019450f00992b89eabf86caea000032ba6d70c9521e7f84d1bde1",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "dac225b15d575ff3791307ce645eef621ac1ee3b3b562750c751b67901bbe568"
+          },
+          "seeds": {
+            "env": 1512202351,
+            "ppo": 3865636361,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 242154022
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.466666666666667,
+            "initial_entropy": 0.927284836769104,
+            "after": 4.8
+          },
+          "result_sha256": "703b6cd19096865261743ebd992dc0db84d2ceca94bdd7464d98341db7330958"
+        },
+        "reset": {
+          "auc": 2.991710390022801,
+          "windows": [
+            1.320341047503045,
+            3.1557177615571774,
+            3.516042780748663,
+            3.974739970282318
+          ],
+          "initial": {
+            "weights_sha256": "ece519a6d9762d5d110f5f161e74b52929024b118b234504f175a62d94186283",
+            "obs_sha256": "6db5ee0661e019450f00992b89eabf86caea000032ba6d70c9521e7f84d1bde1",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "dac225b15d575ff3791307ce645eef621ac1ee3b3b562750c751b67901bbe568"
+          },
+          "seeds": {
+            "env": 1512202351,
+            "ppo": 3865636361,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 242154022
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.6333333333333333,
+            "initial_entropy": 1.7916924953460693,
+            "after": 4.333333333333333
+          },
+          "result_sha256": "3e6de5462e9dc7a2bafa475258be14b896d4c5dc621918a77c08ea267c2a5325"
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "condition": "actions",
+      "repeat": 1,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 3.200517256041446,
+          "windows": [
+            0.6709011512504962,
+            3.2,
+            4.302547770700637,
+            4.628620102214651
+          ],
+          "initial": {
+            "weights_sha256": "7bc4e3c1e6e516becee5471e34ab9081a8ed5f3147b35729c318f4f233b71829",
+            "obs_sha256": "6db5ee0661e019450f00992b89eabf86caea000032ba6d70c9521e7f84d1bde1",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "dac225b15d575ff3791307ce645eef621ac1ee3b3b562750c751b67901bbe568"
+          },
+          "seeds": {
+            "env": 1512202351,
+            "ppo": 3865636361,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 242154022
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.06666666666666667,
+            "initial_entropy": 0.8410021066665649,
+            "after": 4.9
+          },
+          "result_sha256": "226b43c70c8c193f298a8ec70d644103a4e764223ade412516aacccbc3a1d62f"
+        },
+        "reset": {
+          "auc": 3.76595354522224,
+          "windows": [
+            1.5515818431911967,
+            3.773049645390071,
+            4.713541666666667,
+            5.0256410256410255
+          ],
+          "initial": {
+            "weights_sha256": "ece519a6d9762d5d110f5f161e74b52929024b118b234504f175a62d94186283",
+            "obs_sha256": "6db5ee0661e019450f00992b89eabf86caea000032ba6d70c9521e7f84d1bde1",
+            "non_actor_sha256": "e48a1ffab288f302ebf0651a16944e5b6f457fe3638ce64ed09a5c317d45c70f",
+            "rng_sha256": "dac225b15d575ff3791307ce645eef621ac1ee3b3b562750c751b67901bbe568"
+          },
+          "seeds": {
+            "env": 1512202351,
+            "ppo": 3865636361,
+            "eval_env": [
+              382626360,
+              4242641994,
+              3844963431,
+              2507325879,
+              3792906768,
+              2996482779,
+              3134878181,
+              1999215618,
+              3719341062,
+              925161791,
+              2218413564,
+              3632694619,
+              568820264,
+              3578820020,
+              3841008821,
+              2106515080,
+              1485139762,
+              3038092672,
+              1845797876,
+              430113611,
+              1012962986,
+              815242755,
+              2634627954,
+              939458374,
+              358728603,
+              3154395945,
+              2424633197,
+              3221673939,
+              1015496597,
+              939087862
+            ],
+            "eval_policy": 242154022
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 202,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5666666666666667,
+            "initial_entropy": 1.791686773300171,
+            "after": 5.333333333333333
+          },
+          "result_sha256": "c3acf430ec9028208b19e65ef6bd42a05ec9fccf42bf7cc9860a33308921fa9c"
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "condition": "sticky",
+      "repeat": 0,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.383233679697495,
+          "windows": [
+            4.30448717948718,
+            4.384740259740259,
+            4.378246753246753,
+            4.465460526315789
+          ],
+          "initial": {
+            "weights_sha256": "92cc5fa28ce7ed8f213314076cce9e2791c030c558e93ddf9a1af576653b68f3",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "0a34a58c51802c02d665d197d88b3d0abf46e19dcfcc692d9f92a6bfa306231d"
+          },
+          "seeds": {
+            "env": 72381842,
+            "ppo": 3221827883,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 2075634024
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.366666666666666,
+            "initial_entropy": 0.8024391531944275,
+            "after": 5.1
+          },
+          "result_sha256": "98f0c983945b977d9429313026b36a74a3a74f9382b02f5a80a73cbdb8789c4f"
+        },
+        "reset": {
+          "auc": 3.018679574874489,
+          "windows": [
+            1.2810262529832936,
+            3.1278648974668277,
+            3.6866295264623954,
+            3.9791976225854384
+          ],
+          "initial": {
+            "weights_sha256": "ca53955e58768618f0515e9e4dd989ee6e640e241e92b3d731bc8888c7eec39e",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "0a34a58c51802c02d665d197d88b3d0abf46e19dcfcc692d9f92a6bfa306231d"
+          },
+          "seeds": {
+            "env": 72381842,
+            "ppo": 3221827883,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 2075634024
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.36666666666666664,
+            "initial_entropy": 1.7916793823242188,
+            "after": 4.733333333333333
+          },
+          "result_sha256": "ecf5b4efdaacf6c3118255705efb2ee761ef9a7a8f2b244eec47c1c458bfcb79"
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "condition": "actions",
+      "repeat": 0,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 0.48862505604008943,
+          "windows": [
+            0.4573367808661926,
+            0.5089678510998308,
+            0.48886673313393153,
+            0.4993288590604027
+          ],
+          "initial": {
+            "weights_sha256": "92cc5fa28ce7ed8f213314076cce9e2791c030c558e93ddf9a1af576653b68f3",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "0a34a58c51802c02d665d197d88b3d0abf46e19dcfcc692d9f92a6bfa306231d"
+          },
+          "seeds": {
+            "env": 72381842,
+            "ppo": 3221827883,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 2075634024
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                4,
+                5,
+                0,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.23333333333333334,
+            "initial_entropy": 0.800557553768158,
+            "after": 0.5
+          },
+          "result_sha256": "5a8d8fb67eb1f78972bd6a1d67f094ec006e0a215a978373cf99023a6166f44d"
+        },
+        "reset": {
+          "auc": 3.732686900694508,
+          "windows": [
+            1.6036542515811665,
+            3.7464589235127477,
+            4.596938775510204,
+            4.983695652173913
+          ],
+          "initial": {
+            "weights_sha256": "ca53955e58768618f0515e9e4dd989ee6e640e241e92b3d731bc8888c7eec39e",
+            "obs_sha256": "aae2ef74621320a7161a9c5842d7ebbaabe50fb2b52b002981aabdbbac561ba3",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "0a34a58c51802c02d665d197d88b3d0abf46e19dcfcc692d9f92a6bfa306231d"
+          },
+          "seeds": {
+            "env": 72381842,
+            "ppo": 3221827883,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 2075634024
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                4,
+                5,
+                0,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.36666666666666664,
+            "initial_entropy": 1.791672706604004,
+            "after": 5.333333333333333
+          },
+          "result_sha256": "9fa37fde7a37afcaa7e0b17797cde892c0c8e19d97c5a30172d1dcf1b17a899a"
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "condition": "sticky",
+      "repeat": 1,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.411596870618496,
+          "windows": [
+            4.309791332263242,
+            4.2757527733755945,
+            4.542570951585977,
+            4.51827242524917
+          ],
+          "initial": {
+            "weights_sha256": "bc44ee274bfa4e7953fe5d86c598ca80e944a8259f4040f623757b575bea54c1",
+            "obs_sha256": "20babaf11c7e2c5d9880fef477df67a0624bf6e8789f48ac635a2217768b697b",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "71e87526a35d09a202f9d8830028ee0eb12b953910ffab2da893e7507b73bd42"
+          },
+          "seeds": {
+            "env": 164898702,
+            "ppo": 3494962565,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 3138069695
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.466666666666667,
+            "initial_entropy": 0.8024391531944275,
+            "after": 4.233333333333333
+          },
+          "result_sha256": "eb35a95de31d778091003de27c60fe6de66b4a5c1f13aa649f73f8482ccb6b22"
+        },
+        "reset": {
+          "auc": 3.053245411623495,
+          "windows": [
+            1.3298653610771114,
+            3.129071170084439,
+            3.758522727272727,
+            3.9955223880597015
+          ],
+          "initial": {
+            "weights_sha256": "362800460c81255d4b9ddc4df1fe183d114ca16b066d5bcd90bcca0413404ced",
+            "obs_sha256": "20babaf11c7e2c5d9880fef477df67a0624bf6e8789f48ac635a2217768b697b",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "71e87526a35d09a202f9d8830028ee0eb12b953910ffab2da893e7507b73bd42"
+          },
+          "seeds": {
+            "env": 164898702,
+            "ppo": 3494962565,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 3138069695
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.4,
+            "initial_entropy": 1.7916793823242188,
+            "after": 3.8666666666666667
+          },
+          "result_sha256": "00f0e635859bf4c23d45361979309a68200ab61039336179e733b27741721e7c"
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "condition": "actions",
+      "repeat": 1,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 0.4852145014087672,
+          "windows": [
+            0.43471387922858046,
+            0.4973208305425318,
+            0.5099966113181972,
+            0.4988266845457593
+          ],
+          "initial": {
+            "weights_sha256": "bc44ee274bfa4e7953fe5d86c598ca80e944a8259f4040f623757b575bea54c1",
+            "obs_sha256": "20babaf11c7e2c5d9880fef477df67a0624bf6e8789f48ac635a2217768b697b",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "71e87526a35d09a202f9d8830028ee0eb12b953910ffab2da893e7507b73bd42"
+          },
+          "seeds": {
+            "env": 164898702,
+            "ppo": 3494962565,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 3138069695
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                4,
+                5,
+                0,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.2,
+            "initial_entropy": 0.800557553768158,
+            "after": 0.4666666666666667
+          },
+          "result_sha256": "f195f2f687f1168b46355441b0b70a2783674b0f6b9138eb3c6bd07273796237"
+        },
+        "reset": {
+          "auc": 3.734310695566132,
+          "windows": [
+            1.6676363636363636,
+            3.810344827586207,
+            4.524126455906822,
+            4.935135135135135
+          ],
+          "initial": {
+            "weights_sha256": "362800460c81255d4b9ddc4df1fe183d114ca16b066d5bcd90bcca0413404ced",
+            "obs_sha256": "20babaf11c7e2c5d9880fef477df67a0624bf6e8789f48ac635a2217768b697b",
+            "non_actor_sha256": "ea4f0790e577c69543c94d3736eab6e8b3dbb079eab2e2859ef8269d2b7f8533",
+            "rng_sha256": "71e87526a35d09a202f9d8830028ee0eb12b953910ffab2da893e7507b73bd42"
+          },
+          "seeds": {
+            "env": 164898702,
+            "ppo": 3494962565,
+            "eval_env": [
+              2077724583,
+              716663169,
+              3093388096,
+              3139605750,
+              3259471533,
+              2544029632,
+              1182441944,
+              2723530255,
+              1319404215,
+              3256883228,
+              3291624543,
+              1419099753,
+              1999350420,
+              661863216,
+              2661764869,
+              1823935181,
+              3030298539,
+              1164922970,
+              3831505087,
+              1312879668,
+              4223777728,
+              3305831739,
+              337450599,
+              496227051,
+              1942524263,
+              3096899211,
+              2972672367,
+              3989481281,
+              1764960892,
+              3233170695
+            ],
+            "eval_policy": 3138069695
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 203,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                2,
+                3,
+                4,
+                5,
+                0,
+                1
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.4666666666666667,
+            "initial_entropy": 1.791672706604004,
+            "after": 5.266666666666667
+          },
+          "result_sha256": "74398badd3b50b0a8b1d5373230888058a3ca2451c22f9ffbc70ea7ddc189a17"
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "condition": "sticky",
+      "repeat": 0,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.760819663198195,
+          "windows": [
+            4.551959114139693,
+            4.626072041166381,
+            4.937842778793419,
+            4.927404718693285
+          ],
+          "initial": {
+            "weights_sha256": "67dd72d4814d9c8cf9468af87cf6710ada48da01f51edbeaf41c973032dc04e7",
+            "obs_sha256": "2213833a2be817d70bb492fbce0e5e4a920c753126b6982bfbe1c2f241b2664a",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "edb9c67c420cbdba720656d56afcf49b052a938e794a7e3bab33c66999d38921"
+          },
+          "seeds": {
+            "env": 699504101,
+            "ppo": 495535262,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 4172373288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.333333333333333,
+            "initial_entropy": 0.8725214600563049,
+            "after": 4.766666666666667
+          },
+          "result_sha256": "f51c462c3a10975c8d90f700da983eef98be8193bd849d2c86e36b1b69b7bbb1"
+        },
+        "reset": {
+          "auc": 3.334130117903387,
+          "windows": [
+            1.494976557267247,
+            3.411994784876141,
+            4.030534351145038,
+            4.399014778325123
+          ],
+          "initial": {
+            "weights_sha256": "d52b9a84a3b3d725ab4345cd83ae4ca1183e51661562fbe355c818213cc9010a",
+            "obs_sha256": "2213833a2be817d70bb492fbce0e5e4a920c753126b6982bfbe1c2f241b2664a",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "edb9c67c420cbdba720656d56afcf49b052a938e794a7e3bab33c66999d38921"
+          },
+          "seeds": {
+            "env": 699504101,
+            "ppo": 495535262,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 4172373288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.5,
+            "initial_entropy": 1.7917275428771973,
+            "after": 4.866666666666666
+          },
+          "result_sha256": "c8009e43cfcf37e365c9e8f7ba1309bc91b1006a6763c765df4c40448d62eccc"
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "condition": "actions",
+      "repeat": 0,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 2.9684308319414674,
+          "windows": [
+            0.7608971646212441,
+            2.650992685475444,
+            3.8686131386861313,
+            4.593220338983051
+          ],
+          "initial": {
+            "weights_sha256": "67dd72d4814d9c8cf9468af87cf6710ada48da01f51edbeaf41c973032dc04e7",
+            "obs_sha256": "2213833a2be817d70bb492fbce0e5e4a920c753126b6982bfbe1c2f241b2664a",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "edb9c67c420cbdba720656d56afcf49b052a938e794a7e3bab33c66999d38921"
+          },
+          "seeds": {
+            "env": 699504101,
+            "ppo": 495535262,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 4172373288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                1,
+                4,
+                0,
+                2,
+                5,
+                3
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.26666666666666666,
+            "initial_entropy": 0.756676971912384,
+            "after": 4.4
+          },
+          "result_sha256": "425632c8af7064727558977b8e599b1ed51f681a3bcb679cbef81aa19ef93bba"
+        },
+        "reset": {
+          "auc": 4.310978626608797,
+          "windows": [
+            1.8700159489633175,
+            4.68630849220104,
+            5.25531914893617,
+            5.432270916334661
+          ],
+          "initial": {
+            "weights_sha256": "d52b9a84a3b3d725ab4345cd83ae4ca1183e51661562fbe355c818213cc9010a",
+            "obs_sha256": "2213833a2be817d70bb492fbce0e5e4a920c753126b6982bfbe1c2f241b2664a",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "edb9c67c420cbdba720656d56afcf49b052a938e794a7e3bab33c66999d38921"
+          },
+          "seeds": {
+            "env": 699504101,
+            "ppo": 495535262,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 4172373288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                1,
+                4,
+                0,
+                2,
+                5,
+                3
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.3,
+            "initial_entropy": 1.7917240858078003,
+            "after": 5.033333333333333
+          },
+          "result_sha256": "b59cd3ed51676b3781b619d966456e7b6dfee9a08479237956c455b3eb124fa0"
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "condition": "sticky",
+      "repeat": 1,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.675866227484973,
+          "windows": [
+            4.616580310880829,
+            4.59556313993174,
+            4.64695652173913,
+            4.844364937388193
+          ],
+          "initial": {
+            "weights_sha256": "7f319aa545404e09718ce1d453161c43230e32356e1e20285fbb8b381972b2a8",
+            "obs_sha256": "2f2244fdc8ebe77d920d72f7dd05d585d4cc2cd9cb4378760ef8f05a9ed0b4c6",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "2b75ca9423e24bcc56000ca12e3ed6ff7bf82b5a307ff6c54a811f3e0e3c773d"
+          },
+          "seeds": {
+            "env": 3739633548,
+            "ppo": 1713515779,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 63005629
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 4.433333333333334,
+            "initial_entropy": 0.8725214600563049,
+            "after": 4.266666666666667
+          },
+          "result_sha256": "b7c520d9c7e6c2697eb4b211979bb5b85ef11e0efc53c802c521893949c55175"
+        },
+        "reset": {
+          "auc": 3.38131927302204,
+          "windows": [
+            1.4692256783587028,
+            3.548168249660787,
+            4.23296354992076,
+            4.27491961414791
+          ],
+          "initial": {
+            "weights_sha256": "b1adf5c0da1359a137f3089f7a6c29882cfd6bdf4e350567bb30ee6fbdb65e60",
+            "obs_sha256": "2f2244fdc8ebe77d920d72f7dd05d585d4cc2cd9cb4378760ef8f05a9ed0b4c6",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "2b75ca9423e24bcc56000ca12e3ed6ff7bf82b5a307ff6c54a811f3e0e3c773d"
+          },
+          "seeds": {
+            "env": 3739633548,
+            "ppo": 1713515779,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 63005629
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.7333333333333333,
+            "initial_entropy": 1.7917275428771973,
+            "after": 3.933333333333333
+          },
+          "result_sha256": "404cf51beb9466cba1e23c6eceb40100995fe7971527a15c18590a16c296099e"
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "condition": "actions",
+      "repeat": 1,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 3.0040209983493567,
+          "windows": [
+            0.7542087542087542,
+            2.6333333333333333,
+            4.1061538461538465,
+            4.522388059701493
+          ],
+          "initial": {
+            "weights_sha256": "7f319aa545404e09718ce1d453161c43230e32356e1e20285fbb8b381972b2a8",
+            "obs_sha256": "2f2244fdc8ebe77d920d72f7dd05d585d4cc2cd9cb4378760ef8f05a9ed0b4c6",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "2b75ca9423e24bcc56000ca12e3ed6ff7bf82b5a307ff6c54a811f3e0e3c773d"
+          },
+          "seeds": {
+            "env": 3739633548,
+            "ppo": 1713515779,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 63005629
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                1,
+                4,
+                0,
+                2,
+                5,
+                3
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.3333333333333333,
+            "initial_entropy": 0.756676971912384,
+            "after": 5.166666666666667
+          },
+          "result_sha256": "fb747107041aff4e8d93701e7ff51dda77422e703aa6a2a6a0ee6544e5660ac8"
+        },
+        "reset": {
+          "auc": 4.3089713136789864,
+          "windows": [
+            1.7184466019417475,
+            4.790408525754884,
+            5.236084452975048,
+            5.490945674044266
+          ],
+          "initial": {
+            "weights_sha256": "b1adf5c0da1359a137f3089f7a6c29882cfd6bdf4e350567bb30ee6fbdb65e60",
+            "obs_sha256": "2f2244fdc8ebe77d920d72f7dd05d585d4cc2cd9cb4378760ef8f05a9ed0b4c6",
+            "non_actor_sha256": "7afa2c1502b9f5b0830c71aff1a2688c784a92ac2a4572031a6ca7fd1c69e68c",
+            "rng_sha256": "2b75ca9423e24bcc56000ca12e3ed6ff7bf82b5a307ff6c54a811f3e0e3c773d"
+          },
+          "seeds": {
+            "env": 3739633548,
+            "ppo": 1713515779,
+            "eval_env": [
+              2997800803,
+              1977740461,
+              618236662,
+              1333847365,
+              1451160590,
+              3470329689,
+              1544377599,
+              2413711207,
+              1956641970,
+              3588403931,
+              2537927502,
+              2503542603,
+              4271035947,
+              773618485,
+              1619552369,
+              2918668920,
+              3914038079,
+              1930912835,
+              2621635278,
+              2263402794,
+              319149110,
+              1655672327,
+              1334880176,
+              3084866015,
+              2428530080,
+              2368559130,
+              3964838009,
+              852021,
+              311134053,
+              4183204852
+            ],
+            "eval_policy": 63005629
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 204,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                1,
+                4,
+                0,
+                2,
+                5,
+                3
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.36666666666666664,
+            "initial_entropy": 1.7917240858078003,
+            "after": 5.5
+          },
+          "result_sha256": "82fe82a9f0859d31e2584b41df634ab8c7d58c026e65b5b4dd539fd2d7e3302a"
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "condition": "sticky",
+      "repeat": 0,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.141698045356213,
+          "windows": [
+            3.898975109809663,
+            3.986646884272997,
+            4.296178343949045,
+            4.3849918433931485
+          ],
+          "initial": {
+            "weights_sha256": "b0964003cf9b9b5dfc05b411430eb465c11349953aa531eea2788f89acc29d95",
+            "obs_sha256": "023629ebcca3b13109d2a170aedd61dc8c08ce3ea4e3bf3c906ba3b311933602",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "ec1d7f16fc4426269bdaf6be0c60ba457a0b20324c96711231b470a8d8be403f"
+          },
+          "seeds": {
+            "env": 1731623563,
+            "ppo": 1765722266,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 694764288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 3.9,
+            "initial_entropy": 0.8921235203742981,
+            "after": 5.1
+          },
+          "result_sha256": "ede688ee3fcbcd053a62c4bd22f0821dfaea0ed1061adada7a994d933711365b"
+        },
+        "reset": {
+          "auc": 2.9653451712204038,
+          "windows": [
+            1.3847125710675932,
+            3.1321212121212123,
+            3.4773936170212765,
+            3.8671532846715326
+          ],
+          "initial": {
+            "weights_sha256": "7a9fee70d74d6b0794e77436906e3a20d9aea6bc0ce75993c017c100b5e32baa",
+            "obs_sha256": "023629ebcca3b13109d2a170aedd61dc8c08ce3ea4e3bf3c906ba3b311933602",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "ec1d7f16fc4426269bdaf6be0c60ba457a0b20324c96711231b470a8d8be403f"
+          },
+          "seeds": {
+            "env": 1731623563,
+            "ppo": 1765722266,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 694764288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.7666666666666667,
+            "initial_entropy": 1.7917399406433105,
+            "after": 4.466666666666667
+          },
+          "result_sha256": "ffc4e7e2c1af3dda80887992fed6e850feafa8265c53c874543e7958559b7e5e"
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "condition": "actions",
+      "repeat": 0,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 2.6015944980185357,
+          "windows": [
+            0.7513672696676483,
+            2.537840565085772,
+            3.2710163111668757,
+            3.8461538461538463
+          ],
+          "initial": {
+            "weights_sha256": "b0964003cf9b9b5dfc05b411430eb465c11349953aa531eea2788f89acc29d95",
+            "obs_sha256": "023629ebcca3b13109d2a170aedd61dc8c08ce3ea4e3bf3c906ba3b311933602",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "ec1d7f16fc4426269bdaf6be0c60ba457a0b20324c96711231b470a8d8be403f"
+          },
+          "seeds": {
+            "env": 1731623563,
+            "ppo": 1765722266,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 694764288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.4666666666666667,
+            "initial_entropy": 0.9119624495506287,
+            "after": 3.6333333333333333
+          },
+          "result_sha256": "33523c5da63a5bd3ccc26389da809a231bab0a92d9422944fb3c53e125451919"
+        },
+        "reset": {
+          "auc": 3.750564923834807,
+          "windows": [
+            1.6231263383297645,
+            4.01951951951952,
+            4.545454545454546,
+            4.814159292035399
+          ],
+          "initial": {
+            "weights_sha256": "7a9fee70d74d6b0794e77436906e3a20d9aea6bc0ce75993c017c100b5e32baa",
+            "obs_sha256": "023629ebcca3b13109d2a170aedd61dc8c08ce3ea4e3bf3c906ba3b311933602",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "ec1d7f16fc4426269bdaf6be0c60ba457a0b20324c96711231b470a8d8be403f"
+          },
+          "seeds": {
+            "env": 1731623563,
+            "ppo": 1765722266,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 694764288
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.5333333333333333,
+            "initial_entropy": 1.7917389869689941,
+            "after": 4.933333333333334
+          },
+          "result_sha256": "0162862af86b56af2e45c2ce7f2a07875d066846bff2952221cca11a2981f47e"
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "condition": "sticky",
+      "repeat": 1,
+      "choices": {
+        "rule": "keep",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "keep"
+      },
+      "arms": {
+        "keep": {
+          "auc": 4.173395654683722,
+          "windows": [
+            3.9775449101796405,
+            4.2171875,
+            4.344051446945338,
+            4.154798761609907
+          ],
+          "initial": {
+            "weights_sha256": "4bfc7bb29dd09f9f71bf61a54e891da44c07de54a4e8ee05a50030688a06a7f1",
+            "obs_sha256": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "63070e197f8d83a1ab9983bed99fbebfa7a80ad2526e0b95765ecf2d0bad96a2"
+          },
+          "seeds": {
+            "env": 675638578,
+            "ppo": 884309447,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 3226374206
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 3.6,
+            "initial_entropy": 0.8921235203742981,
+            "after": 4.666666666666667
+          },
+          "result_sha256": "e8d764bfb15af8b75e35c15a4a18622f75a31dd3c0ccfad12111a9b2434fd81b"
+        },
+        "reset": {
+          "auc": 2.9985365640201223,
+          "windows": [
+            1.4239690721649485,
+            3.0047058823529413,
+            3.7994227994227994,
+            3.7660485021398005
+          ],
+          "initial": {
+            "weights_sha256": "5d927a2df62a315846054885fd2cfc6e1eb4371f76ab73ff003870a1a695a7da",
+            "obs_sha256": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "63070e197f8d83a1ab9983bed99fbebfa7a80ad2526e0b95765ecf2d0bad96a2"
+          },
+          "seeds": {
+            "env": 675638578,
+            "ppo": 884309447,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 3226374206
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.25,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer"
+          },
+          "evaluation": {
+            "before": 0.4666666666666667,
+            "initial_entropy": 1.7917399406433105,
+            "after": 4.266666666666667
+          },
+          "result_sha256": "1995889c59ed7f46b4bddde0c51f772f31c075392c07da3fe19ffe7b738a1b69"
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "condition": "actions",
+      "repeat": 1,
+      "choices": {
+        "rule": "reset",
+        "always_keep": "keep",
+        "always_reset": "reset",
+        "shift_label": "reset"
+      },
+      "arms": {
+        "keep": {
+          "auc": 2.5545327474582704,
+          "windows": [
+            0.7228865979381444,
+            2.401347449470645,
+            3.3758043758043756,
+            3.718092566619916
+          ],
+          "initial": {
+            "weights_sha256": "4bfc7bb29dd09f9f71bf61a54e891da44c07de54a4e8ee05a50030688a06a7f1",
+            "obs_sha256": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "63070e197f8d83a1ab9983bed99fbebfa7a80ad2526e0b95765ecf2d0bad96a2"
+          },
+          "seeds": {
+            "env": 675638578,
+            "ppo": 884309447,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 3226374206
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "keep",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.3333333333333333,
+            "initial_entropy": 0.9119624495506287,
+            "after": 3.6666666666666665
+          },
+          "result_sha256": "099437fee1410537306c8f6a350a1b2151532a4467c2cd256983b43eeaadabc2"
+        },
+        "reset": {
+          "auc": 3.7896560993508404,
+          "windows": [
+            1.6828193832599119,
+            4.067175572519084,
+            4.575296108291032,
+            4.833333333333333
+          ],
+          "initial": {
+            "weights_sha256": "5d927a2df62a315846054885fd2cfc6e1eb4371f76ab73ff003870a1a695a7da",
+            "obs_sha256": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+            "non_actor_sha256": "7450dc934bda93358afb0041356f92b16b58c342bdb71cbdbb1785246810ea33",
+            "rng_sha256": "63070e197f8d83a1ab9983bed99fbebfa7a80ad2526e0b95765ecf2d0bad96a2"
+          },
+          "seeds": {
+            "env": 675638578,
+            "ppo": 884309447,
+            "eval_env": [
+              3790903796,
+              1471250169,
+              3785502522,
+              2068606768,
+              1304233179,
+              3016326508,
+              3862853726,
+              979903957,
+              3214240918,
+              1374830963,
+              1656625697,
+              2146823461,
+              662354342,
+              3976120310,
+              3319597003,
+              1079377086,
+              1921330428,
+              805407482,
+              3467463039,
+              40824568,
+              3062800146,
+              1609709139,
+              4278695507,
+              2747158172,
+              2448159136,
+              2228868573,
+              225216546,
+              57478541,
+              504340363,
+              3308071666
+            ],
+            "eval_policy": 3226374206
+          },
+          "config": {
+            "game": "breakout",
+            "arch": "cnn",
+            "seed": 205,
+            "total_steps": 131072,
+            "num_envs": 8,
+            "num_steps": 128,
+            "lr": 0.00025,
+            "adam_eps": 1e-08,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "update_epochs": 4,
+            "num_minibatches": 4,
+            "clip": 0.1,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "sticky_action_prob": 0.1,
+            "difficulty_ramping": true,
+            "episode_cap": 10000,
+            "input_channels": 4,
+            "conv_channels": 16,
+            "hidden": 128,
+            "num_actions": 6,
+            "reference_size": 256,
+            "eval_episodes": 30,
+            "telemetry_every": 64,
+            "snapshot_fractions": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "checkpoint_fractions": [
+              0.0,
+              1.0
+            ],
+            "run_name": "reset",
+            "run_kind": "s07_transfer",
+            "shift": {
+              "kind": "actions",
+              "round": 1,
+              "perm": [
+                3,
+                5,
+                1,
+                4,
+                0,
+                2
+              ]
+            }
+          },
+          "evaluation": {
+            "before": 0.4666666666666667,
+            "initial_entropy": 1.7917389869689941,
+            "after": 4.833333333333333
+          },
+          "result_sha256": "b6213a8258bfe0fceadfb3fb18fb280bb21f5f26f7d036122ab43ce3e38d077d"
+        }
+      }
+    }
+  ],
+  "means": {
+    "rule": 4.211235361532763,
+    "always_keep": 3.1185449203347693,
+    "always_reset": 3.537436913798262,
+    "shift_label": 4.211235361532763
+  },
+  "effects": {
+    "always_keep": {
+      "mean": 1.0926904411979934,
+      "ci95": [
+        0.39895756087281753,
+        1.7864233215231693
+      ],
+      "per_history": [
+        1.6851396395572822,
+        1.7368722036675854,
+        0.25294332233369676,
+        1.6232895097029463,
+        0.6618745274992399,
+        0.5960234444272103
+      ]
+    },
+    "always_reset": {
+      "mean": 0.6737984477345007,
+      "ci95": [
+        0.6163820101157653,
+        0.7312148853532361
+      ],
+      "per_history": [
+        0.6365010805601523,
+        0.73402628664839,
+        0.723424812104672,
+        0.6807263909545025,
+        0.6803091249394351,
+        0.5878029911998524
+      ]
+    },
+    "shift_label": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "per_history": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "shift_label_disagreements": [],
+  "verdict": "beats_both_constant_rules"
+}
