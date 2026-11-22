@@ -120,9 +120,10 @@ def density(raw, steps):
     return dict(windows=windows, auc=mean(r["mean"] for r in windows))
 
 
-def verify(folder):
+def verify(folder, contract=None):
     row = read(folder / "result.json")
-    assert row["identity"] == identity() and row["config_sha256"] == config_hash(row["config"])
+    assert row["identity"] == (identity() if contract is None else contract)
+    assert row["config_sha256"] == config_hash(row["config"])
     files = {}
     for name, key in (("artifacts", "artifact_sha256"), ("checkpoints", "checkpoint_sha256")):
         path = folder / f"{name}.jsonl"
@@ -143,23 +144,27 @@ def verify(folder):
             assert path in files["artifacts"]
             trace = [json.loads(s) for s in (folder / path).read_text(encoding="utf-8").splitlines()]
             assert [r["update"] for r in trace] == points
-            assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in trace)
+            expected = set(row.get("layer_names", ("conv", "fc", "actor", "critic")))
+            assert all(set(r["layers"]) == expected for r in trace)
             if name == arm:
-                assert all("adam_step" in layer for r in trace for layer in r["layers"].values())
+                assert all(("adam_step" in layer) == (key != "anchors")
+                           for r in trace for key, layer in r["layers"].items())
     return row
 
 
-def run(folder, seed, repeat, sticky, source, arm, logging, calibration, steps):
+def run(folder, seed, repeat, sticky, source, arm, logging, calibration, steps, *,
+        initializer=initial_learner, contract=None):
     weights, cfg, source_sha = source
     cfg = dict(cfg, sticky_action_prob=sticky, reward_goal="left_after_action_if_alive", total_steps=steps,
                run_kind="s07_live_reward", run_name=arm, telemetry_every=32)
     folder.mkdir(parents=True, exist_ok=False)
-    agent, seeds = initial_learner(folder, seed, repeat, arm, weights, cfg)
+    agent, seeds = initializer(folder, seed, repeat, arm, weights, cfg)
     cfg = agent.cfg
     rng = torch.get_rng_state().clone()
+    core = getattr(agent.model, "core", agent.model)
     initial = dict(model=fingerprint(agent.model.state_dict()), optimizer=fingerprint(agent.optimizer.state_dict()),
                    obs=fingerprint(agent.obs), rng=fingerprint(agent.generator.get_state()),
-                   body=fingerprint({k: v for k, v in agent.model.state_dict().items() if k.startswith(("conv.", "fc."))}))
+                   body=fingerprint({k: v for k, v in core.state_dict().items() if k.startswith(("conv.", "fc."))}))
     torch.save({"theta0": agent.theta0}, folder / "theta0.pt")
     record_artifact(folder, folder / "theta0.pt", "theta0")
     ev = {} if calibration else {"before": evaluation(agent.model, cfg, seeds)}
@@ -182,13 +187,13 @@ def run(folder, seed, repeat, sticky, source, arm, logging, calibration, steps):
     first = hybrids.load(folder, "age0.00")
     assert fingerprint(first["model"]) == initial["model"] and fingerprint(first["optimizer"]) == initial["optimizer"]
     last = hybrids.load(folder, "age1.00")
-    with torch.random.fork_rng(devices=[]):
-        copy = GoalPPO(cfg, folder / "resume")
+    copy, _ = initializer(folder / "resume", seed, repeat, arm, weights, cfg)
     assert fingerprint(replay_last(copy, last)) == fingerprint(state(agent))
     if not calibration:
         ev["after"] = evaluation(agent.model, cfg, seeds)
     assert torch.equal(rng, torch.get_rng_state())
-    row = dict(identity=identity(), revision=code_revision(), seed=seed, repeat=repeat, arm=arm, config=cfg,
+    row = dict(identity=identity() if contract is None else contract, revision=code_revision(), seed=seed, repeat=repeat,
+               arm=arm, config=cfg, layer_names=list(agent.model.layers()),
                config_sha256=config_hash(cfg), source_sha256=source_sha, steps=steps, logging=logging, seeds=seeds,
                initial=initial, first_rollout=fingerprint(first["rollout"]), first_rng=fingerprint(first["generator"]),
                last_rollout=fingerprint(last["rollout"]), evaluation=ev, learner=fingerprint(final),
@@ -196,7 +201,7 @@ def run(folder, seed, repeat, sticky, source, arm, logging, calibration, steps):
                checkpoint_sha256=digest(folder / "checkpoints.jsonl"), episode_curve=agent.curve,
                seconds=seconds, replay_equal=True, **density(raw.flatten().tolist(), steps))
     atomic_json(folder / "result.json", row)
-    return verify(folder)
+    return verify(folder, contract)
 
 
 def group(job, seed, repeat, sticky, source, logging, cal, sink, *, steps=STEPS):
