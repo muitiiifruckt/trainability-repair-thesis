@@ -20,7 +20,7 @@ from scripts import sprint07_transfer as transfer
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v4"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v5"
 PROTOCOL = ROOT / "notes/sprint07_actor_only.md"
 MODES = ("fresh_full", "aged_full", "fresh_head_only", "aged_head_only")
 DYNAMICS = (.10, .25)
@@ -108,6 +108,8 @@ class Logger:
         self.jobs = []
         self.initial = {}
         self.previous = {}
+        self.bundles = {}
+        (self.folder / "snapshots").mkdir()
 
     def write(self, name, update, snapshot, parameter_groups, gradients, adam_keys):
         state = {key: layer_state(keys, gradients[key], snapshot, adam_keys) for key, keys in parameter_groups.items()}
@@ -135,10 +137,15 @@ class Logger:
             layers[key] = row
         self.previous[name] = {key: v["weights"] for key, v in state.items()}
         self.store.writer.items.put(dict(run_id=name, update=update, time=now, layers=layers, metrics={}))
+        self.bundles.setdefault(name, {})[f"{name}_u{update}"] = snapshot
+        if update == UPDATES:
+            path = self.folder / "snapshots" / f"{name}.pt"
+            torch.save(self.bundles.pop(name), path)
+            record_artifact(self.folder, path, "snapshot_bundle")
 
     def log(self, name, update, agent):
         self.store.snapshot(name, update, agent.model, agent.optimizer)
-        snapshot = self.store.snapshots[f"{name}_u{update}"]
+        snapshot = self.store.snapshots.pop(f"{name}_u{update}")
         names = {parameter: name for name, parameter in agent.model.named_parameters()}
         groups = agent.model.layers()
         parameter_groups = {key: [names[p] for p in params] for key, params in groups.items()}
@@ -154,6 +161,7 @@ class Logger:
         self.store.close()
         for job in self.jobs:
             job.result()
+        assert not self.bundles
         for name in ("revision.json", "runs_index.jsonl"):
             record_artifact(self.folder, self.folder / name, "telemetry_index")
 
@@ -263,12 +271,12 @@ def read_verified(folder):
         assert digest(folder / entry["path"]) == entry["sha256"]
     if row["logging"]:
         logs = [json.loads(line) for line in (folder / "telemetry/actor_probe.jsonl").read_text().splitlines()]
-        snapshots = torch.load(folder / "snapshots/actor_probe.pt", weights_only=True, map_location="cpu")
         for name in MODES:
+            snapshots = torch.load(folder / "snapshots" / f"{name}.pt", weights_only=True, map_location="cpu")
             metrics = [r for r in logs if r["run_id"] == name]
             assert [r["update"] for r in metrics] == list(LOG_POINTS)
             assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in metrics)
-            assert all(f"{name}_u{k}" in snapshots for k in LOG_POINTS)
+            assert set(snapshots) == {f"{name}_u{k}" for k in LOG_POINTS}
             final = snapshots[f"{name}_u{UPDATES}"]
             assert row["cells"][name]["state"] == fingerprint({k: final[k] for k in ("model", "optimizer")})
     return row
