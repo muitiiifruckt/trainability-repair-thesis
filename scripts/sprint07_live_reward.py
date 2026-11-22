@@ -20,7 +20,7 @@ from scripts.sprint07_start_policy_rule import SEEDS
 from scripts.sprint07_transfer import read, replay_last, state
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_live_reward_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_live_reward_v2"
 PROTOCOL = ROOT / "notes/sprint07_live_reward.md"
 PRIOR = ROOT / "research/results/sprint07-actor-targets"
 ARMS = ("keep", "actor", "body")
@@ -231,6 +231,9 @@ def technical_probe():
         assert all(fingerprint(a[k]) == fingerprint(b[k]) for k in fields)
         remapped, support = relabel(a, config)
         assert all(fingerprint(remapped[k]) == fingerprint(b[k]) for k in ("raw_rewards", "advantages", "returns"))
+        if not math.isfinite(support["advantage_correlation"]):
+            assert (a["advantages"].var() == 0).item()
+            support["advantage_correlation"] = None
         assert int(b["dones"].sum()) > 0
         if cap == 9:
             assert len(b["timeouts"]) > 0
