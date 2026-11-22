@@ -5,21 +5,22 @@ import json
 import math
 from concurrent.futures import ThreadPoolExecutor
 from statistics import mean, median, stdev
-from time import perf_counter
+from time import perf_counter, time
 
+import numpy as np
 import torch
 
 from causal_trainability.common_batch_v2 import zero_heads
 from causal_trainability.ppo_minatar import PPO, VecMinAtar, seed_of
 from causal_trainability.sprint03_live import atomic_json, digest
 from causal_trainability.sprint04_pilot import fingerprint
-from causal_trainability.telemetry import ROOT, Telemetry, TelemetryStore, code_revision, config_hash, record_artifact
+from causal_trainability.telemetry import ROOT, TelemetryStore, code_revision, config_hash, record_artifact
 from scripts import sprint07_start_policy_rule as sources
 from scripts import sprint07_transfer as transfer
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v2"
 PROTOCOL = ROOT / "notes/sprint07_actor_only.md"
 MODES = ("fresh_full", "aged_full", "fresh_head_only", "aged_head_only")
 DYNAMICS = (.10, .25)
@@ -77,30 +78,65 @@ def measure(model, batch, cfg):
     return dict(loss=float(loss.mean()), clip_fraction=float(((ratio - 1).abs() > cfg["clip"]).float().mean()))
 
 
+def pack(tensors):
+    return torch.cat([p.detach().reshape(-1) for p in tensors]).numpy() if tensors else np.empty(0)
+
+
+def layer_state(params, optimizer):
+    states = [optimizer.state.get(p, {}) for p in params]
+    row = dict(weights=pack(params), gradient=pack([p.grad for p in params if p.grad is not None]))
+    if all("exp_avg" in s for s in states):
+        row.update(m=pack([s["exp_avg"] for s in states]), v=pack([s["exp_avg_sq"] for s in states]),
+                   step=float(states[0]["step"]))
+    return row
+
+
+def norm(x):
+    return float(np.square(x, dtype=np.float64).sum() ** .5)
+
+
 class Logger:
     def __init__(self, folder, cfg):
         self.store = TelemetryStore(folder, "actor_probe")
         self.folder = folder
         self.cfg_hash = config_hash(cfg)
+        self.adam_eps = cfg["adam_eps"]
         self.threads = ThreadPoolExecutor(max_workers=1)
         self.jobs = []
-        self.cells = {}
+        self.initial = {}
+        self.previous = {}
 
-    def write(self, name, update, model, optimizer):
-        if name not in self.cells:
-            self.cells[name] = Telemetry(self.folder, name, model.layers(), optimizer, every=1, store=self.store,
-                meta=dict(kind="s07_actor_probe", config_hash=self.cfg_hash))
-        telemetry = self.cells[name]
-        telemetry.layers, telemetry.optimizer = model.layers(), optimizer
-        telemetry.step(update)
-        if update in (0, 4, UPDATES):
-            telemetry.snapshot(update, model, optimizer)
+    def write(self, name, update, state):
+        now = time()
+        if update == 0:
+            self.initial[name] = self.previous[name] = {key: v["weights"] for key, v in state.items()}
+            meta = dict(run_id=name, started_at=now, telemetry=self.store.path, every=1,
+                        layers={key: v["weights"].size for key, v in state.items()}, revision="revision.json",
+                        kind="s07_actor_probe", config_hash=self.cfg_hash)
+            with (self.folder / "runs_index.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(meta) + "\n")
+        layers = {}
+        for key, tensors in state.items():
+            weights = tensors["weights"]
+            weight_norm = norm(weights)
+            row = dict(weight_norm=weight_norm, dist_init=norm(weights - self.initial[name][key]),
+                       grad_norm=norm(tensors["gradient"]),
+                       effective_step=norm(weights - self.previous[name][key]) / weight_norm if weight_norm else None)
+            if "m" in tensors:
+                sqrt_v = np.sqrt(tensors["v"])
+                qs = np.quantile(sqrt_v.astype(np.float64), (.01, .5, .99))
+                row.update(adam_m_norm=norm(tensors["m"]), adam_sqrt_v_q01=float(qs[0]),
+                           adam_sqrt_v_q50=float(qs[1]), adam_sqrt_v_q99=float(qs[2]),
+                           adam_step=tensors["step"], adam_frac_sqrt_v_below_10eps=float(np.mean(sqrt_v < 10 * self.adam_eps)))
+            layers[key] = row
+        self.previous[name] = {key: v["weights"] for key, v in state.items()}
+        self.store.writer.items.put(dict(run_id=name, update=update, time=now, layers=layers, metrics={}))
 
     def log(self, name, update, agent):
-        model, optimizer = copy.deepcopy((agent.model, agent.optimizer))
-        for original, copied in zip(agent.model.parameters(), model.parameters(), strict=True):
-            copied.grad = original.grad.detach().clone() if original.grad is not None else None
-        self.jobs.append(self.threads.submit(self.write, name, update, model, optimizer))
+        state = {key: layer_state(v, agent.optimizer) for key, v in agent.model.layers().items()}
+        self.jobs.append(self.threads.submit(self.write, name, update, state))
+        if update in (0, 4, UPDATES):
+            self.store.snapshot(name, update, agent.model, agent.optimizer)
 
     def close(self):
         self.threads.shutdown()
@@ -151,12 +187,16 @@ def cell(name, cfg, folder, weights, train, evaluation, order_seed, logger):
                 generator=fingerprint(agent.generator.get_state())), train_seconds
 
 
-def group(folder, seed, repeat, sticky, source, logging, calibration):
-    if (folder / "result.json").exists():
+def group(job, seed, repeat, sticky, source, logging, calibration):
+    if (job / "done.json").exists():
+        seal = read(job / "done.json")
+        folder = job / seal["attempt"]
+        assert digest(folder / "result.json") == seal["result_sha256"]
         saved = read_verified(folder)
         assert (saved["seed"], saved["repeat"], saved["sticky"], saved["logging"], saved["source_sha256"]) == (
                 seed, repeat, sticky, logging, source[2])
         return saved
+    folder = job / f"attempt_{len(list(job.glob('attempt_*'))):03d}"
     started = perf_counter()
     weights, source_cfg, source_sha = source
     namespace = "calibration" if calibration else "science"
@@ -196,7 +236,9 @@ def group(folder, seed, repeat, sticky, source, logging, calibration):
                train_actions=fingerprint(train["actions"]), eval_actions=fingerprint(evaluation["actions"]),
                artifacts_sha256=digest(folder / "artifacts.jsonl"), seconds=seconds, train_seconds=sum(durations))
     atomic_json(folder / "result.json", row)
-    return read_verified(folder)
+    verified = read_verified(folder)
+    atomic_json(job / "done.json", dict(attempt=folder.name, result_sha256=digest(folder / "result.json")))
+    return verified
 
 
 def read_verified(folder):
