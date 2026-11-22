@@ -3,6 +3,7 @@ import argparse
 import copy
 import json
 import math
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from statistics import mean, median, stdev
 from time import perf_counter, time
@@ -20,7 +21,7 @@ from scripts import sprint07_transfer as transfer
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v5"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v6"
 PROTOCOL = ROOT / "notes/sprint07_actor_only.md"
 MODES = ("fresh_full", "aged_full", "fresh_head_only", "aged_head_only")
 DYNAMICS = (.10, .25)
@@ -34,7 +35,7 @@ MARGIN = .001
 def identity():
     return dict(revision=code_revision(), script_sha256=digest(__file__), protocol_sha256=digest(PROTOCOL),
                 modes=list(MODES), dynamics=list(DYNAMICS), repeats=list(REPEATS), seeds=list(sources.SEEDS),
-                log_points=list(LOG_POINTS))
+                log_points=list(LOG_POINTS), calibration_groups=2)
 
 
 def source_weights(seed, calibration):
@@ -206,15 +207,30 @@ def cell(name, cfg, folder, weights, train, evaluation, order_seed, logger):
                 generator=fingerprint(agent.generator.get_state())), train_seconds
 
 
-def group(job, seed, repeat, sticky, source, logging, calibration):
+def saved_group(job, expected):
+    seal = read(job / "done.json")
+    folder = job / seal["attempt"]
+    assert digest(folder / "result.json") == seal["result_sha256"]
+    saved = read_verified(folder)
+    assert tuple(saved[k] for k in ("seed", "repeat", "sticky", "logging", "source_sha256")) == expected
+    return saved
+
+
+def finish_group(job, folder, logger, tensors, row, started):
+    if logger is not None:
+        logger.close()
+    torch.save(tensors, folder / "inputs.pt")
+    record_artifact(folder, folder / "inputs.pt", "fixed_batches_theta0")
+    row.update(artifacts_sha256=digest(folder / "artifacts.jsonl"), latency_seconds=perf_counter() - started)
+    atomic_json(folder / "result.json", row)
+    verified = read_verified(folder)
+    atomic_json(job / "done.json", dict(attempt=folder.name, result_sha256=digest(folder / "result.json")))
+    return verified
+
+
+def group(job, seed, repeat, sticky, source, logging, calibration, sink):
     if (job / "done.json").exists():
-        seal = read(job / "done.json")
-        folder = job / seal["attempt"]
-        assert digest(folder / "result.json") == seal["result_sha256"]
-        saved = read_verified(folder)
-        assert (saved["seed"], saved["repeat"], saved["sticky"], saved["logging"], saved["source_sha256"]) == (
-                seed, repeat, sticky, logging, source[2])
-        return saved
+        return sink.submit(saved_group, job, (seed, repeat, sticky, logging, source[2]))
     folder = job / f"attempt_{len(list(job.glob('attempt_*'))):03d}"
     started = perf_counter()
     weights, source_cfg, source_sha = source
@@ -237,27 +253,35 @@ def group(job, seed, repeat, sticky, source, logging, calibration):
         for name in MODES:
             results[name], dt = cell(name, cfg, folder, weights, train, evaluation, order_seed, logger)
             durations.append(dt)
-    finally:
+        assert len({r["before"]["loss"] for r in results.values()}) == 1
+        assert len({r["generator"] for r in results.values()}) == 1
+        assert all(math.isfinite(r["gain"]) for r in results.values())
+        assert torch.equal(global_rng, torch.get_rng_state()) and batch_hash == {
+            "train": fingerprint(train), "evaluation": fingerprint(evaluation)}
+    except BaseException:
         if logger is not None:
             logger.close()
-    assert len({r["before"]["loss"] for r in results.values()}) == 1
-    assert len({r["generator"] for r in results.values()}) == 1
-    assert all(math.isfinite(r["gain"]) for r in results.values())
-    torch.save(dict(train=train, evaluation=evaluation, theta0=weights["theta0"]), folder / "inputs.pt")
-    record_artifact(folder, folder / "inputs.pt", "fixed_batches_theta0")
-    assert torch.equal(global_rng, torch.get_rng_state()) and batch_hash == {
-        "train": fingerprint(train), "evaluation": fingerprint(evaluation)}
-    seconds = perf_counter() - started
+        raise
     row = dict(seed=seed, repeat=repeat, sticky=sticky, logging=logging, source_sha256=source_sha,
                config=cfg, evaluation_config=evaluation_cfg, config_sha256=config_hash(cfg),
                evaluation_config_sha256=config_hash(evaluation_cfg),
                seeds=seeds, order_seed=order_seed, batch_hash=batch_hash, cells=results,
                train_actions=fingerprint(train["actions"]), eval_actions=fingerprint(evaluation["actions"]),
-               artifacts_sha256=digest(folder / "artifacts.jsonl"), seconds=seconds, train_seconds=sum(durations))
-    atomic_json(folder / "result.json", row)
-    verified = read_verified(folder)
-    atomic_json(job / "done.json", dict(attempt=folder.name, result_sha256=digest(folder / "result.json")))
-    return verified
+               train_seconds=sum(durations))
+    tensors = dict(train=train, evaluation=evaluation, theta0=weights["theta0"])
+    return sink.submit(finish_group, job, folder, logger, tensors, row, started)
+
+
+def run_pipeline(specs):
+    pending = deque()
+    results = []
+    with ThreadPoolExecutor(max_workers=1) as sink:
+        for spec in specs:
+            if len(pending) == 2:
+                results.append(pending.popleft().result())
+            pending.append(group(*spec, sink=sink))
+        results.extend(future.result() for future in pending)
+    return results
 
 
 def read_verified(folder):
@@ -282,25 +306,43 @@ def read_verified(folder):
     return row
 
 
+def timing_pair(job, seed, companion, repeat, sticky, source, logging_first):
+    path = job / "timing.json"
+    if path.exists():
+        return read(path)
+    attempt = job / f"timing_attempt_{len(list(job.glob('timing_attempt_*'))):03d}"
+    outcomes = {}
+    for on in (logging_first, not logging_first):
+        root = attempt / str(int(on))
+        specs = [(root / f"s{s}", s, repeat, sticky, source[s], on, True) for s in (seed, companion)]
+        started = perf_counter()
+        rows = run_pipeline(specs)
+        outcomes[on] = dict(seconds=perf_counter() - started, rows=rows)
+    on, off = outcomes[True], outcomes[False]
+    compared = ("batch_hash", "cells", "config_sha256", "seeds")
+    equal = all(a[k] == b[k] for a, b in zip(on["rows"], off["rows"], strict=True) for k in compared)
+    row = dict(seed=seed, companion=companion, repeat=repeat, sticky=sticky, bit_equal=equal,
+               logging_first=logging_first, attempt=attempt.name, on_seconds=on["seconds"], off_seconds=off["seconds"],
+               overhead=on["seconds"] / off["seconds"] - 1,
+               train_overhead=sum(r["train_seconds"] for r in on["rows"]) / sum(r["train_seconds"] for r in off["rows"]) - 1)
+    atomic_json(path, row)
+    return row
+
+
 def calibrate(root):
     source = {seed: source_weights(seed, True) for seed in (*CAL_SEEDS, 104)}
     for sticky in DYNAMICS:
-        group(root / f"p{sticky}" / "warmup", 104, 0, sticky, source[104], True, True)
+        run_pipeline([(root / f"p{sticky}/warmup/r{r}", 104, r, sticky, source[104], True, True) for r in (0, 1)])
     pairs = {sticky: [] for sticky in DYNAMICS}
     for i, seed in enumerate(CAL_SEEDS):
         order = DYNAMICS if i % 2 == 0 else DYNAMICS[::-1]
         for sticky in order:
-            base = root / f"p{sticky}"
-            pair = {}
             logging_first = (i // 2 + DYNAMICS.index(sticky)) % 2 == 0
-            for on in (logging_first, not logging_first):
-                pair[on] = group(base / f"s{seed}_{int(on)}", seed, 0, sticky, source[seed], on, True)
-            equal = all(pair[True][k] == pair[False][k] for k in ("batch_hash", "cells", "config_sha256", "seeds"))
-            row = dict(seed=seed, bit_equal=equal, logging_first=logging_first, on_seconds=pair[True]["seconds"],
-                       off_seconds=pair[False]["seconds"], overhead=pair[True]["seconds"] / pair[False]["seconds"] - 1,
-                       train_overhead=pair[True]["train_seconds"] / pair[False]["train_seconds"] - 1)
+            job = root / f"p{sticky}/pair_s{seed}"
+            companion = CAL_SEEDS[(i + 1) % len(CAL_SEEDS)]
+            row = timing_pair(job, seed, companion, i, sticky, source, logging_first)
             pairs[sticky].append(row)
-            print("CAL", sticky, seed, round(row["overhead"] * 100, 2), equal, flush=True)
+            print("CAL", sticky, seed, round(row["overhead"] * 100, 2), row["bit_equal"], flush=True)
     cells = []
     for sticky, regime_pairs in pairs.items():
         overhead = [p["overhead"] for p in regime_pairs]
@@ -341,15 +383,16 @@ def summarize(rows):
 def science():
     gate = read(OUT / "calibration/summary.json")
     assert gate["identity"] == identity() and gate["passed"], "Actor-probe telemetry calibration is required"
-    rows = []
-    for seed in sources.SEEDS:
-        source = source_weights(seed, False)
-        for repeat in REPEATS:
-            paired = [group(OUT / "science" / f"s{seed}/r{repeat}/p{p}", seed, repeat, p, source, True, False)
-                      for p in DYNAMICS]
-            assert all(paired[0][k] == paired[1][k] for k in ("train_actions", "eval_actions", "seeds", "order_seed"))
-            rows.extend(paired)
-        print("SCIENCE", seed, flush=True)
+    weights = {seed: source_weights(seed, False) for seed in sources.SEEDS}
+    paired = []
+    for sticky in DYNAMICS:
+        specs = [(OUT / "science" / f"s{s}/r{r}/p{sticky}", s, r, sticky, weights[s], True, False)
+                 for s in sources.SEEDS for r in REPEATS]
+        paired.append(run_pipeline(specs))
+        print("SCIENCE", sticky, len(paired[-1]), flush=True)
+    for a, b in zip(*paired, strict=True):
+        assert all(a[k] == b[k] for k in ("train_actions", "eval_actions", "seeds", "order_seed", "seed", "repeat"))
+    rows = [r for group in paired for r in group]
     result = summarize(rows)
     atomic_json(OUT / "summary.json", dict(identity=identity(), gate_sha256=digest(OUT / "calibration/summary.json"),
                                            rows=rows, **result))
