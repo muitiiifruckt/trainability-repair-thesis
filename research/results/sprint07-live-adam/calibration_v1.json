@@ -1,0 +1,176 @@
+{
+  "identity": {
+    "script_sha256": "661a070c3df31f473f234c44b10f5c476257d91dd52e002ba2897059782357c8",
+    "protocol_sha256": "4d24bc0554b4caf819a8a74816880857e766b20b9c45eb8c700683281a4fa519",
+    "archive_sha256": "7cfccfac42848d0dcd4047a90b9e0283e81f42b522ed3aced28399de7bc354a5",
+    "audit_sha256": "b0e5bfa8363b77e1e6498d56ccf98f69e07f57c97b5a9c1811f3c1cd64797873",
+    "transfer": {
+      "script": "47e879e5f30aa238b229b7058cd2db313373944226bcd9c9915042a369dc8721",
+      "protocol": "81a18126fc0e847209118a2654d7fc04572db1541df87daf35308625446ac86e",
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "runtime": {
+        "python": "3.13.12",
+        "torch": "2.12.1+cu126",
+        "numpy": "2.4.4",
+        "MinAtar": "1.0.15"
+      }
+    },
+    "seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "control_cpu": [
+      8,
+      10
+    ],
+    "cpu_timing_mode": "single_worker",
+    "steps": 65536,
+    "arms": [
+      "continue",
+      "clear",
+      "reset"
+    ],
+    "conditions": [
+      "sticky",
+      "actions"
+    ],
+    "repeats": [
+      0,
+      1
+    ]
+  },
+  "revision": {
+    "git_head": "48283af0315a1e568a26d453b8171784daa5e2aa",
+    "dirty_causal_trainability": false,
+    "files": {
+      "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+      "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+      "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+      "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+      "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+      "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+      "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+      "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+      "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+      "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+      "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+      "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+      "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+      "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+      "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+      "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+      "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+      "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+    },
+    "python": "3.13.12",
+    "torch": "2.12.1+cu126",
+    "numpy": "2.4.4",
+    "MinAtar": "1.0.15"
+  },
+  "cells": {
+    "sticky": {
+      "pairs": [
+        {
+          "arm": "continue",
+          "seed": 100,
+          "bit_equal": true,
+          "logging_first": true,
+          "on": 15.0085284000088,
+          "off": 15.15929710000637,
+          "overhead": -0.00994562604076854,
+          "learner": "5611a25e199dbbd7b4b679e707276c61410982b42955b5efb7ba4c9175060867",
+          "first_rollout": "fcaf3ad574b8afebb07cd395ead9ffe8312a0a60ba6fc04306a43a04161ed59f"
+        },
+        {
+          "arm": "clear",
+          "seed": 101,
+          "bit_equal": true,
+          "logging_first": false,
+          "on": 15.989989300025627,
+          "off": 14.34740930001135,
+          "overhead": 0.11448617417034157,
+          "learner": "51e7d3e63b11a52bbc538fc9659953082eee313e9adae0a9a88b1d9a64f1deca",
+          "first_rollout": "c5302b37625d8b9f089d6a6eea23c6499eaa2ec207c8de861dc872e155b8b705"
+        },
+        {
+          "arm": "reset",
+          "seed": 102,
+          "bit_equal": true,
+          "logging_first": true,
+          "on": 14.727014299976872,
+          "off": 14.27259859998594,
+          "overhead": 0.031838329706223245,
+          "learner": "f229214029e2d75d6bf5080e83f9d43eae531e6dd422e0498b5f83fec2def5dd",
+          "first_rollout": "348e24146e442ebf031fb17ef82da3d6312978e4f181c8d0c415e6f03a89bc2e"
+        }
+      ],
+      "mean": 0.045459625945265425,
+      "median": 0.031838329706223245,
+      "passed": true
+    },
+    "actions": {
+      "pairs": [
+        {
+          "arm": "continue",
+          "seed": 100,
+          "bit_equal": true,
+          "logging_first": false,
+          "on": 15.273768999992171,
+          "off": 12.650218800001312,
+          "overhead": 0.20739168558812504,
+          "learner": "d2a159eebc128f82a296db45d870809cf48d71acf1e0c90926c42834235a1f11",
+          "first_rollout": "8b184799dda4e50d2274cf0e5395c02d3e6acceead4d398e9af203436c395769"
+        },
+        {
+          "arm": "clear",
+          "seed": 101,
+          "bit_equal": true,
+          "logging_first": true,
+          "on": 14.228667899995344,
+          "off": 14.618903199996566,
+          "overhead": -0.026693883574064214,
+          "learner": "a1c55b1c2504d6bfd0fa72ae681a48908ab8cc461e959597e631a75206012630",
+          "first_rollout": "a8f745b14a692d160c4e68d1d487ff82b1ccd0aaeff4de473e35bb1c63518fd7"
+        },
+        {
+          "arm": "reset",
+          "seed": 102,
+          "bit_equal": true,
+          "logging_first": false,
+          "on": 14.606294099998195,
+          "off": 14.841780900023878,
+          "overhead": -0.015866478666674344,
+          "learner": "bc9ebcb2ba9e9098cb9f9babae7c29302752dc817a62105a74c5c9debdb636fa",
+          "first_rollout": "9310d41cc367df7a50d9e3f43ec0dfe784d3bd2aa881f867f319f138f6549576"
+        }
+      ],
+      "mean": 0.054943774449128825,
+      "median": -0.015866478666674344,
+      "passed": false
+    }
+  },
+  "passed": false
+}

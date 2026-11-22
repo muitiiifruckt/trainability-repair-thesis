@@ -1,0 +1,12 @@
+{
+  "files": {
+    "summary.json": "eddb5a078e0456dae777bf2d82650a25dcf2242daec408e615aa6bacad119efb",
+    "calibration_v2.json": "d18d94c08f48aa0223fc74a6a9a966ed2042b9dc0f8ee1976562d713a0b6260c",
+    "calibration_v1.json": "f33192274e4e9f0a2a1dfa6143407cd48978760d178fac14d9855a4362cce4b8",
+    "registered_choices.json": "f16b680fde080752718226acba7b25f5535dff2f1bcb088fe99c68cd4fd8f9b2",
+    "dependency_manifest.json": "a9db55b121295932375d1fc00dc4d465128c4e0b82721fc49343c66f0b02294d"
+  },
+  "run_root": "runs/causal-trainability/sprint07_live_adam_v2",
+  "independently_recomputed_branches": 72,
+  "verified_paired_starts": 24
+}
