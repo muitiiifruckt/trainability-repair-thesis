@@ -20,7 +20,7 @@ from scripts import sprint07_transfer as transfer
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v3"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_only_v4"
 PROTOCOL = ROOT / "notes/sprint07_actor_only.md"
 MODES = ("fresh_full", "aged_full", "fresh_head_only", "aged_head_only")
 DYNAMICS = (.10, .25)
@@ -84,9 +84,10 @@ def pack(tensors):
     return torch.cat([p.detach().reshape(-1) for p in tensors]).numpy() if tensors else np.empty(0)
 
 
-def layer_state(params, optimizer):
-    states = [optimizer.state.get(p, {}) for p in params]
-    row = dict(weights=pack(params), gradient=pack([p.grad for p in params if p.grad is not None]))
+def layer_state(keys, gradients, snapshot, adam_keys):
+    adam = snapshot["optimizer"]["state"]
+    states = [adam.get(adam_keys[key], {}) for key in keys]
+    row = dict(weights=pack([snapshot["model"][key] for key in keys]), gradient=pack(gradients))
     if all("exp_avg" in s for s in states):
         row.update(m=pack([s["exp_avg"] for s in states]), v=pack([s["exp_avg_sq"] for s in states]),
                    step=float(states[0]["step"]))
@@ -108,7 +109,8 @@ class Logger:
         self.initial = {}
         self.previous = {}
 
-    def write(self, name, update, state):
+    def write(self, name, update, snapshot, parameter_groups, gradients, adam_keys):
+        state = {key: layer_state(keys, gradients[key], snapshot, adam_keys) for key, keys in parameter_groups.items()}
         now = time()
         if update == 0:
             self.initial[name] = self.previous[name] = {key: v["weights"] for key, v in state.items()}
@@ -135,9 +137,17 @@ class Logger:
         self.store.writer.items.put(dict(run_id=name, update=update, time=now, layers=layers, metrics={}))
 
     def log(self, name, update, agent):
-        state = {key: layer_state(v, agent.optimizer) for key, v in agent.model.layers().items()}
-        self.jobs.append(self.threads.submit(self.write, name, update, state))
         self.store.snapshot(name, update, agent.model, agent.optimizer)
+        snapshot = self.store.snapshots[f"{name}_u{update}"]
+        names = {parameter: name for name, parameter in agent.model.named_parameters()}
+        groups = agent.model.layers()
+        parameter_groups = {key: [names[p] for p in params] for key, params in groups.items()}
+        gradients = {key: [p.grad.detach().clone() for p in params if p.grad is not None]
+                     for key, params in groups.items()}
+        adam_keys = {names[param]: slot
+                     for live, saved in zip(agent.optimizer.param_groups, snapshot["optimizer"]["param_groups"], strict=True)
+                     for param, slot in zip(live["params"], saved["params"], strict=True)}
+        self.jobs.append(self.threads.submit(self.write, name, update, snapshot, parameter_groups, gradients, adam_keys))
 
     def close(self):
         self.threads.shutdown()
@@ -266,23 +276,29 @@ def read_verified(folder):
 
 def calibrate(root):
     source = {seed: source_weights(seed, True) for seed in (*CAL_SEEDS, 104)}
-    cells = []
     for sticky in DYNAMICS:
-        base = root / f"p{sticky}"
-        group(base / "warmup", 104, 0, sticky, source[104], True, True)
-        pairs = []
-        for i, seed in enumerate(CAL_SEEDS):
+        group(root / f"p{sticky}" / "warmup", 104, 0, sticky, source[104], True, True)
+    pairs = {sticky: [] for sticky in DYNAMICS}
+    for i, seed in enumerate(CAL_SEEDS):
+        order = DYNAMICS if i % 2 == 0 else DYNAMICS[::-1]
+        for sticky in order:
+            base = root / f"p{sticky}"
             pair = {}
-            for on in ((False, True) if i % 2 == 0 else (True, False)):
+            logging_first = (i // 2 + DYNAMICS.index(sticky)) % 2 == 0
+            for on in (logging_first, not logging_first):
                 pair[on] = group(base / f"s{seed}_{int(on)}", seed, 0, sticky, source[seed], on, True)
             equal = all(pair[True][k] == pair[False][k] for k in ("batch_hash", "cells", "config_sha256", "seeds"))
-            pairs.append(dict(seed=seed, bit_equal=equal, on_seconds=pair[True]["seconds"],
-                              off_seconds=pair[False]["seconds"], overhead=pair[True]["seconds"] / pair[False]["seconds"] - 1,
-                              train_overhead=pair[True]["train_seconds"] / pair[False]["train_seconds"] - 1))
-            print("CAL", sticky, seed, round(pairs[-1]["overhead"] * 100, 2), equal, flush=True)
-        overhead = [p["overhead"] for p in pairs]
-        cells.append(dict(sticky=sticky, pairs=pairs, mean=mean(overhead), median=median(overhead),
-                          passed=all(p["bit_equal"] for p in pairs) and max(mean(overhead), median(overhead)) <= .05))
+            row = dict(seed=seed, bit_equal=equal, logging_first=logging_first, on_seconds=pair[True]["seconds"],
+                       off_seconds=pair[False]["seconds"], overhead=pair[True]["seconds"] / pair[False]["seconds"] - 1,
+                       train_overhead=pair[True]["train_seconds"] / pair[False]["train_seconds"] - 1)
+            pairs[sticky].append(row)
+            print("CAL", sticky, seed, round(row["overhead"] * 100, 2), equal, flush=True)
+    cells = []
+    for sticky, regime_pairs in pairs.items():
+        overhead = [p["overhead"] for p in regime_pairs]
+        cells.append(dict(sticky=sticky, pairs=regime_pairs, mean=mean(overhead), median=median(overhead),
+                          passed=all(p["bit_equal"] for p in regime_pairs)
+                          and max(mean(overhead), median(overhead)) <= .05))
     result = dict(identity=identity(), passed=all(r["passed"] for r in cells), cells=cells)
     atomic_json(root / "summary.json", result)
     print("GATE", result["passed"], flush=True)
