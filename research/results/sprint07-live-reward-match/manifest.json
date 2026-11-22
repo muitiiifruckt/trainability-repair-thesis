@@ -1,0 +1,14 @@
+{
+  "files": {
+    "summary.json": "cd7f65d969d1e88cc95d8eef027a8f28115c9ac4988668ff8a28ce98ffd57adb",
+    "calibration.json": "23f5b65815a741e9c981af0ae6bde3dcf97e7c29786a0097140c6c079b83e043",
+    "first_probe.json": "082f5d72e07a9df4bd281cc99702dac81bc616bce76b8a46b36e250144a62653",
+    "dependency_manifest.json": "3baf67546d47a5fff276e86b8d5163cc8c60db050cd713624aef99caf3b48f0a"
+  },
+  "run_root": "runs/causal-trainability/sprint07_live_reward_match_v1",
+  "recomputed_branches": 12,
+  "matched_first_rollouts": 12,
+  "matched_actor_gradient_pairs": 12,
+  "equivalence_margin_pp": 1,
+  "matched_minus_actor_interval_relation": "above_upper_margin"
+}
