@@ -5,10 +5,10 @@ import json
 import math
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache
 from statistics import mean, median, stdev
-from time import perf_counter
+from time import perf_counter, sleep
 
 import torch
 
@@ -24,7 +24,7 @@ from scripts.sprint07_actor_only import pin_thread
 from scripts.sprint07_transfer import read, replay_last, state
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_live_adam_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_live_adam_v2"
 PLAN = ROOT / "notes/sprint07_live_adam.md"
 LIVE = ROOT / "research/results/sprint07-start-policy-rule"
 AUDIT = ROOT / "research/results/sprint07-actor-mechanism/adam_audit.json"
@@ -44,7 +44,7 @@ def identity():
     assert digest(live) == read(LIVE / "manifest.json")["files"]["summary.json"]
     return dict(script_sha256=digest(__file__), protocol_sha256=digest(PLAN), archive_sha256=digest(live),
                 audit_sha256=digest(AUDIT), transfer=transfer.identity(), seeds=list(sources.SEEDS),
-                control_cpu=list(CPUS), cpu_timing_mode="single_worker", steps=STEPS,
+                control_cpu=list(CPUS), cpu_timing_mode="simultaneous_reciprocal", steps=STEPS,
                 arms=list(ARMS), conditions=list(CONDITIONS), repeats=list(REPEATS))
 
 
@@ -231,28 +231,68 @@ def measure(folder, seed, repeat, condition, arm, logging, steps=STEPS, choice=N
     return sealed(folder, seed, repeat, condition, arm, logging, steps)[0]
 
 
+def init_calibration_worker():
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+
+
+def calibrate_branch(root, cpu, seed, condition, arm, logging, steps):
+    if sys.platform == "win32":
+        pin_thread(cpu)
+    source(seed)
+    ready = root / f"ready_{cpu}"
+    atomic_json(ready, dict(cpu=cpu, logging=logging))
+    until = perf_counter() + 60
+    while not all((root / f"ready_{other}").is_file() for other in CPUS):
+        if perf_counter() >= until:
+            raise TimeoutError("The other calibration worker did not reach the start barrier")
+        sleep(.01)
+    return measure(root / f"cpu{cpu}", seed, 0, condition, arm, logging, steps=steps)
+
+
+def timing_pair(pool, dest, seed, condition, arm, first_on_cpu8, steps=STEPS):
+    record_path = dest / "timing.json"
+    if record_path.exists():
+        return read(record_path)
+    attempt = dest / f"timing_attempt_{len(list(dest.glob('timing_attempt_*'))):03d}"
+    rounds = []
+    for turn, on_first in enumerate((first_on_cpu8, not first_on_cpu8)):
+        futures = [pool.submit(calibrate_branch, attempt / f"r{turn}", cpu, seed, condition, arm, flag, steps)
+                   for cpu, flag in zip(CPUS, (on_first, not on_first), strict=True)]
+        rounds.append([job.result() for job in futures])
+    fields = ("initial", "first_rollout", "last_rollout", "learner", "curve", "config_sha256", "seeds")
+    baseline = rounds[0][0]
+    bit_equal = all(row[k] == baseline[k] for group in rounds for row in group for k in fields)
+    samples = []
+    for i, cpu in enumerate(CPUS):
+        by_logging = {group[i]["logging"]: group[i]["seconds"] for group in rounds}
+        on, off = by_logging[True], by_logging[False]
+        samples.append(dict(cpu=cpu, on=on, off=off, overhead=on / off - 1))
+    result = dict(arm=arm, seed=seed, bit_equal=bit_equal, samples=samples, first_on_cpu8=first_on_cpu8,
+                  learner=baseline["learner"], first_rollout=baseline["first_rollout"], attempt=attempt.name)
+    atomic_json(record_path, result)
+    return result
+
+
+def calibration_times(rows):
+    return [p["on"] / p["off"] - 1 for arm in rows for p in arm["samples"]]
+
+
 def calibration():
     root = OUT / "calibration"
-    for condition in CONDITIONS:
-        measure(root / condition / "warmup", 100, 9, condition, "continue", True, steps=4096)
     pairs = {c: [] for c in CONDITIONS}
-    for i, arm in enumerate(ARMS):
-        for condition in CONDITIONS if i % 2 == 0 else CONDITIONS[::-1]:
-            logging_first = (i + CONDITIONS.index(condition)) % 2 == 0
-            dest = root / condition / arm
-            results = {flag: measure(dest / str(int(flag)), 100 + i, 0, condition, arm, flag)
-                       for flag in (logging_first, not logging_first)}
-            on, off = results[True], results[False]
-            fields = ("initial", "first_rollout", "last_rollout", "learner", "curve", "config_sha256", "seeds")
-            bit_equal = all(on[k] == off[k] for k in fields)
-            overhead = on["seconds"] / off["seconds"] - 1
-            pairs[condition].append(dict(arm=arm, seed=100 + i, bit_equal=bit_equal, logging_first=logging_first,
-                                         on=on["seconds"], off=off["seconds"], overhead=overhead,
-                                         learner=on["learner"], first_rollout=on["first_rollout"]))
-            print("CAL", condition, arm, round(100 * overhead, 2), bit_equal, flush=True)
+    with ProcessPoolExecutor(max_workers=2, initializer=init_calibration_worker) as pool:
+        for condition in CONDITIONS:
+            timing_pair(pool, root / condition / "warmup", 100, condition, "continue", True, steps=4096)
+        for i, arm in enumerate(ARMS):
+            for condition in CONDITIONS if i % 2 == 0 else CONDITIONS[::-1]:
+                row = timing_pair(pool, root / condition / arm, 100 + i, condition, arm,
+                                  first_on_cpu8=(i + CONDITIONS.index(condition)) % 2 == 0)
+                pairs[condition].append(row)
+                print("CAL", condition, arm, [round(100 * p["overhead"], 2) for p in row["samples"]], row["bit_equal"], flush=True)
     cells = {}
     for condition, rows in pairs.items():
-        times = [x["overhead"] for x in rows]
+        times = calibration_times(rows)
         cells[condition] = dict(pairs=rows, mean=mean(times), median=median(times),
                                 passed=all(p["bit_equal"] for p in rows) and max(mean(times), median(times)) <= .05)
     passed = all(c["passed"] for c in cells.values())
@@ -270,7 +310,8 @@ def gate():
     for cell in measured["cells"].values():
         assert tuple(p["arm"] for p in cell["pairs"]) == ARMS
         assert all(p["bit_equal"] for p in cell["pairs"])
-        values = [p["on"] / p["off"] - 1 for p in cell["pairs"]]
+        assert all(tuple(p["cpu"] for p in arm["samples"]) == CPUS for arm in cell["pairs"])
+        values = calibration_times(cell["pairs"])
         assert cell["mean"] == mean(values) <= .05 and cell["median"] == median(values) <= .05
     return digest(path)
 
