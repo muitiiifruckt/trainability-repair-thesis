@@ -1,0 +1,16 @@
+{
+  "files": {
+    "summary.json": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+    "calibration.json": "5852bc2d7c70bbfffaa42c87c4331daed22ea147dd7d3c6280e99a2635b7ce18",
+    "physical_probe.json": "1e7ea772970694ba284e56e2c57844cc42b01b947a94bcb143d28d05c41bb82a",
+    "dependency_manifest.json": "5d1d5525bd9b2ddbb8428eccc8971c47ad869d7fca3ebc8d22e8b8420b96334b",
+    "frozen_summary.json": "6b8965dca601eece80572d28d2da2f3d4087b4fdbf6a2e769d9d8f8b341f0e31",
+    "frozen_dependency_manifest.json": "89f4b36c8ec44acee5fba3e79ed382b983dbe62716cc3ddfe1f7c8c52613f7b7"
+  },
+  "live_run_root": "runs/causal-trainability/sprint07_live_reward_v2",
+  "frozen_run_root": "runs/causal-trainability/sprint07_live_reward_frozen_v1",
+  "independently_recomputed_branches": 36,
+  "independently_recomputed_frozen": 24,
+  "matched_reset_pairs": 12,
+  "independently_rescored_eval_endpoints": 6
+}

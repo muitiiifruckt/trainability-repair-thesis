@@ -1,0 +1,1937 @@
+{
+  "identity": {
+    "revision": {
+      "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+    "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+    "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+    "arms": [
+      "keep",
+      "actor"
+    ],
+    "steps": 65536
+  },
+  "rows": [
+    {
+      "seed": 200,
+      "repeat": 0,
+      "arm": "actor",
+      "source_result_sha256": "a6498969d8280da941bf73920e48757b5f352a0106d90a5751dd1ce805533732",
+      "trained_auc": 0.4541015625,
+      "initial_model_sha256": "92f43005d7020d88243913a0e2d048f79d8a6cc684b6e3d8f0e085b78c7463c9",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "e7d2a1a2d8c21e94d317fc9df3e9820c44df133b155089c9ad160cced34de669",
+      "artifact_path": "s200/r0/actor/attempt_000/rewards.pt",
+      "first_rollout": "8981f765896edd1b7f8122973d18faf6ac9705184d073801114111446f4ddb22",
+      "final_rng": "6eceafb87a85a25bf38a84d9296dfe4fd7989eb780340fe2fe8cef9360a87bd2",
+      "episodes": 5990,
+      "mean_episode_length": 10.933889816360601,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1743,
+          "mean": 0.10638427734375
+        },
+        {
+          "n": 16384,
+          "total": 1733,
+          "mean": 0.10577392578125
+        },
+        {
+          "n": 16384,
+          "total": 1642,
+          "mean": 0.1002197265625
+        },
+        {
+          "n": 16384,
+          "total": 1578,
+          "mean": 0.0963134765625
+        }
+      ],
+      "auc": 0.1021728515625
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "arm": "actor",
+      "source_result_sha256": "69865f102f9450dfa9fc1dee8f9a20827642eceea389127cddbb893a60eae9f4",
+      "trained_auc": 0.5151214599609375,
+      "initial_model_sha256": "92f43005d7020d88243913a0e2d048f79d8a6cc684b6e3d8f0e085b78c7463c9",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "58beb68e4abd0345c8185b92fa3c41f95e3bd577907bd3e943a0a90f7d0c3c27",
+      "artifact_path": "s200/r1/actor/attempt_000/rewards.pt",
+      "first_rollout": "5895630888ab9cdf261acf4a7b93df5c0161701fb983f30b3277b6c263400b9c",
+      "final_rng": "4d21de505d09aa6b3410754210ca48e4c49a5608d72d299be22765aa0eeee802",
+      "episodes": 6058,
+      "mean_episode_length": 10.807857378672828,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1634,
+          "mean": 0.0997314453125
+        },
+        {
+          "n": 16384,
+          "total": 1667,
+          "mean": 0.10174560546875
+        },
+        {
+          "n": 16384,
+          "total": 1685,
+          "mean": 0.10284423828125
+        },
+        {
+          "n": 16384,
+          "total": 1698,
+          "mean": 0.1036376953125
+        }
+      ],
+      "auc": 0.10198974609375
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "arm": "actor",
+      "source_result_sha256": "eb5cef74f26525742fe6b7dcc6fac0e98bcdb7cfb35f5218c0d7af842317f485",
+      "trained_auc": 0.5004119873046875,
+      "initial_model_sha256": "e6337703a99465caa8c478fbc9daa3ad277beee39bfe87dc51100b0cba084432",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "a8e79fb4c012bbbc4dc74f9ec0847fc4cac04e7c920deb96627357b60d58d6f2",
+      "artifact_path": "s201/r0/actor/attempt_000/rewards.pt",
+      "first_rollout": "f4a1b1ef546d663f98d54152befd85afda4824b6d089e2585ca790a2d39b3994",
+      "final_rng": "ed27c52dba548424da7b7c16ed979e1f60e9ce63ac37969ec63a62bf479836e7",
+      "episodes": 6030,
+      "mean_episode_length": 10.85737976782753,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1706,
+          "mean": 0.1041259765625
+        },
+        {
+          "n": 16384,
+          "total": 1562,
+          "mean": 0.0953369140625
+        },
+        {
+          "n": 16384,
+          "total": 1655,
+          "mean": 0.10101318359375
+        },
+        {
+          "n": 16384,
+          "total": 1628,
+          "mean": 0.099365234375
+        }
+      ],
+      "auc": 0.0999603271484375
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "arm": "actor",
+      "source_result_sha256": "e1709dc7f0474574d1c813e74c077a147357524eb9adf4741cbe610b29c12860",
+      "trained_auc": 0.5017547607421875,
+      "initial_model_sha256": "e6337703a99465caa8c478fbc9daa3ad277beee39bfe87dc51100b0cba084432",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "9b29e0eb187c4c68473d47c750fdb6cf6cfb80498deaaf9181714f682b0e2a87",
+      "artifact_path": "s201/r1/actor/attempt_000/rewards.pt",
+      "first_rollout": "e5b1f7b672709a0536708428b9e502dde5b5fbd227c2374cc2653b9c999d3cfb",
+      "final_rng": "eb40f9319848f77ef7cb888a39b8b0743726d95e0b8f7511515f491c1a8402a1",
+      "episodes": 6021,
+      "mean_episode_length": 10.874605547251287,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1504,
+          "mean": 0.091796875
+        },
+        {
+          "n": 16384,
+          "total": 1635,
+          "mean": 0.09979248046875
+        },
+        {
+          "n": 16384,
+          "total": 1567,
+          "mean": 0.09564208984375
+        },
+        {
+          "n": 16384,
+          "total": 1801,
+          "mean": 0.10992431640625
+        }
+      ],
+      "auc": 0.0992889404296875
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "arm": "actor",
+      "source_result_sha256": "15d30bcfc7adc9d90ed009b05a5a17e02b986bc001eaf806939a862c87e213c5",
+      "trained_auc": 0.5052947998046875,
+      "initial_model_sha256": "b3f196dda179213164c0219d4b66a6751ab1d3b8d2edb7184a101ea9399b73ce",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "e5571a702d3c4049f75e7f4d535af255b08c58147664bf5e262e03202326f802",
+      "artifact_path": "s202/r0/actor/attempt_000/rewards.pt",
+      "first_rollout": "ae87a8c7af407d7932571a0389007fc70104d8fe59add403404547592c95e4da",
+      "final_rng": "cbe971b49e9fec1f42a0ad86210e97c15d264a13ee98d0a0ccc6b01810bf4038",
+      "episodes": 5951,
+      "mean_episode_length": 11.003864896656024,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1631,
+          "mean": 0.09954833984375
+        },
+        {
+          "n": 16384,
+          "total": 1671,
+          "mean": 0.10198974609375
+        },
+        {
+          "n": 16384,
+          "total": 1741,
+          "mean": 0.10626220703125
+        },
+        {
+          "n": 16384,
+          "total": 1712,
+          "mean": 0.1044921875
+        }
+      ],
+      "auc": 0.1030731201171875
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "arm": "actor",
+      "source_result_sha256": "bc4e1925db3c186bf8b15467e48c74ff11caa055b01e88e10b367439a5f4ea20",
+      "trained_auc": 0.5115203857421875,
+      "initial_model_sha256": "b3f196dda179213164c0219d4b66a6751ab1d3b8d2edb7184a101ea9399b73ce",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "cdbd3d9f81cfe56af7411acd96ea5985e94038d9fe4e5684b6ff63fc12f6f53f",
+      "artifact_path": "s202/r1/actor/attempt_000/rewards.pt",
+      "first_rollout": "29457e3b0fb617e35d84458119b3bb6c8e2b36bad29874008e79585c5af8255c",
+      "final_rng": "8a96122abae219451004bba7c11943ed061fb08fa4d696b56de73cdc5fc56968",
+      "episodes": 6097,
+      "mean_episode_length": 10.739051992783336,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1697,
+          "mean": 0.10357666015625
+        },
+        {
+          "n": 16384,
+          "total": 1687,
+          "mean": 0.10296630859375
+        },
+        {
+          "n": 16384,
+          "total": 1659,
+          "mean": 0.10125732421875
+        },
+        {
+          "n": 16384,
+          "total": 1690,
+          "mean": 0.1031494140625
+        }
+      ],
+      "auc": 0.1027374267578125
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "arm": "actor",
+      "source_result_sha256": "5ffaa258b431b6c21b74ce554c1723bdcadfa29634c30644758ebf30eb72ddce",
+      "trained_auc": 0.491363525390625,
+      "initial_model_sha256": "c37126b3a2b5fd5bfea42d6c30cb85a972eb681e1eb5c7a216f90286ad03da2c",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "b9a7b983c4e664db0645a89808eec59c5d492d28fd0e96a4dedb48b1d7410c6c",
+      "artifact_path": "s203/r0/actor/attempt_000/rewards.pt",
+      "first_rollout": "1ce685331ff426161e85dd516d34872070dd8e89d30934a15dea594290879757",
+      "final_rng": "e097dd7870d1f819a3e2301eb34afd92685a3352638b446c0971438498aedfe3",
+      "episodes": 6014,
+      "mean_episode_length": 10.88427003658131,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1635,
+          "mean": 0.09979248046875
+        },
+        {
+          "n": 16384,
+          "total": 1706,
+          "mean": 0.1041259765625
+        },
+        {
+          "n": 16384,
+          "total": 1440,
+          "mean": 0.087890625
+        },
+        {
+          "n": 16384,
+          "total": 1638,
+          "mean": 0.0999755859375
+        }
+      ],
+      "auc": 0.0979461669921875
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "arm": "actor",
+      "source_result_sha256": "2c7e92bfe7d7de320978f13a439dbc64b43da70c8cf8f6fc92f809d031589968",
+      "trained_auc": 0.51373291015625,
+      "initial_model_sha256": "c37126b3a2b5fd5bfea42d6c30cb85a972eb681e1eb5c7a216f90286ad03da2c",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "645c8ffd69bfdd0d9faf9ecc6ccf9f01adedd28a7911c21a9fdec37f6c434d7a",
+      "artifact_path": "s203/r1/actor/attempt_000/rewards.pt",
+      "first_rollout": "9d2810562157786018626e73c1ae12d06d90a84b54cadbf22ec6cf3934c7aa3f",
+      "final_rng": "5896799b2ea0e0768af680f6ab93c371c0f83f840637e42474c26399b043de4c",
+      "episodes": 6106,
+      "mean_episode_length": 10.727153619390764,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1697,
+          "mean": 0.10357666015625
+        },
+        {
+          "n": 16384,
+          "total": 1785,
+          "mean": 0.10894775390625
+        },
+        {
+          "n": 16384,
+          "total": 1519,
+          "mean": 0.09271240234375
+        },
+        {
+          "n": 16384,
+          "total": 1716,
+          "mean": 0.104736328125
+        }
+      ],
+      "auc": 0.1024932861328125
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "arm": "actor",
+      "source_result_sha256": "d3575b7920937a47a55fe3aaee6372b531e1433752aa6165ddfbcc53f9ea0694",
+      "trained_auc": 0.509246826171875,
+      "initial_model_sha256": "ce5204676c2fd3a5eacef3df200d62702182c2ec0cca13528c35fa62592024c3",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "69aac1eefc12ab23552361d0e37e4a202589ecce3603b620fd12d4fcffb6fd37",
+      "artifact_path": "s204/r0/actor/attempt_000/rewards.pt",
+      "first_rollout": "ebaf0716bcf12990b82eaad85c1be29bdfe1f823e383d73d793eb32df22ac579",
+      "final_rng": "1055edd17f968e312e57bca5982434ed00f413c8f2c2d847f77885bec47a4c25",
+      "episodes": 6077,
+      "mean_episode_length": 10.768471285173606,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1541,
+          "mean": 0.09405517578125
+        },
+        {
+          "n": 16384,
+          "total": 1572,
+          "mean": 0.095947265625
+        },
+        {
+          "n": 16384,
+          "total": 1633,
+          "mean": 0.09967041015625
+        },
+        {
+          "n": 16384,
+          "total": 1815,
+          "mean": 0.11077880859375
+        }
+      ],
+      "auc": 0.1001129150390625
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "arm": "actor",
+      "source_result_sha256": "453511beefab6b8e780f7df843260a54a813dcb33a0ebb297cfec7c3dfefe340",
+      "trained_auc": 0.5157623291015625,
+      "initial_model_sha256": "ce5204676c2fd3a5eacef3df200d62702182c2ec0cca13528c35fa62592024c3",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "34117d0ddefffa140151e5ac4d2b1ac8c07d2eec526db55ac6b9b2c302065fd3",
+      "artifact_path": "s204/r1/actor/attempt_000/rewards.pt",
+      "first_rollout": "1c857a5ca6f5ffba4e9fd9a9bdc09f545c2e26711c8d9cda51d388a6886d2b84",
+      "final_rng": "2b70d9ef7d2965afd7d54922124fb5f82587beedb65280a1e0abd105e3af4dbb",
+      "episodes": 6103,
+      "mean_episode_length": 10.726527937080125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1562,
+          "mean": 0.0953369140625
+        },
+        {
+          "n": 16384,
+          "total": 1568,
+          "mean": 0.095703125
+        },
+        {
+          "n": 16384,
+          "total": 1748,
+          "mean": 0.106689453125
+        },
+        {
+          "n": 16384,
+          "total": 1580,
+          "mean": 0.096435546875
+        }
+      ],
+      "auc": 0.098541259765625
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "arm": "actor",
+      "source_result_sha256": "8247d337c259d82c73856e4265f0cd01957a7ee7b9a744e3fb784c12f273cbdf",
+      "trained_auc": 0.4836578369140625,
+      "initial_model_sha256": "31651d8b3ccb851215f42a926a62bf8756ae5694045908bc05e68c1eec50a37e",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "1d70ec77fc60495df8ce27e2f2573587580ffb27a0ea53213132c39592420e44",
+      "artifact_path": "s205/r0/actor/attempt_000/rewards.pt",
+      "first_rollout": "a3e0f9de2a4deeaa197ada6e2e3c58e240f23c3d958dfaab0014499c7dfc0fe2",
+      "final_rng": "6d11c84b23168c60296b07a53ed70656eac4ed250c0a9f5f35159a6ed4553cae",
+      "episodes": 5977,
+      "mean_episode_length": 10.950644135854107,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1639,
+          "mean": 0.10003662109375
+        },
+        {
+          "n": 16384,
+          "total": 1608,
+          "mean": 0.09814453125
+        },
+        {
+          "n": 16384,
+          "total": 1701,
+          "mean": 0.10382080078125
+        },
+        {
+          "n": 16384,
+          "total": 1542,
+          "mean": 0.0941162109375
+        }
+      ],
+      "auc": 0.099029541015625
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "arm": "actor",
+      "source_result_sha256": "b57ea22659eb0fc9f4ec0ae1144c7016eaf7d433d78f4199da1150c4d9192ca5",
+      "trained_auc": 0.48236083984375,
+      "initial_model_sha256": "31651d8b3ccb851215f42a926a62bf8756ae5694045908bc05e68c1eec50a37e",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "73383538f315ba05fd328b67fb3fe5007eaa384112c99afd408bba40af18ed27",
+      "artifact_path": "s205/r1/actor/attempt_000/rewards.pt",
+      "first_rollout": "3351d3c17c85e52591e62c2388bdbdf55e3bccd5e76f539079e389f34b63bd36",
+      "final_rng": "27f907c656cc78cd58e367ae6c5d4e5b1b8939f25379578346758b73897f8810",
+      "episodes": 6076,
+      "mean_episode_length": 10.776826859776168,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 1653,
+          "mean": 0.10089111328125
+        },
+        {
+          "n": 16384,
+          "total": 1736,
+          "mean": 0.10595703125
+        },
+        {
+          "n": 16384,
+          "total": 1746,
+          "mean": 0.1065673828125
+        },
+        {
+          "n": 16384,
+          "total": 1591,
+          "mean": 0.09710693359375
+        }
+      ],
+      "auc": 0.102630615234375
+    },
+    {
+      "seed": 200,
+      "repeat": 0,
+      "arm": "keep",
+      "source_result_sha256": "14de87d06d36a879cf5186845c21b5a5a8d21fe510fe361095ce0ea674f03553",
+      "trained_auc": 0.0092010498046875,
+      "initial_model_sha256": "00447ec9613fed18d8d556f97f9c76855489bf2afa62d7ba87e748e88b2001e0",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "609959c057f658d37d4df924e39d274d8edb8ec04070cda6f8734530575ce523",
+      "artifact_path": "s200/r0/keep/attempt_000/rewards.pt",
+      "first_rollout": "74defc56c977678dd81974c849c00d98612ef2cc02af48ca7d2d838124ced543",
+      "final_rng": "6eceafb87a85a25bf38a84d9296dfe4fd7989eb780340fe2fe8cef9360a87bd2",
+      "episodes": 1213,
+      "mean_episode_length": 53.7757625721352,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 116,
+          "mean": 0.007080078125
+        },
+        {
+          "n": 16384,
+          "total": 78,
+          "mean": 0.0047607421875
+        },
+        {
+          "n": 16384,
+          "total": 89,
+          "mean": 0.00543212890625
+        },
+        {
+          "n": 16384,
+          "total": 100,
+          "mean": 0.006103515625
+        }
+      ],
+      "auc": 0.0058441162109375
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "arm": "keep",
+      "source_result_sha256": "f1187a8d8b3788e1f23cbfa08cffcd0474f257584497124b2d6f2ecc0ae5d374",
+      "trained_auc": 0.0085906982421875,
+      "initial_model_sha256": "00447ec9613fed18d8d556f97f9c76855489bf2afa62d7ba87e748e88b2001e0",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "e30119992cff45bf2b0d766c346bf95d2d475dedb76cc5650f4b3e61bd674eb4",
+      "artifact_path": "s200/r1/keep/attempt_000/rewards.pt",
+      "first_rollout": "2451fe1085b89de5b8fc91eeef9cc20d21c63f43c91bec283388d35afce6d50d",
+      "final_rng": "4d21de505d09aa6b3410754210ca48e4c49a5608d72d299be22765aa0eeee802",
+      "episodes": 1219,
+      "mean_episode_length": 53.51599671862182,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 127,
+          "mean": 0.00775146484375
+        },
+        {
+          "n": 16384,
+          "total": 108,
+          "mean": 0.006591796875
+        },
+        {
+          "n": 16384,
+          "total": 124,
+          "mean": 0.007568359375
+        },
+        {
+          "n": 16384,
+          "total": 117,
+          "mean": 0.00714111328125
+        }
+      ],
+      "auc": 0.00726318359375
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "arm": "keep",
+      "source_result_sha256": "923ebe96fa68a26fd5be0a9ba8db8f65c5916d0bdc98bf7e2b2244e6807f803a",
+      "trained_auc": 0.007720947265625,
+      "initial_model_sha256": "fb14685983ae86daedd8c5ee563e142df5025cd19c0eea4f7ff7ed7740cad1f8",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "06b6345106e7fa235bfc5767ce98e2cdf0ddbf22001b97b75e32eb12769cb7f0",
+      "artifact_path": "s201/r0/keep/attempt_000/rewards.pt",
+      "first_rollout": "f637c05e5663c6b3b6274e479ea5f944dd76d294ea8bd4596db6a3bc84b0effb",
+      "final_rng": "ed27c52dba548424da7b7c16ed979e1f60e9ce63ac37969ec63a62bf479836e7",
+      "episodes": 1156,
+      "mean_episode_length": 56.496539792387544,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 126,
+          "mean": 0.0076904296875
+        },
+        {
+          "n": 16384,
+          "total": 146,
+          "mean": 0.0089111328125
+        },
+        {
+          "n": 16384,
+          "total": 124,
+          "mean": 0.007568359375
+        },
+        {
+          "n": 16384,
+          "total": 111,
+          "mean": 0.00677490234375
+        }
+      ],
+      "auc": 0.0077362060546875
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "arm": "keep",
+      "source_result_sha256": "d6588a29ca669fbaa32de623fbb909128ba72d6d3be192b1742c18016b1dc9c8",
+      "trained_auc": 0.00836181640625,
+      "initial_model_sha256": "fb14685983ae86daedd8c5ee563e142df5025cd19c0eea4f7ff7ed7740cad1f8",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "eb4151593005f65a6511dc089b7a7c91dab33608dcf203ab84956b314aff507a",
+      "artifact_path": "s201/r1/keep/attempt_000/rewards.pt",
+      "first_rollout": "e7349ea67a9f4311a7a2c0f5c419d8ec3c69c6b77314576b193bf586f9af5931",
+      "final_rng": "eb40f9319848f77ef7cb888a39b8b0743726d95e0b8f7511515f491c1a8402a1",
+      "episodes": 1146,
+      "mean_episode_length": 56.93891797556719,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 134,
+          "mean": 0.0081787109375
+        },
+        {
+          "n": 16384,
+          "total": 124,
+          "mean": 0.007568359375
+        },
+        {
+          "n": 16384,
+          "total": 108,
+          "mean": 0.006591796875
+        },
+        {
+          "n": 16384,
+          "total": 91,
+          "mean": 0.00555419921875
+        }
+      ],
+      "auc": 0.0069732666015625
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "arm": "keep",
+      "source_result_sha256": "df5e0f0eb081cfd0e0cfaefcb3a6e05919a2ac25448a44397aae759497c234e3",
+      "trained_auc": 0.0252227783203125,
+      "initial_model_sha256": "8ef1cf62401d11649d89f73988fbd22027e147cc3be503847f58e41f48bb4b84",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "edf0f927625fbd0665b959beb8c050c45ffc78a47f1f4d83f584b91a1ae4645d",
+      "artifact_path": "s202/r0/keep/attempt_000/rewards.pt",
+      "first_rollout": "4c5059122d46775f387236cdea5153cbff339d60c25d7aa0d2df9f1e2edf170f",
+      "final_rng": "cbe971b49e9fec1f42a0ad86210e97c15d264a13ee98d0a0ccc6b01810bf4038",
+      "episodes": 1260,
+      "mean_episode_length": 51.74603174603175,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 200,
+          "mean": 0.01220703125
+        },
+        {
+          "n": 16384,
+          "total": 158,
+          "mean": 0.0096435546875
+        },
+        {
+          "n": 16384,
+          "total": 167,
+          "mean": 0.01019287109375
+        },
+        {
+          "n": 16384,
+          "total": 190,
+          "mean": 0.0115966796875
+        }
+      ],
+      "auc": 0.0109100341796875
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "arm": "keep",
+      "source_result_sha256": "4841e4c2fd38d6b473c0723842c886ca6f783a9b4a5298136f58b1664826e7b4",
+      "trained_auc": 0.0213775634765625,
+      "initial_model_sha256": "8ef1cf62401d11649d89f73988fbd22027e147cc3be503847f58e41f48bb4b84",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "d15ba0b26e4d1811dafe06e9af9ce905db1423821c084780e5e05101a9a0ea1a",
+      "artifact_path": "s202/r1/keep/attempt_000/rewards.pt",
+      "first_rollout": "c880df6c4b5fd2e0f38d9eb46b00feefc22463f161b08b967b61185c527d3456",
+      "final_rng": "8a96122abae219451004bba7c11943ed061fb08fa4d696b56de73cdc5fc56968",
+      "episodes": 1261,
+      "mean_episode_length": 51.81919111816019,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 169,
+          "mean": 0.01031494140625
+        },
+        {
+          "n": 16384,
+          "total": 186,
+          "mean": 0.0113525390625
+        },
+        {
+          "n": 16384,
+          "total": 161,
+          "mean": 0.00982666015625
+        },
+        {
+          "n": 16384,
+          "total": 181,
+          "mean": 0.01104736328125
+        }
+      ],
+      "auc": 0.0106353759765625
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "arm": "keep",
+      "source_result_sha256": "c153499aed50aff6b1eab6be2ff6b3af766c7255842687be8460e7f8dbd6bc30",
+      "trained_auc": 0.0096282958984375,
+      "initial_model_sha256": "a82a31df102003f737ee9359c0c149735136991ffad0b4837404f238b84765f6",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "44c21fe8fcb52feacc33401d6f92075891979e2ae6e5d8fe9e6f72fc5e0f8ddb",
+      "artifact_path": "s203/r0/keep/attempt_000/rewards.pt",
+      "first_rollout": "12e64c1ae1b6190cd5527253af57bb2af523771da905fe918871a7fc81c00798",
+      "final_rng": "e097dd7870d1f819a3e2301eb34afd92685a3352638b446c0971438498aedfe3",
+      "episodes": 1241,
+      "mean_episode_length": 52.61885576148268,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 112,
+          "mean": 0.0068359375
+        },
+        {
+          "n": 16384,
+          "total": 100,
+          "mean": 0.006103515625
+        },
+        {
+          "n": 16384,
+          "total": 97,
+          "mean": 0.00592041015625
+        },
+        {
+          "n": 16384,
+          "total": 127,
+          "mean": 0.00775146484375
+        }
+      ],
+      "auc": 0.00665283203125
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "arm": "keep",
+      "source_result_sha256": "2b095ac836f50bfcc8c63f8e246685f2b50d66e44886c5951de5b32ca572e91c",
+      "trained_auc": 0.0090789794921875,
+      "initial_model_sha256": "a82a31df102003f737ee9359c0c149735136991ffad0b4837404f238b84765f6",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "4dd47d4033c47ea09dc45dbd78e4874259fa2fd2e95cbfb5f425efac78344013",
+      "artifact_path": "s203/r1/keep/attempt_000/rewards.pt",
+      "first_rollout": "ce1881f34f0cb783c95eef96b56aa4c9c29bd0b2216e7b0e6f92e85e9443345f",
+      "final_rng": "5896799b2ea0e0768af680f6ab93c371c0f83f840637e42474c26399b043de4c",
+      "episodes": 1243,
+      "mean_episode_length": 52.530973451327434,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 115,
+          "mean": 0.00701904296875
+        },
+        {
+          "n": 16384,
+          "total": 95,
+          "mean": 0.00579833984375
+        },
+        {
+          "n": 16384,
+          "total": 113,
+          "mean": 0.00689697265625
+        },
+        {
+          "n": 16384,
+          "total": 103,
+          "mean": 0.00628662109375
+        }
+      ],
+      "auc": 0.006500244140625
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "arm": "keep",
+      "source_result_sha256": "17674d65231d416c6acc4057e8731f8124baa408bdbcbc86b838f3f7b02173bc",
+      "trained_auc": 0.01947021484375,
+      "initial_model_sha256": "d3ce838a239bd4270823dc53be0136e5561717bb053e95ccc5440cbfa2ba393e",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "f630628d425f0792ab039bc8a2d49221225d5a6022d7f1764db50f96aaaf2418",
+      "artifact_path": "s204/r0/keep/attempt_000/rewards.pt",
+      "first_rollout": "663fa354658df794641c96816b0143453dfcd5ae77aad05574beb46e0a2d71a8",
+      "final_rng": "1055edd17f968e312e57bca5982434ed00f413c8f2c2d847f77885bec47a4c25",
+      "episodes": 1160,
+      "mean_episode_length": 56.237931034482756,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 52,
+          "mean": 0.003173828125
+        },
+        {
+          "n": 16384,
+          "total": 72,
+          "mean": 0.00439453125
+        },
+        {
+          "n": 16384,
+          "total": 84,
+          "mean": 0.005126953125
+        },
+        {
+          "n": 16384,
+          "total": 56,
+          "mean": 0.00341796875
+        }
+      ],
+      "auc": 0.0040283203125
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "arm": "keep",
+      "source_result_sha256": "ffb66eebc9715ec24a396030853d2cacfa95bdf9fa92b968b4b94d2c06f22170",
+      "trained_auc": 0.0152740478515625,
+      "initial_model_sha256": "d3ce838a239bd4270823dc53be0136e5561717bb053e95ccc5440cbfa2ba393e",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "6731c6863d6d533cf2854a194a419a209ad82deb76abcc2b862fd93b5c14d921",
+      "artifact_path": "s204/r1/keep/attempt_000/rewards.pt",
+      "first_rollout": "e316e5c82fa4703ed976bc5348158b0168ecc5a70a89b28e834781f8ae5208c1",
+      "final_rng": "2b70d9ef7d2965afd7d54922124fb5f82587beedb65280a1e0abd105e3af4dbb",
+      "episodes": 1204,
+      "mean_episode_length": 54.1843853820598,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 93,
+          "mean": 0.00567626953125
+        },
+        {
+          "n": 16384,
+          "total": 63,
+          "mean": 0.00384521484375
+        },
+        {
+          "n": 16384,
+          "total": 58,
+          "mean": 0.0035400390625
+        },
+        {
+          "n": 16384,
+          "total": 91,
+          "mean": 0.00555419921875
+        }
+      ],
+      "auc": 0.0046539306640625
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "arm": "keep",
+      "source_result_sha256": "9df8e647b00383c9d4efcce155d9b7cf8f364f33d4961cffc0e50d4160d049ab",
+      "trained_auc": 0.017242431640625,
+      "initial_model_sha256": "43c1d439049b88cebaeb8e02c0bb3f9cc9ef354cd9bc95a938c4ebe929f539bd",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "1686d3e3ef73b9296c81ab95147a4cfb4a5ddd5c261033742ac47871a830d6fd",
+      "artifact_path": "s205/r0/keep/attempt_000/rewards.pt",
+      "first_rollout": "08be31fe7d8226cf6d84300f531e63fb70cfa70334f325de5e1025f1a7270f14",
+      "final_rng": "6d11c84b23168c60296b07a53ed70656eac4ed250c0a9f5f35159a6ed4553cae",
+      "episodes": 1388,
+      "mean_episode_length": 47.06195965417867,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 126,
+          "mean": 0.0076904296875
+        },
+        {
+          "n": 16384,
+          "total": 161,
+          "mean": 0.00982666015625
+        },
+        {
+          "n": 16384,
+          "total": 119,
+          "mean": 0.00726318359375
+        },
+        {
+          "n": 16384,
+          "total": 162,
+          "mean": 0.0098876953125
+        }
+      ],
+      "auc": 0.0086669921875
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "arm": "keep",
+      "source_result_sha256": "bcbdbed10af3061e7e4fdc8ea1feadf727391333dd3d28aabee994fc3da6e652",
+      "trained_auc": 0.0143280029296875,
+      "initial_model_sha256": "43c1d439049b88cebaeb8e02c0bb3f9cc9ef354cd9bc95a938c4ebe929f539bd",
+      "start_equal": true,
+      "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+      "contract": {
+        "revision": {
+          "git_head": "d84bf6117ad20c2033548dba293261456ebe5486",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "script_sha256": "72cc087e15b50c92155cda469355f8e46d08208a56ce2eb7e0dbe7f4962740cc",
+        "live_script_sha256": "cbf773bf99736193ba440e34a05c2d50e77c9e9bd4266c87b86434ba78a2f9a6",
+        "source": "2d433925f3edf173329341e468f476947126799221ca6f592d8c7d7a9da5f32b",
+        "arms": [
+          "keep",
+          "actor"
+        ],
+        "steps": 65536
+      },
+      "raw_sha256": "dacd5a37712abc5d046129d0dbf0c6936bc744f7654ace1be8e33aafcc655c14",
+      "artifact_path": "s205/r1/keep/attempt_000/rewards.pt",
+      "first_rollout": "9cbd59cb7bc823d6a867572632f26580984b863371f39c5cb4c46b65b2db0e28",
+      "final_rng": "27f907c656cc78cd58e367ae6c5d4e5b1b8939f25379578346758b73897f8810",
+      "episodes": 1356,
+      "mean_episode_length": 48.10176991150443,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 153,
+          "mean": 0.00933837890625
+        },
+        {
+          "n": 16384,
+          "total": 128,
+          "mean": 0.0078125
+        },
+        {
+          "n": 16384,
+          "total": 169,
+          "mean": 0.01031494140625
+        },
+        {
+          "n": 16384,
+          "total": 197,
+          "mean": 0.01202392578125
+        }
+      ],
+      "auc": 0.0098724365234375
+    }
+  ],
+  "effects": {
+    "frozen": {
+      "mean": 0.093353271484375,
+      "ci95": [
+        0.09163809546005866,
+        0.09506844750869134
+      ],
+      "per_history": [
+        0.09552764892578125,
+        0.0922698974609375,
+        0.092132568359375,
+        0.0936431884765625,
+        0.0949859619140625,
+        0.09156036376953125
+      ]
+    },
+    "trained": {
+      "mean": 0.48490269978841144,
+      "ci95": [
+        0.4730610171331204,
+        0.4967443824437025
+      ],
+      "per_history": [
+        0.47571563720703125,
+        0.4930419921875,
+        0.485107421875,
+        0.493194580078125,
+        0.4951324462890625,
+        0.46722412109375
+      ]
+    },
+    "updates_interaction": {
+      "mean": 0.39154942830403644,
+      "ci95": [
+        0.37999164846868616,
+        0.4031072081393867
+      ],
+      "per_history": [
+        0.38018798828125,
+        0.4007720947265625,
+        0.392974853515625,
+        0.3995513916015625,
+        0.400146484375,
+        0.37566375732421875
+      ]
+    }
+  }
+}
