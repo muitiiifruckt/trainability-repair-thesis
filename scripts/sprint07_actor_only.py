@@ -125,11 +125,12 @@ def norm(x):
 
 
 class Logger:
-    def __init__(self, folder, cfg):
+    def __init__(self, folder, cfg, points=LOG_POINTS):
         self.store = TelemetryStore(folder, "actor_probe")
         self.folder = folder
         self.cfg_hash = config_hash(cfg)
         self.adam_eps = cfg["adam_eps"]
+        self.points = points
         self.threads = background_executor()
         self.jobs = []
         self.initial = {}
@@ -142,7 +143,7 @@ class Logger:
         now = time()
         if update == 0:
             self.initial[name] = self.previous[name] = {key: v["weights"] for key, v in state.items()}
-            meta = dict(run_id=name, started_at=now, telemetry=self.store.path, every=4,
+            meta = dict(run_id=name, started_at=now, telemetry=self.store.path, every=self.points[1],
                         layers={key: v["weights"].size for key, v in state.items()}, revision="revision.json",
                         kind="s07_actor_probe", config_hash=self.cfg_hash)
             with (self.folder / "runs_index.jsonl").open("a", encoding="utf-8") as stream:
@@ -164,7 +165,7 @@ class Logger:
         self.previous[name] = {key: v["weights"] for key, v in state.items()}
         self.store.writer.items.put(dict(run_id=name, update=update, time=now, layers=layers, metrics={}))
         self.bundles.setdefault(name, {})[f"{name}_u{update}"] = snapshot
-        if update == UPDATES:
+        if update == self.points[-1]:
             path = self.folder / "snapshots" / f"{name}.pt"
             torch.save(self.bundles.pop(name), path)
             record_artifact(self.folder, path, "snapshot_bundle")
