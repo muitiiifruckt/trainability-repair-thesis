@@ -19,7 +19,7 @@ from scripts.sprint07_start_policy_rule import SEEDS
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_targets_v2"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_targets_v3"
 PROTOCOL = ROOT / "notes/sprint07_actor_targets.md"
 ARCHIVE = ROOT / "runs/causal-trainability/sprint07_actor_stream_v2"
 EXPORT = ROOT / "research/results/sprint07-actor-stream"
@@ -140,6 +140,12 @@ def calibrate():
     root = OUT / "calibration"
     pairs = []
     with ProcessPoolExecutor(max_workers=2, initializer=runner.worker_init) as pool:
+        warmup = root / "warmup"
+        warm_attempt = warmup / f"attempt_{len(list(warmup.glob('attempt_*'))):03d}"
+        for flag in (True, False):
+            stage = warm_attempt / str(int(flag))
+            tasks = [(stage / f"s{s}", s, 0, STICKY) for s in (100, 101)]
+            runner.run_concurrent(pool, stage, tasks, flag, True, run_group=group)
         for repeat in (0, 1):
             folder = root / f"r{repeat}"
             seal = folder / "timing.json"
