@@ -1,0 +1,14 @@
+{
+  "files": {
+    "calibration_v1.json": "6681e23fb55a5079f55c7cdaf08ffd579028f1e45b7461e9fc06d6d7490956f4",
+    "calibration_v2.json": "a43dcb279a41d9e466ee2ec0c3733de7e6033aaed821d21407ee8594930ab7a4",
+    "dependency_manifest.json": "b9d447e6a9721a039e81a8bd4dcc39546eacb5be6707dbbbfb59d059aa23e02b",
+    "summary.json": "def3ef20f116b62fcd9bf4fd68f03d60d632de8550aba101a3862fe0522fed6d"
+  },
+  "run_root": "runs/causal-trainability/sprint07_actor_stream_v2",
+  "verified_science_blocks": 36,
+  "independently_rescored_checkpoints": 288,
+  "relabel_rescores": 144,
+  "max_relabel_loss_error": 1.1641532182693481e-08,
+  "bit_equal_v1_v2_blocks": 16
+}
