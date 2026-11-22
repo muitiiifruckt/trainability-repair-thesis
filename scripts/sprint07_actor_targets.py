@@ -19,7 +19,7 @@ from scripts.sprint07_start_policy_rule import SEEDS
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_targets_v3"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_targets_v4"
 PROTOCOL = ROOT / "notes/sprint07_actor_targets.md"
 ARCHIVE = ROOT / "runs/causal-trainability/sprint07_actor_stream_v2"
 EXPORT = ROOT / "research/results/sprint07-actor-stream"
@@ -153,25 +153,35 @@ def calibrate():
                 pairs.append(read(seal))
                 continue
             attempt = folder / f"attempt_{len(list(folder.glob('attempt_*'))):03d}"
-            results = {}
-            for flag in ((True, False) if repeat == 0 else (False, True)):
-                stage = attempt / str(int(flag))
+            results = []
+            orders = ((True, False), (False, True)) if repeat == 0 else ((False, True), (True, False))
+            for i, flags in enumerate(orders):
+                stage = attempt / str(i)
                 tasks = [(stage / f"s{s}", s, repeat, STICKY) for s in (100, 101, 102, 103)]
-                results[flag] = runner.run_concurrent(pool, stage, tasks, flag, True, run_group=group)
-            on, off = results[True], results[False]
+                results.append(runner.run_concurrent(pool, stage, tasks, flags, True, run_group=group))
+            a, b = results
             fields = (*runner.BITWISE_KEYS, "target_hashes", "support", "original_inputs_sha256")
-            equal = all(a[k] == b[k] for a, b in zip(on["rows"], off["rows"], strict=True) for k in fields)
-            ratios = on["seconds"] / off["seconds"] - 1
-            row = dict(attempt=attempt.name, on=on["seconds"], off=off["seconds"], bit_equal=equal, overhead=ratios,
-                       per_worker_on=on["worker_seconds"], per_worker_off=off["worker_seconds"])
+            equal = all(x[k] == y[k] for x, y in zip(a["rows"], b["rows"], strict=True) for k in fields)
+            samples = []
+            for i, flag in enumerate(orders[0]):
+                on, off = (a, b) if flag else (b, a)
+                t_on, t_off = (outcome["worker_seconds"][i] for outcome in (on, off))
+                samples.append(dict(slot=i, on=t_on, off=t_off, overhead=t_on / t_off - 1))
+            row = dict(attempt=attempt.name, bit_equal=equal, samples=samples, first_flags=list(orders[0]),
+                       round_wall=[x["seconds"] for x in results])
             pairs.append(row)
             atomic_json(seal, row)
-            print("CAL", repeat, round(100 * ratios, 2), equal, flush=True)
-    times = [x["overhead"] for x in pairs]
+            print("CAL", repeat, [round(100 * x["overhead"], 2) for x in samples], equal, flush=True)
+    times = timing_values(pairs)
     passed = all(x["bit_equal"] for x in pairs) and max(mean(times), median(times)) <= .05
     atomic_json(root / "summary.json", dict(identity=identity(), pairs=pairs, passed=passed, mean=mean(times), median=median(times)))
     print("GATE", passed, flush=True)
     return passed
+
+
+def timing_values(pairs):
+    assert len(pairs) == 2 and all([r["slot"] for r in p["samples"]] == [0, 1] for p in pairs)
+    return [x["on"] / x["off"] - 1 for p in pairs for x in p["samples"]]
 
 
 def crossed(row):
@@ -251,8 +261,8 @@ def science():
     path = OUT / "calibration/summary.json"
     gate = read(path)
     assert gate["identity"] == identity() and gate["passed"]
-    ratios = [p["on"] / p["off"] - 1 for p in gate["pairs"]]
-    assert len(ratios) == 2 and all(p["bit_equal"] for p in gate["pairs"]) and max(mean(ratios), median(ratios)) <= .05
+    ratios = timing_values(gate["pairs"])
+    assert all(p["bit_equal"] for p in gate["pairs"]) and max(mean(ratios), median(ratios)) <= .05
     root = OUT / "science"
     barrier = root / f"queue_{len(list(root.glob('queue_*'))):03d}"
     tasks = [(root / f"s{s}/r{r}", s, r, STICKY) for s in SEEDS for r in REPEATS]

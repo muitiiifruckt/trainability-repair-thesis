@@ -10,7 +10,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from statistics import mean, median, stdev
-from time import perf_counter, sleep
+from time import perf_counter, sleep, time
 
 import torch
 
@@ -61,6 +61,8 @@ class PackedLogger(base.Logger):
         super().__init__(folder, cfg, points=POINTS)
         self.stream = (folder / SNAPSHOTS).open("wb")
         self.frozen = {}
+        self.snapshot_sha256 = hashlib.sha256()
+        self.snapshot_bytes = 0
 
     def capture(self, name, update, agent):
         snapshot = super().capture(name, update, agent)
@@ -76,15 +78,23 @@ class PackedLogger(base.Logger):
         buffer = io.BytesIO()
         torch.save(bundle, buffer)
         payload = buffer.getbuffer()
-        self.stream.write(struct.pack("<Q", payload.nbytes))
+        frame = struct.pack("<Q", payload.nbytes)
+        self.stream.write(frame)
         self.stream.write(payload)
+        self.snapshot_sha256.update(frame)
+        self.snapshot_sha256.update(payload)
+        self.snapshot_bytes += len(frame) + payload.nbytes
 
     def close(self):
         try:
             super().close()
         finally:
             self.stream.close()
-        record_artifact(self.folder, self.folder / SNAPSHOTS, "snapshot_bundle")
+        assert (self.folder / SNAPSHOTS).stat().st_size == self.snapshot_bytes
+        row = dict(path=SNAPSHOTS, kind="snapshot_bundle", bytes=self.snapshot_bytes,
+                   sha256=self.snapshot_sha256.hexdigest(), time=time())
+        with (self.folder / "artifacts.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row) + "\n")
 
 
 def load_bundles(blob):
@@ -251,7 +261,9 @@ def run_block(slot, barrier, tasks, logging, cal, run_group=group):
 
 
 def run_concurrent(pool, root, tasks, logging, cal, run_group=group):
-    jobs = [pool.submit(run_block, i, root, tasks[i::len(CORES)], logging, cal, run_group) for i in range(len(CORES))]
+    flags = (logging,) * len(CORES) if isinstance(logging, bool) else logging
+    jobs = [pool.submit(run_block, i, root, tasks[i::len(CORES)], flag, cal, run_group)
+            for i, flag in enumerate(flags)]
     outcomes = [job.result() for job in jobs]
     return dict(seconds=max(x["end"] for x in outcomes) - min(x["start"] for x in outcomes),
                 worker_seconds=[x["end"] - x["start"] for x in outcomes], rows=[r for x in outcomes for r in x["rows"]])
