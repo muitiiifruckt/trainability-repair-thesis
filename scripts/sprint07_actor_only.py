@@ -166,13 +166,19 @@ class Logger:
         self.store.writer.items.put(dict(run_id=name, update=update, time=now, layers=layers, metrics={}))
         self.bundles.setdefault(name, {})[f"{name}_u{update}"] = snapshot
         if update == self.points[-1]:
-            path = self.folder / "snapshots" / f"{name}.pt"
-            torch.save(self.bundles.pop(name), path)
-            record_artifact(self.folder, path, "snapshot_bundle")
+            self.save_bundle(name, self.bundles.pop(name))
+
+    def save_bundle(self, name, bundle):
+        path = self.folder / "snapshots" / f"{name}.pt"
+        torch.save(bundle, path)
+        record_artifact(self.folder, path, "snapshot_bundle")
+
+    def capture(self, name, update, agent):
+        self.store.snapshot(name, update, agent.model, agent.optimizer)
+        return self.store.snapshots.pop(f"{name}_u{update}")
 
     def log(self, name, update, agent):
-        self.store.snapshot(name, update, agent.model, agent.optimizer)
-        snapshot = self.store.snapshots.pop(f"{name}_u{update}")
+        snapshot = self.capture(name, update, agent)
         names = {parameter: name for name, parameter in agent.model.named_parameters()}
         groups = agent.model.layers()
         parameter_groups = {key: [names[p] for p in params] for key, params in groups.items()}

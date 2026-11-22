@@ -1,8 +1,11 @@
 """Isolate actor trainability on a sequence of common train batches."""
 import argparse
+import hashlib
+import io
 import json
 import math
 import os
+import struct
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -20,13 +23,14 @@ from scripts.sprint07_start_policy_rule import SEEDS
 from scripts.sprint07_transfer import read
 
 
-OUT = ROOT / "runs/causal-trainability/sprint07_actor_stream_v1"
+OUT = ROOT / "runs/causal-trainability/sprint07_actor_stream_v2"
 PROTOCOL = ROOT / "notes/sprint07_actor_stream.md"
 POINTS = (0, 8, 16, 32)
 BLOCKS = 4
 CORES = ((8, 6), (10, 4))
 MARGIN = .001
 BITWISE_KEYS = ("batch_hash", "train_actions", "eval_actions", "cells", "seeds", "order_seed", "source_sha256")
+SNAPSHOTS = "snapshots/actor_states.bin"
 
 
 @lru_cache(maxsize=1)
@@ -50,6 +54,50 @@ def evaluate(model, batch, cfg):
     return dict(loss=float(torch.maximum(loss, clipped).mean()), unclipped_loss=float(loss.mean()),
                 kl_uniform=float((-math.log(cfg["num_actions"]) - log_probs.mean(-1)).mean()),
                 clip_active=float((clipped > loss).float().mean()))
+
+
+class PackedLogger(base.Logger):
+    def __init__(self, folder, cfg):
+        super().__init__(folder, cfg, points=POINTS)
+        self.stream = (folder / SNAPSHOTS).open("wb")
+        self.frozen = {}
+
+    def capture(self, name, update, agent):
+        snapshot = super().capture(name, update, agent)
+        if update == 0:
+            self.frozen[name] = {k: snapshot["model"][k] for k, p in agent.model.named_parameters() if not p.requires_grad}
+        else:
+            for k, tensor in self.frozen[name].items():
+                assert torch.equal(tensor, snapshot["model"][k])
+                snapshot["model"][k] = tensor
+        return snapshot
+
+    def save_bundle(self, name, bundle):
+        buffer = io.BytesIO()
+        torch.save(bundle, buffer)
+        payload = buffer.getbuffer()
+        self.stream.write(struct.pack("<Q", payload.nbytes))
+        self.stream.write(payload)
+
+    def close(self):
+        try:
+            super().close()
+        finally:
+            self.stream.close()
+        record_artifact(self.folder, self.folder / SNAPSHOTS, "snapshot_bundle")
+
+
+def load_bundles(blob):
+    offset = 0
+    for name in base.MODES:
+        size, = struct.unpack_from("<Q", blob, offset)
+        offset += 8
+        assert 0 < size <= len(blob) - offset
+        with io.BytesIO(memoryview(blob)[offset:offset+size]) as stream:
+            bundle = torch.load(stream, weights_only=True, map_location="cpu")
+        yield name, bundle
+        offset += size
+    assert offset == len(blob)
 
 
 def cell(name, cfg, folder, weights, train, heldout, order_seed, logger):
@@ -97,17 +145,22 @@ def verify(folder):
     index = folder / "artifacts.jsonl"
     assert digest(index) == row["artifacts_sha256"]
     assert row["config_sha256"] == [config_hash(c) for c in row["configs"]]
+    packed = None
     for line in index.read_text(encoding="utf-8").splitlines():
         entry = json.loads(line)
-        assert digest(folder / entry["path"]) == entry["sha256"]
+        if entry["path"] == SNAPSHOTS:
+            packed = (folder / SNAPSHOTS).read_bytes()
+            assert hashlib.sha256(packed).hexdigest() == entry["sha256"]
+        else:
+            assert digest(folder / entry["path"]) == entry["sha256"]
     if row["logging"]:
+        assert packed is not None
         log = (folder / "telemetry/actor_probe.jsonl").read_text(encoding="utf-8").splitlines()
         rows = [json.loads(s) for s in log]
-        for name in base.MODES:
+        for name, snapshots in load_bundles(packed):
             kept = [r for r in rows if r["run_id"] == name]
             assert tuple(r["update"] for r in kept) == POINTS
             assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in kept)
-            snapshots = torch.load(folder / "snapshots" / f"{name}.pt", weights_only=True, map_location="cpu")
             assert set(snapshots) == {f"{name}_u{k}" for k in POINTS}
             final = snapshots[f"{name}_u{POINTS[-1]}"]
             assert row["cells"][name]["state"] == fingerprint({k: final[k] for k in ("model", "optimizer")})
@@ -153,7 +206,7 @@ def group(job, seed, repeat, sticky, source, logging, calibration, sink):
     heldout = base.collect(evaluation_cfg, folder, weights["theta0"], seeds[-1])
     hashes = [fingerprint(x) for x in (*train, heldout)]
     assert len(set(hashes)) == len(hashes)
-    logger = base.Logger(folder, cfg, points=POINTS) if logging else None
+    logger = PackedLogger(folder, cfg) if logging else None
     cells = {name: cell(name, cfg, folder, weights, train, heldout, order, logger) for name in base.MODES}
     assert len({r["scores"]["0"]["loss"] for r in cells.values()}) == len({r["generator"] for r in cells.values()}) == 1
     assert all(r["scores"]["0"]["clip_active"] == 0 for r in cells.values())
