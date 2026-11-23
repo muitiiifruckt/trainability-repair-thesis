@@ -1,5 +1,6 @@
 """Measure trainability after equal-exposure curricula on a held-fixed stream."""
 import argparse
+import hashlib
 import io
 import json
 import os
@@ -21,10 +22,21 @@ from scripts import sprint07_goal_schedule as schedule
 
 
 base, runner, read = schedule.base, schedule.runner, schedule.read
-OUT = schedule.transfer.ROOT / "runs/causal-trainability/sprint07_goal_schedule_probe_v1"
+OUT = schedule.transfer.ROOT / "runs/causal-trainability/sprint07_goal_schedule_probe_v2"
 GOALS = ("left", "right")
 CELLS = (*schedule.ARMS, "fresh")
 SEEDS, REPEATS, MARGIN = schedule.SEEDS, base.REPEATS, base.MARGIN
+PROBE_POINTS = (0, 16, 32)
+
+
+class ProbeLogger(runner.PackedLogger):
+    def __init__(self, folder, cfg):
+        super().__init__(folder, cfg)
+        self.points = PROBE_POINTS
+
+    def log(self, name, update, agent):
+        if update in self.points:
+            super().log(name, update, agent)
 
 
 @lru_cache(maxsize=1)
@@ -170,24 +182,26 @@ def verify_goal(folder, summary):
     index = folder/"artifacts.jsonl"
     assert digest(index) == summary["index_sha256"]
     paths = {r["path"]:r["sha256"] for r in map(json.loads,index.read_text(encoding="utf-8").splitlines())}
-    assert all(digest(folder/p)==h for p,h in paths.items())
+    assert all(digest(folder / p) == h for p, h in paths.items() if p != runner.SNAPSHOTS)
     assert "targets.pt" in paths
     if not summary["logging"]:
         return {}
     trace_path = "telemetry/actor_probe.jsonl"
     assert {trace_path,runner.SNAPSHOTS} <= paths.keys()
     trace = list(map(json.loads,(folder/trace_path).read_text(encoding="utf-8").splitlines()))
-    assert len(trace) == len(CELLS)*len(runner.POINTS)
-    raw = memoryview((folder/runner.SNAPSHOTS).read_bytes())
+    assert len(trace) == len(CELLS) * len(PROBE_POINTS)
+    data = (folder / runner.SNAPSHOTS).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == paths[runner.SNAPSHOTS]
+    raw = memoryview(data)
     outcomes = {}
     for arm in CELLS:
         size = int.from_bytes(raw[:8],"little")
         assert 0 < size <= len(raw)-8
         bundle = torch.load(io.BytesIO(raw[8:8+size]), weights_only=True, map_location="cpu")
         raw = raw[8+size:]
-        assert set(bundle) == {f"{arm}_u{p}" for p in runner.POINTS}
+        assert set(bundle) == {f"{arm}_u{p}" for p in PROBE_POINTS}
         rows = [r for r in trace if r["run_id"]==arm]
-        assert tuple(r["update"] for r in rows) == runner.POINTS
+        assert tuple(r["update"] for r in rows) == PROBE_POINTS
         assert all(set(r["layers"]) == {"conv","fc","actor","critic"} for r in rows)
         assert all(all("adam_step" in r["layers"][k] for k in ("conv","fc","actor")) for r in rows[1:])
         final = bundle[f"{arm}_u{runner.POINTS[-1]}"]
@@ -227,7 +241,7 @@ def block(job, seed, repeat, weights_entry, logging, technical):
         cfg = dict(arch["goals"]["left"]["configs"][0],reward_goal=goal)
         workspace = folder/goal
         workspace.mkdir()
-        logger = runner.PackedLogger(workspace,cfg) if logging else None
+        logger = ProbeLogger(workspace, cfg) if logging else None
         result = {}
         for arm in CELLS:
             body = states[arm]["model"] if arm!="fresh" else theta0

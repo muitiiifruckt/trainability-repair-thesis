@@ -2,7 +2,7 @@
 
 ## Дополнение к спринту 07 — история переключений целей
 
-Завершены продолжения Breakout 300–305 на `AAAABBBB` и `ABABABAB`, корень `runs/causal-trainability/sprint07_goal_schedule_v3`, заморозка `28ca39c`. В шести парах совпали первый rollout, сырые награды первого блока и состояние на его границе. Диагностика на общей новой цели справа в `runs/causal-trainability/sprint07_goal_schedule_probe_v1`. Команды `.venv/Scripts/python.exe -m scripts.sprint07_goal_schedule_probe calibrate`, затем `science`. [Протокол](../notes/sprint07_goal_schedule.md)
+Завершены продолжения Breakout 300–305 на `AAAABBBB` и `ABABABAB`, корень `runs/causal-trainability/sprint07_goal_schedule_v3`, заморозка `28ca39c`. В шести парах совпали первый rollout, сырые награды первого блока и состояние на его границе. Диагностика на общей новой цели справа в `runs/causal-trainability/sprint07_goal_schedule_probe_v2`. Снимки и L2/Adam в точках 0, 16 и 32, оценки в исходных четырёх точках. Команды `.venv/Scripts/python.exe -m scripts.sprint07_goal_schedule_probe calibrate`, затем `science`. [Протокол](../notes/sprint07_goal_schedule.md)
 
 ## Дополнение к спринту 07 — живой сброс тела при общей политике
 
