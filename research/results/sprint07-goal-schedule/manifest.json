@@ -1,0 +1,29 @@
+{
+  "files": {
+    "summary.json": "5b9e645f368c0766073d9400a75883b8169886c9938650179ab2db3126af6d60",
+    "schedules.json": "99e85f4f0289fb7689ce3e5af182e1d9ccde069da565984a705483ce5eb29b1a",
+    "calibration_schedule.json": "2111abac7abc3c2c218294a7a1b3e2eb30cf00f362d1c4ccaaa77f8b8d6d7276",
+    "calibration_probe.json": "c299a277352ff10829f82275935f2a1babc4325d8d301e6929d8d4e5e3542339",
+    "probe.json": "84e7a8e473b0be2732d0b46559a3c4bac0db1d6f784886e4db1ec6ff4654bd44",
+    "dependency_manifest.json": "da2479564eaf87c052afc63ee772e9c7c72e2db5db83a0463c003ce641634c63"
+  },
+  "git_lf_files": {
+    "summary.json": "06f428e162ef06ee140111a760699c9c4f22fadb8e5919b159a175e8bfb24a01",
+    "schedules.json": "33412fe37cd13f5f8a2fc4b34df91279aef2240285c2a16a85237a5e10008a31",
+    "calibration_schedule.json": "daa038ef12b302ab450fa7270016edfa3fab2dc0c7c232b6964aaf8c9a070bff",
+    "calibration_probe.json": "e694cca723b342ea802baf991118dbbdc0e618fb6071718b5db71610fa2e091f",
+    "probe.json": "edf5e32b30019c1ecba49502d1d1eca81c9e6034415646672eaae4d72cf10953",
+    "dependency_manifest.json": "d86b7464a8126e2e21d93d85e78e6d6d571983b13d804a2d1cd5c8e1b213a769"
+  },
+  "roots": {
+    "schedule": "runs/causal-trainability/sprint07_goal_schedule_v3",
+    "probe": "runs/causal-trainability/sprint07_goal_schedule_probe_v2"
+  },
+  "raw_schedules_sha256": "84326c717105eb1a27197dc5c44693af96b55a3571b8f59ebc66d21c6d228eb7",
+  "raw_probe_sha256": "f33ce05472b9eb50ca17fa1909414f6a772d6a0ea0bbbbc269ddd1b55c13347d",
+  "support_sha256": "de65135a8f93cf0ac6c863c5917757c2b1581ef5538579901c1067565c0325af",
+  "matched_first_blocks": 6,
+  "checked_reward_streams": 12,
+  "recomputed_endpoints": 144,
+  "recomputed_starts": 36
+}
