@@ -1,0 +1,37 @@
+{
+  "files": {
+    "summary.json": "1005c35a825a7acc110556a8b140dc79f5b18521c9a3282b750633de4ef834ec",
+    "calibration.json": "c2be4fab9006bd3d1104c3aa57cc6b37d7a900b8ec298a49a67e45e12b0f03fa",
+    "probe.json": "5b3c508c119ed1f74c61a4608439addc73b43010f7c1c1a143f3a3cef4412e20",
+    "dependency_manifest.json": "8955cad6eb93cc727bddc56bdad8878df48a65a27cd8680314c30ca9ac6b36a2"
+  },
+  "run_root": "runs/causal-trainability/sprint07_live_reward_route_v1",
+  "archive_manifests": {
+    "matched": "2a0a0c576c4a0d83ebfa8e26711e46f53244fe4a3e0317e63af7db8ac0bfc143",
+    "reset": "c6433799fc2db7eab08bf418209c3092a3b0fe9130e28f0d7ab425dcfed84943"
+  },
+  "recomputed_raw_branches": 36,
+  "independent_histories": 6,
+  "matched_first_rollouts": 12,
+  "matched_actor_and_critic_gradient_pairs": 12,
+  "pairs_actor_body_gradient_zero": 12,
+  "effect_margin_pp": 1,
+  "matched_minus_route_interval_relation": "above_margin",
+  "aggregate": {
+    "matched": {
+      "auc": 0.5457852681477865,
+      "before": 0.09892781575520833,
+      "after": 0.6661783854166666
+    },
+    "route": {
+      "auc": 0.03281275431315104,
+      "before": 0.09892781575520833,
+      "after": 0.047760009765625
+    },
+    "reset": {
+      "auc": 0.49869410196940106,
+      "before": 0.09892781575520833,
+      "after": 0.6394551595052084
+    }
+  }
+}
