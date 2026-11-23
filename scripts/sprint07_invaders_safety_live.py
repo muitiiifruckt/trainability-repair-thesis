@@ -22,7 +22,7 @@ from scripts import sprint07_invaders_safety as safety
 
 sources, runner, read = safety.sources, safety.runner, safety.read
 transfer = sources.transfer
-OUT = transfer.ROOT / "runs/causal-trainability/sprint07_invaders_safety_live_v1"
+OUT = transfer.ROOT / "runs/causal-trainability/sprint07_invaders_safety_live_v2"
 PROTOCOL = transfer.ROOT / "notes/sprint07_invaders_safety_live.md"
 ARMS = ("keep", "body")
 REPEATS, SEEDS = safety.REPEATS, sources.SEEDS
@@ -408,4 +408,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # Keep checkpoint classes importable from an independent Windows process.
+    from scripts.sprint07_invaders_safety_live import main as run_main
+
+    run_main()
