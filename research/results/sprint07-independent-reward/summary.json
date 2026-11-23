@@ -1,0 +1,1358 @@
+{
+  "verdict": "material_deficit_not_shown",
+  "choices": [
+    {
+      "seed": 300,
+      "rates": {
+        "keep": 0.02734375,
+        "actor": 0.10040283203125
+      },
+      "deficit": 4.8729125410318375e-05,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 301,
+      "rates": {
+        "keep": 0.00860595703125,
+        "actor": 0.09478759765625
+      },
+      "deficit": -0.0004145326092839241,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 302,
+      "rates": {
+        "keep": 0.01123046875,
+        "actor": 0.0889892578125
+      },
+      "deficit": 0.00014362391084432602,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 303,
+      "rates": {
+        "keep": 0.0147705078125,
+        "actor": 0.0958251953125
+      },
+      "deficit": 0.0007042735815048218,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 304,
+      "rates": {
+        "keep": 0.0206298828125,
+        "actor": 0.0958251953125
+      },
+      "deficit": 0.0006490815430879593,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 305,
+      "rates": {
+        "keep": 0.0169677734375,
+        "actor": 0.09136962890625
+      },
+      "deficit": 0.0005251402035355568,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    }
+  ],
+  "disagreements": [],
+  "live_comparison_supported": false,
+  "effects": {
+    "native": {
+      "mean": -0.0029518328374251723,
+      "ci95": [
+        -0.003643887676937626,
+        -0.0022597779979127187
+      ],
+      "positive": 0,
+      "rms_repeat_sd": 0.0008318959270163113,
+      "per_history": [
+        -0.003699318738654256,
+        -0.0021674728486686945,
+        -0.003816155018284917,
+        -0.0026375509332865477,
+        -0.0028023673221468925,
+        -0.0025881321635097265
+      ]
+    },
+    "left": {
+      "mean": 0.000276052625849843,
+      "ci95": [
+        -0.00017671280201652398,
+        0.0007288180537162101
+      ],
+      "positive": 5,
+      "rms_repeat_sd": 0.00046961775260019617,
+      "per_history": [
+        4.8729125410318375e-05,
+        -0.0004145326092839241,
+        0.00014362391084432602,
+        0.0007042735815048218,
+        0.0006490815430879593,
+        0.0005251402035355568
+      ]
+    },
+    "left_minus_native": {
+      "mean": 0.0032278854632750154,
+      "ci95": [
+        0.002407202738605217,
+        0.004048568187944814
+      ],
+      "positive": 6,
+      "rms_repeat_sd": 0.0009864616291754957,
+      "per_history": [
+        0.0037480478640645742,
+        0.0017529402393847704,
+        0.003959778929129243,
+        0.0033418245147913694,
+        0.003451448865234852,
+        0.0031132723670452833
+      ]
+    }
+  },
+  "evaluations": [
+    {
+      "seed": 300,
+      "repeat": 0,
+      "source_sha256": "c2fc48a0b7ac84733ca4e575ce1eb9f9d83063bcf84968fe6e94d3afd1987645",
+      "inputs_sha256": "d662e49a60e83389c389b37736be5c7ceef16ae3cdc6f203ce987f1b57b3f494",
+      "result_sha256": "ef94cc91c47bbd6a14759f116d1fb0c2213544eae3652260acd69f1426438a05",
+      "start": {
+        "seeds": {
+          "eval_env": 2646931171,
+          "eval_policy": 555634537
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 238,
+            "rate": 0.029052734375,
+            "episodes": 150,
+            "mean_episode_length": 52.24,
+            "mean_episode_reward": 1.54
+          },
+          "actor": {
+            "n": 8192,
+            "total": 785,
+            "rate": 0.0958251953125,
+            "episodes": 760,
+            "mean_episode_length": 10.73421052631579,
+            "mean_episode_reward": 1.0302631578947368
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.003646384458988905,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 2.8405338525772095e-08,
+                "unclipped_loss": 2.8405338525772095e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004770881030708551,
+                "unclipped_loss": -0.006322241388261318,
+                "kl_uniform": 0.001964143244549632,
+                "clip_active": 0.0701904296875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 2.8405338525772095e-08,
+                "unclipped_loss": 2.8405338525772095e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0011244965717196465,
+                "unclipped_loss": -0.0011367974802851677,
+                "kl_uniform": 0.0017532126512378454,
+                "clip_active": 0.0057373046875
+              }
+            }
+          },
+          "goal_sha256": "317ce73a712c8c6b2ef1b336bda5f246b3e165944ebc3d222a1f6b71f410d58d",
+          "artifact_index_sha256": "12f15d39604387a376a529145c88a3297594c9ce4464a289c269d7bbc14c69d6"
+        },
+        "left": {
+          "deficit": 0.0003289012238383293,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -4.6566128730773926e-09,
+                "unclipped_loss": -4.6566128730773926e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008007435128092766,
+                "unclipped_loss": -0.009453952312469482,
+                "kl_uniform": 0.002402283251285553,
+                "clip_active": 0.1295166015625
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -4.6566128730773926e-09,
+                "unclipped_loss": -4.6566128730773926e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008336336351931095,
+                "unclipped_loss": -0.008425801061093807,
+                "kl_uniform": 0.0016665394650772214,
+                "clip_active": 0.0284423828125
+              }
+            }
+          },
+          "goal_sha256": "dd8cd2cb6035cdabd8496a76e31d0f9dc6b37782b15253b8f6dfcf3446e9ec75",
+          "artifact_index_sha256": "0db397bbf076ed4e54bfcc8cbf5e5a552f53df8d064625f948c22a99f5888ff5"
+        }
+      }
+    },
+    {
+      "seed": 300,
+      "repeat": 1,
+      "source_sha256": "c2fc48a0b7ac84733ca4e575ce1eb9f9d83063bcf84968fe6e94d3afd1987645",
+      "inputs_sha256": "078fa5c57622e4a65dabc9bb61c346c790b5d03761105dd445f82942fa68e859",
+      "result_sha256": "df8ff3428c7f9a6e5631c54ebe7fb404a861b145741c3c89fadda7d9300f9ae5",
+      "start": {
+        "seeds": {
+          "eval_env": 3885197258,
+          "eval_policy": 2411122017
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 210,
+            "rate": 0.025634765625,
+            "episodes": 158,
+            "mean_episode_length": 50.69620253164557,
+            "mean_episode_reward": 1.3227848101265822
+          },
+          "actor": {
+            "n": 8192,
+            "total": 860,
+            "rate": 0.10498046875,
+            "episodes": 739,
+            "mean_episode_length": 11.006765899864682,
+            "mean_episode_reward": 1.1529093369418133
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0037522530183196068,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 4.377216100692749e-08,
+                "unclipped_loss": 4.377216100692749e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005158230662345886,
+                "unclipped_loss": -0.0071622091345489025,
+                "kl_uniform": 0.0023776383604854345,
+                "clip_active": 0.0582275390625
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 4.377216100692749e-08,
+                "unclipped_loss": 4.377216100692749e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0014059776440262794,
+                "unclipped_loss": -0.0014059776440262794,
+                "kl_uniform": 0.0011245139176025987,
+                "clip_active": 0.0
+              }
+            }
+          },
+          "goal_sha256": "9c22d30c16804fabf78d9d032c6f981828e3f191f92ef1e47b8759ce2d291748",
+          "artifact_index_sha256": "33a88c4503dd3d0e46891ac97375807de3c2e766cbb53198a495d11ef171fc33"
+        },
+        "left": {
+          "deficit": -0.00023144297301769257,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 4.1443854570388794e-08,
+                "unclipped_loss": 4.1443854570388794e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008800821378827095,
+                "unclipped_loss": -0.00960856955498457,
+                "kl_uniform": 0.0021767232101410627,
+                "clip_active": 0.1103515625
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 4.1443854570388794e-08,
+                "unclipped_loss": 4.1443854570388794e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008569378405809402,
+                "unclipped_loss": -0.009700322523713112,
+                "kl_uniform": 0.0022245743311941624,
+                "clip_active": 0.073486328125
+              }
+            }
+          },
+          "goal_sha256": "b54c70222205337778b58fe1189af836b4d105694c63725126fb4be113c9edf2",
+          "artifact_index_sha256": "0e2a15d539f0d70aac0b5929ccde66682728f596789d96592a92a884daf39ba0"
+        }
+      }
+    },
+    {
+      "seed": 301,
+      "repeat": 0,
+      "source_sha256": "3cf79cd756c49dd8d550c8ce3eb20533876401c7535f010361c2f8f1a6e60986",
+      "inputs_sha256": "83aefe8147eee47205c862cda0832cb882e869cd8895155a0ef9529e689d85e3",
+      "result_sha256": "0ca1d92501f04e61001c3acb603577cc783c259c7352d89ec3de6ac363416dcf",
+      "start": {
+        "seeds": {
+          "eval_env": 1346395885,
+          "eval_policy": 1103716016
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 86,
+            "rate": 0.010498046875,
+            "episodes": 151,
+            "mean_episode_length": 52.397350993377486,
+            "mean_episode_reward": 0.5695364238410596
+          },
+          "actor": {
+            "n": 8192,
+            "total": 856,
+            "rate": 0.1044921875,
+            "episodes": 771,
+            "mean_episode_length": 10.555123216601816,
+            "mean_episode_reward": 1.1089494163424125
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0012817895039916039,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -3.259629011154175e-08,
+                "unclipped_loss": -3.259629011154175e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0025648698210716248,
+                "unclipped_loss": -0.0034968918189406395,
+                "kl_uniform": 0.001277524046599865,
+                "clip_active": 0.034423828125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -3.259629011154175e-08,
+                "unclipped_loss": -3.259629011154175e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.001283080317080021,
+                "unclipped_loss": -0.001304336590692401,
+                "kl_uniform": 0.0012693756725639105,
+                "clip_active": 0.0126953125
+              }
+            }
+          },
+          "goal_sha256": "669a2f03b48582e7385f16c880f6da8b6a7b03d534c3d1580eff863373fa375f",
+          "artifact_index_sha256": "52f9595663b7fe1c64b92ff81158dc49c9158b75d3cfc425bdd25231781194e3"
+        },
+        "left": {
+          "deficit": -0.0009331721812486649,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -1.210719347000122e-08,
+                "unclipped_loss": -1.210719347000122e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008670130744576454,
+                "unclipped_loss": -0.010917716659605503,
+                "kl_uniform": 0.0035600361879915,
+                "clip_active": 0.181396484375
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -1.210719347000122e-08,
+                "unclipped_loss": -1.210719347000122e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.007736958563327789,
+                "unclipped_loss": -0.009263801388442516,
+                "kl_uniform": 0.0022702740970999002,
+                "clip_active": 0.193603515625
+              }
+            }
+          },
+          "goal_sha256": "88b1d99f2ea48e16e7b6e42743688a641087d9544b7a69a0e302a8a1f6036f30",
+          "artifact_index_sha256": "476ed126ba36a78f2c070fae958beffdd6a0d553d0412c6074312146fb4f7a9c"
+        }
+      }
+    },
+    {
+      "seed": 301,
+      "repeat": 1,
+      "source_sha256": "3cf79cd756c49dd8d550c8ce3eb20533876401c7535f010361c2f8f1a6e60986",
+      "inputs_sha256": "3e04a4099fd70d9fdf76c251e64f16d03f389c3e28954363ea0470cbf85f8a2c",
+      "result_sha256": "00a12c6ca645ac42353f39af5d98c73cf9a867854ac7430fdfb70cb532c296f2",
+      "start": {
+        "seeds": {
+          "eval_env": 135917333,
+          "eval_policy": 1940633450
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 55,
+            "rate": 0.0067138671875,
+            "episodes": 156,
+            "mean_episode_length": 50.65384615384615,
+            "mean_episode_reward": 0.3525641025641026
+          },
+          "actor": {
+            "n": 8192,
+            "total": 697,
+            "rate": 0.0850830078125,
+            "episodes": 734,
+            "mean_episode_length": 11.114441416893733,
+            "mean_episode_reward": 0.9455040871934605
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.003053156193345785,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 6.984919309616089e-08,
+                "unclipped_loss": 6.984919309616089e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0038081565871834755,
+                "unclipped_loss": -0.004741063341498375,
+                "kl_uniform": 0.002142684068530798,
+                "clip_active": 0.0491943359375
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 6.984919309616089e-08,
+                "unclipped_loss": 6.984919309616089e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0007550003938376904,
+                "unclipped_loss": -0.0009456495754420757,
+                "kl_uniform": 0.0020836431067436934,
+                "clip_active": 0.043212890625
+              }
+            }
+          },
+          "goal_sha256": "96ae81ee76e237246ee8795f5ddbd8598a3e2072a1f1063026638183f35735ea",
+          "artifact_index_sha256": "7c6de1772633109c5dcfc60a89348d24c6414bbad4e9235c6bd515870dbb1988"
+        },
+        "left": {
+          "deficit": 0.00010410696268081665,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -3.166496753692627e-08,
+                "unclipped_loss": -3.166496753692627e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00933530367910862,
+                "unclipped_loss": -0.011581103317439556,
+                "kl_uniform": 0.002735484391450882,
+                "clip_active": 0.1114501953125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -3.166496753692627e-08,
+                "unclipped_loss": -3.166496753692627e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009439410641789436,
+                "unclipped_loss": -0.011108441278338432,
+                "kl_uniform": 0.0019744548480957747,
+                "clip_active": 0.174560546875
+              }
+            }
+          },
+          "goal_sha256": "5430b6f92ee3860ab014da14b8285479b51b7e556a9652f8cad33da01c256a38",
+          "artifact_index_sha256": "5f129478bd4fee8fdf2dd1e0239e5e7c061d1f56f1c72f62642460348def6cf5"
+        }
+      }
+    },
+    {
+      "seed": 302,
+      "repeat": 0,
+      "source_sha256": "949b32abbbcce1b87e87b332df3b1ae5a1eb646191cd4d51339603b45b32b9f9",
+      "inputs_sha256": "e3f6ba85eff25f6d5504047bae9a68d91d126d89e337f0e8f229739e911e81b9",
+      "result_sha256": "778de7b364b92efff9db7a1e8d5a007fc83923e2a4b89da5b2445dfb7c294722",
+      "start": {
+        "seeds": {
+          "eval_env": 1968078167,
+          "eval_policy": 2204373532
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 95,
+            "rate": 0.0115966796875,
+            "episodes": 130,
+            "mean_episode_length": 60.646153846153844,
+            "mean_episode_reward": 0.7307692307692307
+          },
+          "actor": {
+            "n": 8192,
+            "total": 728,
+            "rate": 0.0888671875,
+            "episodes": 743,
+            "mean_episode_length": 10.909825033647376,
+            "mean_episode_reward": 0.9703903095558546
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.003851424902677536,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -5.587935447692871e-08,
+                "unclipped_loss": -5.587935447692871e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.006432304158806801,
+                "unclipped_loss": -0.007856111973524094,
+                "kl_uniform": 0.0020554775837808847,
+                "clip_active": 0.0526123046875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -5.587935447692871e-08,
+                "unclipped_loss": -5.587935447692871e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.002580879256129265,
+                "unclipped_loss": -0.0027174819260835648,
+                "kl_uniform": 0.0016730629140511155,
+                "clip_active": 0.023681640625
+              }
+            }
+          },
+          "goal_sha256": "075af4208cddc716ec3aa004113ea10df1e23b167f32195544303bf9f800b189",
+          "artifact_index_sha256": "f3c39a8638036e4ecee12eb58ed75f3a643dea80019625016e373181c1ef25e3"
+        },
+        "left": {
+          "deficit": 0.00040209200233221054,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -3.4924596548080444e-08,
+                "unclipped_loss": -3.4924596548080444e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009826271794736385,
+                "unclipped_loss": -0.011538881808519363,
+                "kl_uniform": 0.0033587487414479256,
+                "clip_active": 0.1671142578125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -3.4924596548080444e-08,
+                "unclipped_loss": -3.4924596548080444e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.010228363797068596,
+                "unclipped_loss": -0.011709142476320267,
+                "kl_uniform": 0.002334179822355509,
+                "clip_active": 0.2098388671875
+              }
+            }
+          },
+          "goal_sha256": "cc34694fe7a6fb7c64ebf3f7b69a321ba3c006a8d2b5201b4eca384bc8944f5f",
+          "artifact_index_sha256": "a4ddf924f899c0fa10a24e795ce8d8d3dfac922124e01fd6b14abd91e285d22b"
+        }
+      }
+    },
+    {
+      "seed": 302,
+      "repeat": 1,
+      "source_sha256": "949b32abbbcce1b87e87b332df3b1ae5a1eb646191cd4d51339603b45b32b9f9",
+      "inputs_sha256": "c799403e6cc949f237bc6f68977ec78bdd308ba82537e15adfef02fe72ba841d",
+      "result_sha256": "6214889cc653372f4732c995ed0242ef99ef3f6e0afa1ead6e6cf6468e20ce71",
+      "start": {
+        "seeds": {
+          "eval_env": 1772495228,
+          "eval_policy": 3203182387
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 89,
+            "rate": 0.0108642578125,
+            "episodes": 130,
+            "mean_episode_length": 60.76923076923077,
+            "mean_episode_reward": 0.676923076923077
+          },
+          "actor": {
+            "n": 8192,
+            "total": 730,
+            "rate": 0.089111328125,
+            "episodes": 733,
+            "mean_episode_length": 11.058663028649386,
+            "mean_episode_reward": 0.9740791268758526
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0037808851338922977,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.006125856190919876,
+                "unclipped_loss": -0.007769599091261625,
+                "kl_uniform": 0.002022732514888048,
+                "clip_active": 0.0616455078125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0023449710570275784,
+                "unclipped_loss": -0.0023449710570275784,
+                "kl_uniform": 0.00106242171023041,
+                "clip_active": 0.0
+              }
+            }
+          },
+          "goal_sha256": "de52bec367630a5523265e07a47fd39351deaaefcb4943ad19fa4ce81e326afc",
+          "artifact_index_sha256": "c08ec5af9a8b5792a59c876c32f95168231911e0400dc45280d72b64b889ade3"
+        },
+        "left": {
+          "deficit": -0.0001148441806435585,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -4.540197551250458e-08,
+                "unclipped_loss": -4.540197551250458e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008670593611896038,
+                "unclipped_loss": -0.009202422574162483,
+                "kl_uniform": 0.0020446418784558773,
+                "clip_active": 0.0489501953125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -4.540197551250458e-08,
+                "unclipped_loss": -4.540197551250458e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00855574943125248,
+                "unclipped_loss": -0.009261101484298706,
+                "kl_uniform": 0.0021603654604405165,
+                "clip_active": 0.0675048828125
+              }
+            }
+          },
+          "goal_sha256": "de3758486fefc24fec96df6c1a03b5ff96393ecf64943b725e7ba8e0a3a2e223",
+          "artifact_index_sha256": "30db4b3d9674737346417c081117201f757d433adfddd0c066b250fa34c47f4f"
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "repeat": 0,
+      "source_sha256": "902777c58d5955283c601ba66f9bf40fd698cc29320ffaa30894f5d55358cbfe",
+      "inputs_sha256": "dc03b820f7c8d08abdfdf0b9777bd1988cc1573fb72d5e326e6df26be884943c",
+      "result_sha256": "099f5c929e545f0d33b606160ab1b8bd21c94ad8a4456b3172e58b9d9572d714",
+      "start": {
+        "seeds": {
+          "eval_env": 1255158310,
+          "eval_policy": 3418549999
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 139,
+            "rate": 0.0169677734375,
+            "episodes": 157,
+            "mean_episode_length": 50.21656050955414,
+            "mean_episode_reward": 0.8598726114649682
+          },
+          "actor": {
+            "n": 8192,
+            "total": 830,
+            "rate": 0.101318359375,
+            "episodes": 776,
+            "mean_episode_length": 10.407216494845361,
+            "mean_episode_reward": 1.0554123711340206
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.00313871493563056,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -5.029141902923584e-08,
+                "unclipped_loss": -5.029141902923584e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004451229702681303,
+                "unclipped_loss": -0.006197688169777393,
+                "kl_uniform": 0.0026239720173180103,
+                "clip_active": 0.0902099609375
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -5.029141902923584e-08,
+                "unclipped_loss": -5.029141902923584e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.001312514767050743,
+                "unclipped_loss": -0.0017952886410057545,
+                "kl_uniform": 0.0014749912079423666,
+                "clip_active": 0.096923828125
+              }
+            }
+          },
+          "goal_sha256": "dfd0a8830c22acea43ae56678c0fecc10c30e202608c769bbae812d46c555b1e",
+          "artifact_index_sha256": "2880b4ed0cab0b1933ed9db2056219f6f2845e19be97dafe95c32085a27b5181"
+        },
+        "left": {
+          "deficit": 0.0002752365544438362,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -3.725290298461914e-08,
+                "unclipped_loss": -3.725290298461914e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009115156717598438,
+                "unclipped_loss": -0.009493733756244183,
+                "kl_uniform": 0.0020651507657021284,
+                "clip_active": 0.0411376953125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -3.725290298461914e-08,
+                "unclipped_loss": -3.725290298461914e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009390393272042274,
+                "unclipped_loss": -0.010562879964709282,
+                "kl_uniform": 0.002429891610518098,
+                "clip_active": 0.1629638671875
+              }
+            }
+          },
+          "goal_sha256": "d18a3740846fe52ede8f7ba5ded2a7117d20bc37afbc60a86563295154af4bcd",
+          "artifact_index_sha256": "1d22dc6963632d5bfcea8e219e245cdfcf50496447c022f1186e134997de5a77"
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "repeat": 1,
+      "source_sha256": "902777c58d5955283c601ba66f9bf40fd698cc29320ffaa30894f5d55358cbfe",
+      "inputs_sha256": "9fa242bfae7aa380cee53402aa02d424305c3f26084875be012c1ba879d7787b",
+      "result_sha256": "ece5e072a1514f93cec8569f0634bd87f66d2c7c703520611e1496b2dafbf47f",
+      "start": {
+        "seeds": {
+          "eval_env": 3597050072,
+          "eval_policy": 985819124
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 103,
+            "rate": 0.0125732421875,
+            "episodes": 155,
+            "mean_episode_length": 51.36774193548387,
+            "mean_episode_reward": 0.6451612903225806
+          },
+          "actor": {
+            "n": 8192,
+            "total": 740,
+            "rate": 0.09033203125,
+            "episodes": 733,
+            "mean_episode_length": 11.11050477489768,
+            "mean_episode_reward": 0.9972714870395635
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0021363869309425354,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -7.264316082000732e-08,
+                "unclipped_loss": -7.264316082000732e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0029897354543209076,
+                "unclipped_loss": -0.004423310048878193,
+                "kl_uniform": 0.002215085318312049,
+                "clip_active": 0.06201171875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -7.264316082000732e-08,
+                "unclipped_loss": -7.264316082000732e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0008533485233783722,
+                "unclipped_loss": -0.0008533485233783722,
+                "kl_uniform": 0.0007538397912867367,
+                "clip_active": 0.0
+              }
+            }
+          },
+          "goal_sha256": "9c2afbf195d988d91e49e55a601e96ed6443dcf3e19ff73f475335051cf31e5c",
+          "artifact_index_sha256": "522842ca7d09d9a9848b27268cf74b3f32ab355e4041968fdd9dacb173e0edee"
+        },
+        "left": {
+          "deficit": 0.0011333106085658073,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -2.2351741790771484e-08,
+                "unclipped_loss": -2.2351741790771484e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009028206579387188,
+                "unclipped_loss": -0.01053557638078928,
+                "kl_uniform": 0.002568658674135804,
+                "clip_active": 0.1004638671875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -2.2351741790771484e-08,
+                "unclipped_loss": -2.2351741790771484e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.010161517187952995,
+                "unclipped_loss": -0.011697256937623024,
+                "kl_uniform": 0.0034583648666739464,
+                "clip_active": 0.1795654296875
+              }
+            }
+          },
+          "goal_sha256": "abd1c86d67118ac710f51b3deb1918a83f974dfbd24452af6f9224c1ec2ae76b",
+          "artifact_index_sha256": "7c405131cf0d2b9121f32f4b4a8d8d7a4413d2a55cdf1321c4c817e0e01db8ed"
+        }
+      }
+    },
+    {
+      "seed": 304,
+      "repeat": 0,
+      "source_sha256": "5f6b93ec122f4d4012245ccfedd8d158224f55301b31e93d66141cda52dc0972",
+      "inputs_sha256": "2efd75fc35d3f5c868ace008168020c7b998680b8e5f64e55ca46edb8d98ad37",
+      "result_sha256": "7d42ca9beba61dd3eab922981df3a6008985e810773e1b64c7ceebb17e8a56d5",
+      "start": {
+        "seeds": {
+          "eval_env": 2906306386,
+          "eval_policy": 1536992552
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 165,
+            "rate": 0.0201416015625,
+            "episodes": 166,
+            "mean_episode_length": 47.855421686746986,
+            "mean_episode_reward": 0.9939759036144579
+          },
+          "actor": {
+            "n": 8192,
+            "total": 778,
+            "rate": 0.094970703125,
+            "episodes": 764,
+            "mean_episode_length": 10.670157068062828,
+            "mean_episode_reward": 1.0183246073298429
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0023213629610836506,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 3.5390257835388184e-08,
+                "unclipped_loss": 3.5390257835388184e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0032795793376863003,
+                "unclipped_loss": -0.005280517041683197,
+                "kl_uniform": 0.0021977669093757868,
+                "clip_active": 0.07958984375
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 3.5390257835388184e-08,
+                "unclipped_loss": 3.5390257835388184e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0009582163766026497,
+                "unclipped_loss": -0.0013140039518475533,
+                "kl_uniform": 0.0024775087367743254,
+                "clip_active": 0.0687255859375
+              }
+            }
+          },
+          "goal_sha256": "c5fc66e2869e1c1e36681898884537e2e46ea3318e67ba3d7055634ba0bc0064",
+          "artifact_index_sha256": "8d0386db0c011d0b7f7ba75457cdd090f643a5bca517a06fe18fc0c1e37151af"
+        },
+        "left": {
+          "deficit": 0.0005366979166865349,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008854388259351254,
+                "unclipped_loss": -0.009876439347863197,
+                "kl_uniform": 0.002976607298478484,
+                "clip_active": 0.1170654296875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009391086176037788,
+                "unclipped_loss": -0.009858964942395687,
+                "kl_uniform": 0.002525431104004383,
+                "clip_active": 0.1522216796875
+              }
+            }
+          },
+          "goal_sha256": "b7c4bc3a75c8bfe827f4347c5eca67c61498e1076edf76e2d29b63ce22237828",
+          "artifact_index_sha256": "8ffd8b574fa6010a781eba19b5f9ca302899172f967485fdd6e98a05ddd0f4d5"
+        }
+      }
+    },
+    {
+      "seed": 304,
+      "repeat": 1,
+      "source_sha256": "5f6b93ec122f4d4012245ccfedd8d158224f55301b31e93d66141cda52dc0972",
+      "inputs_sha256": "d55d626f3a3d6f29d2df00b4cdf3d83bfa6fda31c9bb9336fa5bcdb8577e3356",
+      "result_sha256": "5fcf671c407699f551e5c1ecf0eb966cf8acfc3e7d2d194b876abef3fb953bff",
+      "start": {
+        "seeds": {
+          "eval_env": 1259937564,
+          "eval_policy": 314947805
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 173,
+            "rate": 0.0211181640625,
+            "episodes": 160,
+            "mean_episode_length": 49.55,
+            "mean_episode_reward": 1.08125
+          },
+          "actor": {
+            "n": 8192,
+            "total": 792,
+            "rate": 0.0966796875,
+            "episodes": 759,
+            "mean_episode_length": 10.743083003952568,
+            "mean_episode_reward": 1.0434782608695652
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0032833716832101345,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -9.615905582904816e-08,
+                "unclipped_loss": -9.615905582904816e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0041327159851789474,
+                "unclipped_loss": -0.00579112209379673,
+                "kl_uniform": 0.002050466137006879,
+                "clip_active": 0.045654296875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -9.615905582904816e-08,
+                "unclipped_loss": -9.615905582904816e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0008493443019688129,
+                "unclipped_loss": -0.0008493443019688129,
+                "kl_uniform": 0.0025629953015595675,
+                "clip_active": 0.0
+              }
+            }
+          },
+          "goal_sha256": "3d27882cfb9967762e8b66a2843e595be16b3ab7be6352f3e13352b134ff42e6",
+          "artifact_index_sha256": "73029f9fe535d785f85bbd23b1ea781b83fddb7c914427c73361730c0b48d3e5"
+        },
+        "left": {
+          "deficit": 0.0007614651694893837,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -3.3527612686157227e-08,
+                "unclipped_loss": -3.3527612686157227e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.007859933190047741,
+                "unclipped_loss": -0.009201688691973686,
+                "kl_uniform": 0.0028995138127356768,
+                "clip_active": 0.0665283203125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -3.3527612686157227e-08,
+                "unclipped_loss": -3.3527612686157227e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008621398359537125,
+                "unclipped_loss": -0.009696608409285545,
+                "kl_uniform": 0.0024724616669118404,
+                "clip_active": 0.0938720703125
+              }
+            }
+          },
+          "goal_sha256": "1de3023e1b323702ba5ef4d236e6906b6b72fc0f6715e4136a9df5d031e8f5a8",
+          "artifact_index_sha256": "f0bc20f295d44bb8af263a99f80697336ce65fa9531cde77601f7ef584c23837"
+        }
+      }
+    },
+    {
+      "seed": 305,
+      "repeat": 0,
+      "source_sha256": "7ee9c32d1217ce088ff8fb657765f8b4e1a4138854077a78c2b043b4426c8c09",
+      "inputs_sha256": "76ee453d0cdaf3694dac647d72ddf74fc9af2f179d06f56b07b1f40544ae6aa1",
+      "result_sha256": "9c4b51b5eae6511232bf39eec42a1927da4a63206405ce137d446bcd0ce44339",
+      "start": {
+        "seeds": {
+          "eval_env": 2728368397,
+          "eval_policy": 1410438042
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 151,
+            "rate": 0.0184326171875,
+            "episodes": 156,
+            "mean_episode_length": 50.94871794871795,
+            "mean_episode_reward": 0.9551282051282052
+          },
+          "actor": {
+            "n": 8192,
+            "total": 746,
+            "rate": 0.091064453125,
+            "episodes": 766,
+            "mean_episode_length": 10.629242819843341,
+            "mean_episode_reward": 0.9738903394255874
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.003485428635030985,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": -5.587935447692871e-09,
+                "unclipped_loss": -5.587935447692871e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004939197562634945,
+                "unclipped_loss": -0.005455572623759508,
+                "kl_uniform": 0.0013371879467740655,
+                "clip_active": 0.0263671875
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": -5.587935447692871e-09,
+                "unclipped_loss": -5.587935447692871e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00145376892760396,
+                "unclipped_loss": -0.00145376892760396,
+                "kl_uniform": 0.0006997648742981255,
+                "clip_active": 0.0
+              }
+            }
+          },
+          "goal_sha256": "e4da7ad3f9b34ecadcee10518576320bfa6aaeeab7c9678d3a5a59596894049e",
+          "artifact_index_sha256": "6e6002b4cc54abe13a44ae745f9d7894f3ea2ec397c3a5f4b40287f433adb8e6"
+        },
+        "left": {
+          "deficit": 0.0003001280128955841,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 1.4435499906539917e-08,
+                "unclipped_loss": 1.4435499906539917e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00943581759929657,
+                "unclipped_loss": -0.011255630291998386,
+                "kl_uniform": 0.003402052214369178,
+                "clip_active": 0.1455078125
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 1.4435499906539917e-08,
+                "unclipped_loss": 1.4435499906539917e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.009735945612192154,
+                "unclipped_loss": -0.01061791181564331,
+                "kl_uniform": 0.003340074559673667,
+                "clip_active": 0.120849609375
+              }
+            }
+          },
+          "goal_sha256": "b7e2566ed735d604aaa8ccd65e4b8675cc9b61de5e264cd501930a7f43786cce",
+          "artifact_index_sha256": "a71a400511c16222e2daf7fed3e9294e7215cce4789353ff0df0bd4c32fd87be"
+        }
+      }
+    },
+    {
+      "seed": 305,
+      "repeat": 1,
+      "source_sha256": "7ee9c32d1217ce088ff8fb657765f8b4e1a4138854077a78c2b043b4426c8c09",
+      "inputs_sha256": "b09087fc2f0a6ce81311fc736a6c94fe0a6c0b1fd22ac098d2bdc1c87a429467",
+      "result_sha256": "753ffc6dc44e81fa79c5836e7a545b1fd09884f4328d11eda5e25199bec13f17",
+      "start": {
+        "seeds": {
+          "eval_env": 4140909801,
+          "eval_policy": 1590761840
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "total": 127,
+            "rate": 0.0155029296875,
+            "episodes": 155,
+            "mean_episode_length": 51.49677419354839,
+            "mean_episode_reward": 0.7935483870967742
+          },
+          "actor": {
+            "n": 8192,
+            "total": 751,
+            "rate": 0.0916748046875,
+            "episodes": 782,
+            "mean_episode_length": 10.383631713554987,
+            "mean_episode_reward": 0.9603580562659847
+          }
+        }
+      },
+      "targets": {
+        "native": {
+          "deficit": -0.0016908356919884682,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 2.7939677238464355e-08,
+                "unclipped_loss": 2.7939677238464355e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004663996398448944,
+                "unclipped_loss": -0.005953827872872353,
+                "kl_uniform": 0.002108838874846697,
+                "clip_active": 0.0611572265625
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 2.7939677238464355e-08,
+                "unclipped_loss": 2.7939677238464355e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.002973160706460476,
+                "unclipped_loss": -0.003034786321222782,
+                "kl_uniform": 0.0026396780740469694,
+                "clip_active": 0.0150146484375
+              }
+            }
+          },
+          "goal_sha256": "9a84e8bab0216c2a66c0cda366132d6162cbe95063fd2405ffc732d61dd20c70",
+          "artifact_index_sha256": "de72420232946b78ed46181c8271b8800b5b2e6406536336a98fbdae8546ec17"
+        },
+        "left": {
+          "deficit": 0.0007501523941755295,
+          "scores": {
+            "aged_full": {
+              "0": {
+                "loss": 4.7963112592697144e-08,
+                "unclipped_loss": 4.7963112592697144e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.007966427132487297,
+                "unclipped_loss": -0.010015820153057575,
+                "kl_uniform": 0.003398518543690443,
+                "clip_active": 0.1353759765625
+              }
+            },
+            "fresh_full": {
+              "0": {
+                "loss": 4.7963112592697144e-08,
+                "unclipped_loss": 4.7963112592697144e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.008716579526662827,
+                "unclipped_loss": -0.010102416388690472,
+                "kl_uniform": 0.0030232740100473166,
+                "clip_active": 0.212890625
+              }
+            }
+          },
+          "goal_sha256": "cdc0e06355446a23b64458a6cdbdfcb09a27b74b7fbbc4c1069e1c89329148fb",
+          "artifact_index_sha256": "f78b2c9aad48dc6d69d888be2a0beb5861fc36483381288bb3c7cf1a799c758a"
+        }
+      }
+    }
+  ]
+}

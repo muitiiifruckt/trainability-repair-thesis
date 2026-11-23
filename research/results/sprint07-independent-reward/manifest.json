@@ -1,0 +1,21 @@
+{
+  "files": {
+    "sources.json": "551ccb404098f0f774486e596f9e4bc0e61b3d4b98a996b9d978f8a5db5729c4",
+    "calibration.json": "57492544dc98649b8ac03139b57c495b1daca9edc7c05facb4ac3869180c13f7",
+    "summary.json": "5b16c4fd932134f9918eb23c670b3f94c8c2239d04a560b683511a2d28418920",
+    "dependency_manifest.json": "7194d119cc5be4222cc91726f6a793f5ac5e8fcf5ea27ac1c886721785f71e9d"
+  },
+  "git_lf_files": {
+    "sources.json": "eb28a97cc57daeb48bd789b942af10a45e28106cf9ae5cf531ba5e8fcdd8144e",
+    "calibration.json": "35c1ba4e72e03dc010727bc068edee17621db67f484107abfffbdabec23d9623",
+    "summary.json": "1f4d8a0a363dbf4cd240031ef49b6599949c43a5c5c5822987de4bbdbb544ed1",
+    "dependency_manifest.json": "ca95fd22c3bdc3b5e9248ae38f5fbdb5075c31820139c036e7dc25a598f5b347"
+  },
+  "run_root": "runs/causal-trainability/sprint07_independent_reward_v2",
+  "source_root": "runs/causal-trainability/sprint07_independent_sources_v1",
+  "raw_summary_sha256": "a825ae59694dcca79b4c52c4cbfabb1ab58745177d52aa956f980beb8db5f2be",
+  "endpoint_evaluations_recomputed": 96,
+  "start_evaluations_recomputed": 24,
+  "common_streams_verified": 12,
+  "live_repairs_started": 0
+}
