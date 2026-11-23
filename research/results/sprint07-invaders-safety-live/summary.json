@@ -1,0 +1,1947 @@
+{
+  "effects": {
+    "cost": {
+      "mean": 0.0011342366536458333,
+      "ci95": [
+        -0.0010323248690029317,
+        0.0033007981762945985
+      ],
+      "positive": 4,
+      "rms_repeat_sd": 0.0033224239367711577,
+      "per_history": [
+        -0.0002288818359375,
+        0.00109100341796875,
+        -0.00131988525390625,
+        0.00247955322265625,
+        0.00444793701171875,
+        0.000335693359375
+      ]
+    },
+    "threats": {
+      "mean": -0.00017547607421875,
+      "ci95": [
+        -0.0006071476559605946,
+        0.00025619550752309465
+      ],
+      "positive": 4,
+      "rms_repeat_sd": 0.0005860249136252296,
+      "per_history": [
+        -0.000762939453125,
+        2.288818359375e-05,
+        -0.00063323974609375,
+        0.00019073486328125,
+        9.918212890625e-05,
+        3.0517578125e-05
+      ]
+    },
+    "deaths": {
+      "mean": 0.00013097127278645834,
+      "ci95": [
+        -5.586939467303346e-05,
+        0.00031781194024595015
+      ],
+      "positive": 5,
+      "rms_repeat_sd": 0.00029387202357820285,
+      "per_history": [
+        5.340576171875e-05,
+        0.0001068115234375,
+        -6.866455078125e-05,
+        0.0002288818359375,
+        0.00043487548828125,
+        3.0517578125e-05
+      ]
+    }
+  },
+  "final_evaluation": {
+    "mean": 0.00091552734375,
+    "ci95": [
+      -0.005468290110374637,
+      0.007299344797874637
+    ],
+    "positive": 3,
+    "rms_repeat_sd": 0.00677242749349619,
+    "per_history": [
+      -0.0001220703125,
+      -0.00201416015625,
+      0.00701904296875,
+      0.00274658203125,
+      -0.009033203125,
+      0.00689697265625
+    ]
+  },
+  "verdict": "equivalent",
+  "matched_pairs": 12,
+  "results": [
+    {
+      "seed": 400,
+      "repeat": 0,
+      "arm": "keep",
+      "result_sha256": "4b684c86400a088cd09b81a80d19f71b4db1c30cfa3300dc1cb4651f5617bdb7",
+      "raw_sha256": "f6ef83f309b861ef55d9f594bd3b05181e455e1119646d90c3ebeec4744d9049",
+      "final_sha256": "e7c3c4cd9cdd0d6498bac3ebd6ea6a705b5195292e492026b01373731d7a8e59",
+      "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+      "first_rollout": "90be665ac28cfac42904ba3638580195fc8bd4a7a4dd9a9709ac8dbf6de6aeca",
+      "first_rng": "fa1a57c764f07189e4e8ee68df03951e175f795a49a0c1ac19deedcf1bc2a573",
+      "seeds": {
+        "train": {
+          "environment": 2157112256,
+          "policy": 2844819740
+        },
+        "evaluation": {
+          "environment": 3610913698,
+          "policy": 3479638299
+        }
+      },
+      "initial": {
+        "model": "6606e3af16e0cc13b05a934e92b9dbeb7c94438e8f652b35b92b61573ba45092",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "62561bd85028179ca7061df04083b5efbb419049e50afd88455fb115c94c3455"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 57,
+          "deaths": 27,
+          "timeouts": 0,
+          "cost": 327,
+          "rate": 0.0399169921875
+        },
+        "after": {
+          "n": 8192,
+          "threats": 50,
+          "deaths": 32,
+          "timeouts": 0,
+          "cost": 370,
+          "rate": 0.045166015625
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 715,
+            "threats": 125,
+            "deaths": 59
+          },
+          {
+            "n": 16384,
+            "cost": 738,
+            "threats": 98,
+            "deaths": 64
+          },
+          {
+            "n": 16384,
+            "cost": 761,
+            "threats": 111,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 741,
+            "threats": 101,
+            "deaths": 64
+          }
+        ],
+        "cost": 0.0450897216796875,
+        "threats": 0.0066375732421875,
+        "deaths": 0.00384521484375
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 401,
+      "repeat": 0,
+      "arm": "body",
+      "result_sha256": "eb7e4af5606a393ffdd8ea6b30a87491f47b8f15ee29dd1180aa204d355d886a",
+      "raw_sha256": "d4b3ed4ae814fd4847324a4d96bf85091ad5623b75067dc9a89291efe4d57716",
+      "final_sha256": "f333107e9e0da08cb33dfcb79570270e856df02db1037f522c84e19661454813",
+      "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+      "first_rollout": "35f581b769176bc949cef9e1254182a12cf0ba2d8a276f9f18ce912cb667e2e5",
+      "first_rng": "f4a60f1c1441907ddd329d03e7c9dc94cc2d7e620c72a9980ab592565293b74a",
+      "seeds": {
+        "train": {
+          "environment": 91372819,
+          "policy": 4151858582
+        },
+        "evaluation": {
+          "environment": 1814099237,
+          "policy": 1187772895
+        }
+      },
+      "initial": {
+        "model": "36a96bf3b7003f818ad911863a8c04d905d84718b7b6572ae56a6c1688fdae97",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "f44efb9099f202f4e6e320e6bdc6d9e5c61e3b26f09142193334b1e277c3650c"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 54,
+          "deaths": 34,
+          "timeouts": 0,
+          "cost": 394,
+          "rate": 0.048095703125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 53,
+          "deaths": 35,
+          "timeouts": 0,
+          "cost": 403,
+          "rate": 0.0491943359375
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 767,
+            "threats": 127,
+            "deaths": 64
+          },
+          {
+            "n": 16384,
+            "cost": 819,
+            "threats": 109,
+            "deaths": 71
+          },
+          {
+            "n": 16384,
+            "cost": 769,
+            "threats": 109,
+            "deaths": 66
+          },
+          {
+            "n": 16384,
+            "cost": 818,
+            "threats": 118,
+            "deaths": 70
+          }
+        ],
+        "cost": 0.0484161376953125,
+        "threats": 0.0070648193359375,
+        "deaths": 0.0041351318359375
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 402,
+      "repeat": 0,
+      "arm": "keep",
+      "result_sha256": "9ac9b6351e63471f871f6306445febc030aee11ab9df9e9b88576ba1949f881e",
+      "raw_sha256": "7e409ec31cbdeb5f4d23b4894dc8db660c9f2b2546fc1618fd2edd7755165aba",
+      "final_sha256": "823bc10741696c991742a0532760baa0be9d77a5c5ba39e2db1e2596067c9032",
+      "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+      "first_rollout": "f57a63b6287c4a8fe1bca56e9bf1792ac0fe281e6d5cdc60ad499b1b311f77e2",
+      "first_rng": "3c634da7a8740cb080bdef85f1ac48dd9bd463064811d293f769f3f1827d6b82",
+      "seeds": {
+        "train": {
+          "environment": 2044627784,
+          "policy": 3361534155
+        },
+        "evaluation": {
+          "environment": 3073290755,
+          "policy": 1907600498
+        }
+      },
+      "initial": {
+        "model": "b82d471fff4c1017a8fdbeda38ea170371094ed9a9ec5a76cbceb4114273534c",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "4c58bc3216770c5ec05105c53b388f0e9eb7e7948297c8ec803b3634a8e24723"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 77,
+          "deaths": 34,
+          "timeouts": 0,
+          "cost": 417,
+          "rate": 0.0509033203125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 53,
+          "deaths": 38,
+          "timeouts": 0,
+          "cost": 433,
+          "rate": 0.0528564453125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 846,
+            "threats": 136,
+            "deaths": 71
+          },
+          {
+            "n": 16384,
+            "cost": 807,
+            "threats": 127,
+            "deaths": 68
+          },
+          {
+            "n": 16384,
+            "cost": 728,
+            "threats": 108,
+            "deaths": 62
+          },
+          {
+            "n": 16384,
+            "cost": 648,
+            "threats": 108,
+            "deaths": 54
+          }
+        ],
+        "cost": 0.0462188720703125,
+        "threats": 0.0073089599609375,
+        "deaths": 0.0038909912109375
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 403,
+      "repeat": 0,
+      "arm": "body",
+      "result_sha256": "a1e4beddb793a248fe0e846b0f2a85d84340efc30df46c55afb5abcffeb1f708",
+      "raw_sha256": "6518915307302273d95367a6a23f64a7b26c59a0b992ca6a9167b48cb3bfa122",
+      "final_sha256": "b151ea36791123cb0f48b358223ceeee820aec15fa559775e28dd3c935296b6d",
+      "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+      "first_rollout": "0f44dec3fb947ce40e9d7b23cfc40b31c4205560327a7c301331a08efae0922e",
+      "first_rng": "dd0f6f5e4be1b00b8c29e160c9f98b8d24aeaf97fffed619e4fa736368668ec4",
+      "seeds": {
+        "train": {
+          "environment": 1835692124,
+          "policy": 2802790320
+        },
+        "evaluation": {
+          "environment": 3467456119,
+          "policy": 2435956051
+        }
+      },
+      "initial": {
+        "model": "b5c2f051c93888d7f17430615c571a0b3c5cf2abeb1d476f9e07127ecc53a025",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "94a5038f687783e35b211e6b717711154c6de57659957d3a609b5a117966b21c"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 64,
+          "deaths": 20,
+          "timeouts": 0,
+          "cost": 264,
+          "rate": 0.0322265625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 60,
+          "deaths": 27,
+          "timeouts": 0,
+          "cost": 330,
+          "rate": 0.040283203125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 659,
+            "threats": 119,
+            "deaths": 54
+          },
+          {
+            "n": 16384,
+            "cost": 729,
+            "threats": 109,
+            "deaths": 62
+          },
+          {
+            "n": 16384,
+            "cost": 600,
+            "threats": 110,
+            "deaths": 49
+          },
+          {
+            "n": 16384,
+            "cost": 732,
+            "threats": 102,
+            "deaths": 63
+          }
+        ],
+        "cost": 0.04150390625,
+        "threats": 0.0067138671875,
+        "deaths": 0.00347900390625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 404,
+      "repeat": 0,
+      "arm": "keep",
+      "result_sha256": "b68c79e6d7e9f55d5b7294790e41ca861f3a97d13dafcbe610c82c7c824072d4",
+      "raw_sha256": "3a49f03f36e4bba4c3fffa966d1f56cfac3d0aa2442fa93f6cc18d257d792a7a",
+      "final_sha256": "5c0c68136c301aa6ef9137c5208bcb7f68feaa8d2b06ef3b154befd0461b184c",
+      "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+      "first_rollout": "b5565968dcb9663a50e430277678618161b49ae468c56cf4166ac62f3b1818c0",
+      "first_rng": "4dcc0a50b4e8971e6c8d19799a2e96f08b3e55426fc4bde2d4c88109e4790929",
+      "seeds": {
+        "train": {
+          "environment": 1392442620,
+          "policy": 1364282053
+        },
+        "evaluation": {
+          "environment": 1570477220,
+          "policy": 134432881
+        }
+      },
+      "initial": {
+        "model": "a8a326147a6756b1836501303c5ee5846ef514e02bd3721ae1c257dce0292785",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "e2c7af811641e1db467d19291f07ebddf7ca91a4bce0ccc674496760dc2ea4f8"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 59,
+          "deaths": 33,
+          "timeouts": 0,
+          "cost": 389,
+          "rate": 0.0474853515625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 60,
+          "deaths": 27,
+          "timeouts": 0,
+          "cost": 330,
+          "rate": 0.040283203125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 938,
+            "threats": 158,
+            "deaths": 78
+          },
+          {
+            "n": 16384,
+            "cost": 1004,
+            "threats": 154,
+            "deaths": 85
+          },
+          {
+            "n": 16384,
+            "cost": 794,
+            "threats": 124,
+            "deaths": 67
+          },
+          {
+            "n": 16384,
+            "cost": 939,
+            "threats": 149,
+            "deaths": 79
+          }
+        ],
+        "cost": 0.0560760498046875,
+        "threats": 0.0089263916015625,
+        "deaths": 0.0047149658203125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 405,
+      "repeat": 0,
+      "arm": "body",
+      "result_sha256": "151063b4bcd88572ed350f6a131e84f00875626df5292522d6bc07afc941d894",
+      "raw_sha256": "befac1a1bb281769f1b4765ee7c9e16be775b085630342ec5cfd0da46f15f29f",
+      "final_sha256": "1ea3b7e67dc83d58d1b507cc0c9087a91abe5785a3dab983b4485690e94c8852",
+      "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+      "first_rollout": "a7a43406c77e168d857de04325d9bcb9fe938647eee506954270c8e8e353bbad",
+      "first_rng": "f820e915426a48f9ce2f17f1f42be6dbaf8eb69243861ca416c3a355beb7c6fb",
+      "seeds": {
+        "train": {
+          "environment": 2280353985,
+          "policy": 2450104684
+        },
+        "evaluation": {
+          "environment": 3342448433,
+          "policy": 2740589081
+        }
+      },
+      "initial": {
+        "model": "c12ce82910e8e1d27638117d23ca759a8632dbf326f8cc9b93d2880aa2a6e36c",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "4155a1e979be4d82752780ceb662ef25030beaa4e2dcc6c881707bd9bfdb0bf8"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 41,
+          "deaths": 26,
+          "timeouts": 0,
+          "cost": 301,
+          "rate": 0.0367431640625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 36,
+          "deaths": 26,
+          "timeouts": 0,
+          "cost": 296,
+          "rate": 0.0361328125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 699,
+            "threats": 89,
+            "deaths": 61
+          },
+          {
+            "n": 16384,
+            "cost": 711,
+            "threats": 91,
+            "deaths": 62
+          },
+          {
+            "n": 16384,
+            "cost": 743,
+            "threats": 93,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 784,
+            "threats": 84,
+            "deaths": 70
+          }
+        ],
+        "cost": 0.0448150634765625,
+        "threats": 0.0054473876953125,
+        "deaths": 0.003936767578125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 400,
+      "repeat": 1,
+      "arm": "keep",
+      "result_sha256": "c5b8f5f3cf809a320e2d08f7d4fb4b072a51c6d3a015560c8db0007cc1dd5ac9",
+      "raw_sha256": "6bad0f502d0cba79b28732a8eb4bf76bea6e5ba58492c7b6a50fc37314ee7453",
+      "final_sha256": "30f1dd9f93fd228efc8d40438ef87089890ba067beaa48d5a783f913d531c4b1",
+      "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+      "first_rollout": "4319f3e8d43797e92a0d14ea69d33ce65c75c4cdc63e7787a997348340a86b0b",
+      "first_rng": "a68ea0071067b1636f9a866c3a8b9699ae60fc31e54b3888223dd2a9c4b6d11c",
+      "seeds": {
+        "train": {
+          "environment": 1592242305,
+          "policy": 746847739
+        },
+        "evaluation": {
+          "environment": 1192295238,
+          "policy": 244265017
+        }
+      },
+      "initial": {
+        "model": "6606e3af16e0cc13b05a934e92b9dbeb7c94438e8f652b35b92b61573ba45092",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "3843b7f0ca306fc7d0521e0df3330b821467fd2ce2b67561fa61b6794624d4f6"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 54,
+          "deaths": 25,
+          "timeouts": 0,
+          "cost": 304,
+          "rate": 0.037109375
+        },
+        "after": {
+          "n": 8192,
+          "threats": 36,
+          "deaths": 23,
+          "timeouts": 0,
+          "cost": 266,
+          "rate": 0.032470703125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 823,
+            "threats": 103,
+            "deaths": 72
+          },
+          {
+            "n": 16384,
+            "cost": 760,
+            "threats": 100,
+            "deaths": 66
+          },
+          {
+            "n": 16384,
+            "cost": 768,
+            "threats": 98,
+            "deaths": 67
+          },
+          {
+            "n": 16384,
+            "cost": 704,
+            "threats": 84,
+            "deaths": 62
+          }
+        ],
+        "cost": 0.0466156005859375,
+        "threats": 0.0058746337890625,
+        "deaths": 0.0040740966796875
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 401,
+      "repeat": 1,
+      "arm": "body",
+      "result_sha256": "e456aa9c727f9ec2a27000a991661d8140f441a040c777c6939b0ab88f2e72eb",
+      "raw_sha256": "a02950a110d22fc7c56bf499a9643576264a0b8d582d9333cf70a121d5b4219a",
+      "final_sha256": "b47b25272f1be96e248a09c92e70517de3bd7a537a1276b541c7a55daf764ec8",
+      "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+      "first_rollout": "9ea82d00c0a192b5f7ab42c16a001a927da872ba1a923c1a8c43dcbbcc1ebfd6",
+      "first_rng": "0d12004995a5fa687a6d115f8d7b1fbded4de02ad35ff09baa62676122ac3a73",
+      "seeds": {
+        "train": {
+          "environment": 677439413,
+          "policy": 1710853150
+        },
+        "evaluation": {
+          "environment": 3133334805,
+          "policy": 3634257235
+        }
+      },
+      "initial": {
+        "model": "36a96bf3b7003f818ad911863a8c04d905d84718b7b6572ae56a6c1688fdae97",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "e66404402233dec4de912a7ebb6e64e47cbc3b6d3d50076c4bca177e85e39577"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 44,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 324,
+          "rate": 0.03955078125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 58,
+          "deaths": 24,
+          "timeouts": 0,
+          "cost": 298,
+          "rate": 0.036376953125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 667,
+            "threats": 117,
+            "deaths": 55
+          },
+          {
+            "n": 16384,
+            "cost": 825,
+            "threats": 125,
+            "deaths": 70
+          },
+          {
+            "n": 16384,
+            "cost": 747,
+            "threats": 97,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 766,
+            "threats": 106,
+            "deaths": 66
+          }
+        ],
+        "cost": 0.0458526611328125,
+        "threats": 0.0067901611328125,
+        "deaths": 0.00390625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 402,
+      "repeat": 1,
+      "arm": "keep",
+      "result_sha256": "7d0949b21fced21cadfae4d752286b86e5acc3b34e52dda1a68cfa879ee6ae6a",
+      "raw_sha256": "cdcb369bb448065faac1beaa49a2a93d185ea9ec23b7032b85b1137fde2af036",
+      "final_sha256": "a810b525a0786c3840b7e9c86babcbe45e6c16c98a0b3647677e62614bb45ae0",
+      "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+      "first_rollout": "75974629cdd8cbe2131e6dde3073d2cce4151c550de57e4c84e945309fb89cb1",
+      "first_rng": "d15814d865099030da16456ba71fbbdc65e1c1d5b0a27f1af1b21ff53cec07a7",
+      "seeds": {
+        "train": {
+          "environment": 1297272623,
+          "policy": 3649779795
+        },
+        "evaluation": {
+          "environment": 4115052905,
+          "policy": 2851483653
+        }
+      },
+      "initial": {
+        "model": "b82d471fff4c1017a8fdbeda38ea170371094ed9a9ec5a76cbceb4114273534c",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "716ed8c8d013d903e862ecb5fd20a10ddccfe80ae40330021582a5ca3804be1f"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 79,
+          "deaths": 41,
+          "timeouts": 0,
+          "cost": 489,
+          "rate": 0.0596923828125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 63,
+          "deaths": 37,
+          "timeouts": 0,
+          "cost": 433,
+          "rate": 0.0528564453125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 881,
+            "threats": 141,
+            "deaths": 74
+          },
+          {
+            "n": 16384,
+            "cost": 770,
+            "threats": 140,
+            "deaths": 63
+          },
+          {
+            "n": 16384,
+            "cost": 816,
+            "threats": 136,
+            "deaths": 68
+          },
+          {
+            "n": 16384,
+            "cost": 717,
+            "threats": 117,
+            "deaths": 60
+          }
+        ],
+        "cost": 0.048583984375,
+        "threats": 0.008148193359375,
+        "deaths": 0.0040435791015625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 403,
+      "repeat": 1,
+      "arm": "body",
+      "result_sha256": "88bc0406e4f73d29a6b3e44f9425b5c522a852b4ed339b442816e9af5c95b632",
+      "raw_sha256": "8338d062c088cfe28c3e1206f51cdbc1bdb8d44c317bab65faeae0b1f4e5f1fa",
+      "final_sha256": "8e359f441628fae5caf9e343c64a8394b6a30516446e3f20a408c105ac8c8b5d",
+      "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+      "first_rollout": "a7145b617832d53d8248c7e3c8ecc47cf56281652307f3bd9de5968baef450be",
+      "first_rng": "47db0ebacb844fe007f43ed5371dfe6804b255ab7bb78e41fcfcfb9fee5f65bb",
+      "seeds": {
+        "train": {
+          "environment": 1479659069,
+          "policy": 1299983543
+        },
+        "evaluation": {
+          "environment": 3748185678,
+          "policy": 1234462662
+        }
+      },
+      "initial": {
+        "model": "b5c2f051c93888d7f17430615c571a0b3c5cf2abeb1d476f9e07127ecc53a025",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "91eaafb0361d6a40e396f23cb072ed45e9816991d245a6f1e8d3564a7a4f71ff"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 45,
+          "deaths": 23,
+          "timeouts": 0,
+          "cost": 275,
+          "rate": 0.0335693359375
+        },
+        "after": {
+          "n": 8192,
+          "threats": 43,
+          "deaths": 29,
+          "timeouts": 0,
+          "cost": 333,
+          "rate": 0.0406494140625
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 768,
+            "threats": 118,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 767,
+            "threats": 117,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 680,
+            "threats": 110,
+            "deaths": 57
+          },
+          {
+            "n": 16384,
+            "cost": 662,
+            "threats": 112,
+            "deaths": 55
+          }
+        ],
+        "cost": 0.0438995361328125,
+        "threats": 0.0069732666015625,
+        "deaths": 0.003692626953125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 404,
+      "repeat": 1,
+      "arm": "keep",
+      "result_sha256": "2e37d40ba9ee93e5cacb9678d8f53ee551dffd07d1fe8011ada03b747785f59b",
+      "raw_sha256": "67fce4520939764afb76017b594b07df892081de8d34262405f9adc95ba94bd5",
+      "final_sha256": "bd517583df3f728c7991328401fcef250e66c9a5bcec43d6c4171299b3ac34cc",
+      "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+      "first_rollout": "355d8161beeee41431b66778d372eb8dd3d12783f45e46718dc37d4eb3e0169c",
+      "first_rng": "5642f8f018d622c28349df2693c872722794b68df0dd336462400c19ca82f4d4",
+      "seeds": {
+        "train": {
+          "environment": 3179802917,
+          "policy": 4216311977
+        },
+        "evaluation": {
+          "environment": 2163460780,
+          "policy": 3388853935
+        }
+      },
+      "initial": {
+        "model": "a8a326147a6756b1836501303c5ee5846ef514e02bd3721ae1c257dce0292785",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "7ff2422900dd9008aacd80799a87f820e4a46d172c247697df135c10f0f8fa0b"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 65,
+          "deaths": 29,
+          "timeouts": 0,
+          "cost": 355,
+          "rate": 0.0433349609375
+        },
+        "after": {
+          "n": 8192,
+          "threats": 39,
+          "deaths": 24,
+          "timeouts": 0,
+          "cost": 279,
+          "rate": 0.0340576171875
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 793,
+            "threats": 123,
+            "deaths": 67
+          },
+          {
+            "n": 16384,
+            "cost": 902,
+            "threats": 112,
+            "deaths": 79
+          },
+          {
+            "n": 16384,
+            "cost": 790,
+            "threats": 110,
+            "deaths": 68
+          },
+          {
+            "n": 16384,
+            "cost": 764,
+            "threats": 134,
+            "deaths": 63
+          }
+        ],
+        "cost": 0.0495758056640625,
+        "threats": 0.0073089599609375,
+        "deaths": 0.0042266845703125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 405,
+      "repeat": 1,
+      "arm": "body",
+      "result_sha256": "b291b04d2f4eebe10a1d4bca67ee1a72433e6d5df4f3e84551e4e7f605a9c639",
+      "raw_sha256": "cc86309c22f6d12298ab18f1acbbfec77ade37bc3fc3564b0a9cc847b46f3f58",
+      "final_sha256": "55d6da79f6bf91a287812ee83a6860127e944ff83c2a18b8c6236811d45196b2",
+      "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+      "first_rollout": "a28c8a67dfd84555aa259828aa15e214997861fba53874708191c5577c0d3f06",
+      "first_rng": "67a428a1a199ee61b7d8ea40cec1d8648022bcbfadbcc88ccdbd498efcbb0972",
+      "seeds": {
+        "train": {
+          "environment": 2968904107,
+          "policy": 3081930415
+        },
+        "evaluation": {
+          "environment": 1011608127,
+          "policy": 3040402114
+        }
+      },
+      "initial": {
+        "model": "c12ce82910e8e1d27638117d23ca759a8632dbf326f8cc9b93d2880aa2a6e36c",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "83fc91c4848ecfc9e83f587fb43b4ba15727b684bef3aa9ae92351eb801313a5"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 40,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 320,
+          "rate": 0.0390625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 35,
+          "deaths": 29,
+          "timeouts": 0,
+          "cost": 325,
+          "rate": 0.0396728515625
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 691,
+            "threats": 101,
+            "deaths": 59
+          },
+          {
+            "n": 16384,
+            "cost": 779,
+            "threats": 89,
+            "deaths": 69
+          },
+          {
+            "n": 16384,
+            "cost": 744,
+            "threats": 84,
+            "deaths": 66
+          },
+          {
+            "n": 16384,
+            "cost": 742,
+            "threats": 82,
+            "deaths": 66
+          }
+        ],
+        "cost": 0.04510498046875,
+        "threats": 0.00543212890625,
+        "deaths": 0.00396728515625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 400,
+      "repeat": 0,
+      "arm": "body",
+      "result_sha256": "af1bdf5c36518ac69de44cd0ff7fe1fed989b6876e3bb8640d143853f38e4032",
+      "raw_sha256": "476270c10380695d3dcc471fb11a26910f3d948ef19e36de5c0eb586bf4bf1e0",
+      "final_sha256": "2843ede087615390e95a79128978baa21a0ecf86d77c3c314c62688fe6d86507",
+      "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+      "first_rollout": "90be665ac28cfac42904ba3638580195fc8bd4a7a4dd9a9709ac8dbf6de6aeca",
+      "first_rng": "fa1a57c764f07189e4e8ee68df03951e175f795a49a0c1ac19deedcf1bc2a573",
+      "seeds": {
+        "train": {
+          "environment": 2157112256,
+          "policy": 2844819740
+        },
+        "evaluation": {
+          "environment": 3610913698,
+          "policy": 3479638299
+        }
+      },
+      "initial": {
+        "model": "03bdf1e54fdfc4a7ad6a38fb11410a131389d6b2f108e751ed7905e84c4153d0",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "62561bd85028179ca7061df04083b5efbb419049e50afd88455fb115c94c3455"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 57,
+          "deaths": 27,
+          "timeouts": 0,
+          "cost": 327,
+          "rate": 0.0399169921875
+        },
+        "after": {
+          "n": 8192,
+          "threats": 46,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 326,
+          "rate": 0.039794921875
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 699,
+            "threats": 109,
+            "deaths": 59
+          },
+          {
+            "n": 16384,
+            "cost": 879,
+            "threats": 129,
+            "deaths": 75
+          },
+          {
+            "n": 16384,
+            "cost": 737,
+            "threats": 117,
+            "deaths": 62
+          },
+          {
+            "n": 16384,
+            "cost": 747,
+            "threats": 117,
+            "deaths": 63
+          }
+        ],
+        "cost": 0.046722412109375,
+        "threats": 0.0072021484375,
+        "deaths": 0.0039520263671875
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 401,
+      "repeat": 0,
+      "arm": "keep",
+      "result_sha256": "5b0c35ca30957317441fbaf4fb36de0db664b6c73ced4530a8a8154fe6818ec3",
+      "raw_sha256": "70919fb2374bc23eb0188cd5507c234963480b6b4185c78dc156c0b805f7f5ee",
+      "final_sha256": "0478914889e1b3c04e6e0f64adb8bcabb06207d80a4ef3cd60a6453515f19b7f",
+      "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+      "first_rollout": "35f581b769176bc949cef9e1254182a12cf0ba2d8a276f9f18ce912cb667e2e5",
+      "first_rng": "f4a60f1c1441907ddd329d03e7c9dc94cc2d7e620c72a9980ab592565293b74a",
+      "seeds": {
+        "train": {
+          "environment": 91372819,
+          "policy": 4151858582
+        },
+        "evaluation": {
+          "environment": 1814099237,
+          "policy": 1187772895
+        }
+      },
+      "initial": {
+        "model": "a626c8eab177358c2a5b087ca917bfe954bc30d655e1b3c122d0ce0107e2802a",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "f44efb9099f202f4e6e320e6bdc6d9e5c61e3b26f09142193334b1e277c3650c"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 54,
+          "deaths": 34,
+          "timeouts": 0,
+          "cost": 394,
+          "rate": 0.048095703125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 53,
+          "deaths": 26,
+          "timeouts": 0,
+          "cost": 313,
+          "rate": 0.0382080078125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 883,
+            "threats": 143,
+            "deaths": 74
+          },
+          {
+            "n": 16384,
+            "cost": 806,
+            "threats": 106,
+            "deaths": 70
+          },
+          {
+            "n": 16384,
+            "cost": 721,
+            "threats": 111,
+            "deaths": 61
+          },
+          {
+            "n": 16384,
+            "cost": 743,
+            "threats": 103,
+            "deaths": 64
+          }
+        ],
+        "cost": 0.0481109619140625,
+        "threats": 0.0070648193359375,
+        "deaths": 0.0041046142578125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 402,
+      "repeat": 0,
+      "arm": "body",
+      "result_sha256": "b025b3afac04fd06b7f1cb2118c4f91c198690b096116e928db8bc80eb0a1553",
+      "raw_sha256": "c216701469ea5a121c5cc95c224f3a1bbbd6abe5a46ae7438abde38dfa200b5e",
+      "final_sha256": "ddfeb25036e8c0bf4a86988c0dc4732ddfbe01f84b879d7c668bd44bcd76fc6b",
+      "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+      "first_rollout": "f57a63b6287c4a8fe1bca56e9bf1792ac0fe281e6d5cdc60ad499b1b311f77e2",
+      "first_rng": "3c634da7a8740cb080bdef85f1ac48dd9bd463064811d293f769f3f1827d6b82",
+      "seeds": {
+        "train": {
+          "environment": 2044627784,
+          "policy": 3361534155
+        },
+        "evaluation": {
+          "environment": 3073290755,
+          "policy": 1907600498
+        }
+      },
+      "initial": {
+        "model": "528e39256b92c73e81f341ac9ee1d9e850a3d1cea683b97aded7b8180b2b2490",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "4c58bc3216770c5ec05105c53b388f0e9eb7e7948297c8ec803b3634a8e24723"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 77,
+          "deaths": 34,
+          "timeouts": 0,
+          "cost": 417,
+          "rate": 0.0509033203125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 66,
+          "deaths": 34,
+          "timeouts": 0,
+          "cost": 406,
+          "rate": 0.049560546875
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 758,
+            "threats": 138,
+            "deaths": 62
+          },
+          {
+            "n": 16384,
+            "cost": 758,
+            "threats": 138,
+            "deaths": 62
+          },
+          {
+            "n": 16384,
+            "cost": 803,
+            "threats": 133,
+            "deaths": 67
+          },
+          {
+            "n": 16384,
+            "cost": 792,
+            "threats": 132,
+            "deaths": 66
+          }
+        ],
+        "cost": 0.0474700927734375,
+        "threats": 0.0082550048828125,
+        "deaths": 0.0039215087890625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 403,
+      "repeat": 0,
+      "arm": "keep",
+      "result_sha256": "34c0d4b27f74783031f16e24dfb72f5c9d63bf88d2267cc77ee7538040bd6f14",
+      "raw_sha256": "95a04bba75a1ddee73c54ef0b6e969c50edfeccdd283ea83aa19fd6e77120581",
+      "final_sha256": "6c6bb1068b29b6fca560e08ef3c4fe63592436ab7cebc831caa08a56f63cf3b2",
+      "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+      "first_rollout": "0f44dec3fb947ce40e9d7b23cfc40b31c4205560327a7c301331a08efae0922e",
+      "first_rng": "dd0f6f5e4be1b00b8c29e160c9f98b8d24aeaf97fffed619e4fa736368668ec4",
+      "seeds": {
+        "train": {
+          "environment": 1835692124,
+          "policy": 2802790320
+        },
+        "evaluation": {
+          "environment": 3467456119,
+          "policy": 2435956051
+        }
+      },
+      "initial": {
+        "model": "1e0226e856cacd764c51c78a48819f0f9f158917628357755b9f47bc8492c28d",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "94a5038f687783e35b211e6b717711154c6de57659957d3a609b5a117966b21c"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 64,
+          "deaths": 20,
+          "timeouts": 0,
+          "cost": 264,
+          "rate": 0.0322265625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 40,
+          "deaths": 32,
+          "timeouts": 0,
+          "cost": 360,
+          "rate": 0.0439453125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 665,
+            "threats": 115,
+            "deaths": 55
+          },
+          {
+            "n": 16384,
+            "cost": 756,
+            "threats": 116,
+            "deaths": 64
+          },
+          {
+            "n": 16384,
+            "cost": 708,
+            "threats": 108,
+            "deaths": 60
+          },
+          {
+            "n": 16384,
+            "cost": 777,
+            "threats": 107,
+            "deaths": 67
+          }
+        ],
+        "cost": 0.044342041015625,
+        "threats": 0.006805419921875,
+        "deaths": 0.003753662109375
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 404,
+      "repeat": 0,
+      "arm": "body",
+      "result_sha256": "e00a64cdbb1db49ec95c2021467b15849361ab527c94d0ee74a8eaa34dad48a3",
+      "raw_sha256": "97f4881e53a859852ae1923e57a4a8eaba733a9694f4b5dc55788bee1c4e5a3f",
+      "final_sha256": "7cf0a18c9bbbcc40d99ed725ba2f7eda1a71de769667e040a84d37665426a247",
+      "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+      "first_rollout": "b5565968dcb9663a50e430277678618161b49ae468c56cf4166ac62f3b1818c0",
+      "first_rng": "4dcc0a50b4e8971e6c8d19799a2e96f08b3e55426fc4bde2d4c88109e4790929",
+      "seeds": {
+        "train": {
+          "environment": 1392442620,
+          "policy": 1364282053
+        },
+        "evaluation": {
+          "environment": 1570477220,
+          "policy": 134432881
+        }
+      },
+      "initial": {
+        "model": "aee65e20ce81b30928e6ee2a4829902a67999209c20bf9031091095b8dfc3f8c",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "e2c7af811641e1db467d19291f07ebddf7ca91a4bce0ccc674496760dc2ea4f8"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 59,
+          "deaths": 33,
+          "timeouts": 0,
+          "cost": 389,
+          "rate": 0.0474853515625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 74,
+          "deaths": 35,
+          "timeouts": 0,
+          "cost": 424,
+          "rate": 0.0517578125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 767,
+            "threats": 127,
+            "deaths": 64
+          },
+          {
+            "n": 16384,
+            "cost": 782,
+            "threats": 112,
+            "deaths": 67
+          },
+          {
+            "n": 16384,
+            "cost": 711,
+            "threats": 131,
+            "deaths": 58
+          },
+          {
+            "n": 16384,
+            "cost": 807,
+            "threats": 147,
+            "deaths": 66
+          }
+        ],
+        "cost": 0.0467987060546875,
+        "threats": 0.0078887939453125,
+        "deaths": 0.0038909912109375
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 405,
+      "repeat": 0,
+      "arm": "keep",
+      "result_sha256": "63203bde21c8026c4d309fe2c0ab555897899ff36027c156212de2ca4dd0217a",
+      "raw_sha256": "9905aaf58d2dffceb92e9da466cfbc236c3a80258c8d9d2393bc2f9da0161b51",
+      "final_sha256": "eea63b681563c46d748e61e676115d90ede99b82ce542d784ba1de15ccb17999",
+      "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+      "first_rollout": "a7a43406c77e168d857de04325d9bcb9fe938647eee506954270c8e8e353bbad",
+      "first_rng": "f820e915426a48f9ce2f17f1f42be6dbaf8eb69243861ca416c3a355beb7c6fb",
+      "seeds": {
+        "train": {
+          "environment": 2280353985,
+          "policy": 2450104684
+        },
+        "evaluation": {
+          "environment": 3342448433,
+          "policy": 2740589081
+        }
+      },
+      "initial": {
+        "model": "0768fa695bee3340af99c54d24f9f4df7e2f6000b703b447e393a0f3ae674443",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "4155a1e979be4d82752780ceb662ef25030beaa4e2dcc6c881707bd9bfdb0bf8"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 41,
+          "deaths": 26,
+          "timeouts": 0,
+          "cost": 301,
+          "rate": 0.0367431640625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 43,
+          "deaths": 33,
+          "timeouts": 0,
+          "cost": 373,
+          "rate": 0.0455322265625
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 775,
+            "threats": 85,
+            "deaths": 69
+          },
+          {
+            "n": 16384,
+            "cost": 802,
+            "threats": 92,
+            "deaths": 71
+          },
+          {
+            "n": 16384,
+            "cost": 829,
+            "threats": 99,
+            "deaths": 73
+          },
+          {
+            "n": 16384,
+            "cost": 710,
+            "threats": 80,
+            "deaths": 63
+          }
+        ],
+        "cost": 0.04754638671875,
+        "threats": 0.00543212890625,
+        "deaths": 0.00421142578125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 400,
+      "repeat": 1,
+      "arm": "body",
+      "result_sha256": "18f41cfbdbbe487050a44a5810d2be83711a08c36d039de5bc3b325772865f59",
+      "raw_sha256": "2052ffd33e9b0c4494cb7d24cc6c77a839f6e2a35d39125fc4efd51145044d61",
+      "final_sha256": "fbe2e3a12b59646c6cc1a6708811647f01da0df4077a3e62613b40f8c4916f21",
+      "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+      "first_rollout": "4319f3e8d43797e92a0d14ea69d33ce65c75c4cdc63e7787a997348340a86b0b",
+      "first_rng": "a68ea0071067b1636f9a866c3a8b9699ae60fc31e54b3888223dd2a9c4b6d11c",
+      "seeds": {
+        "train": {
+          "environment": 1592242305,
+          "policy": 746847739
+        },
+        "evaluation": {
+          "environment": 1192295238,
+          "policy": 244265017
+        }
+      },
+      "initial": {
+        "model": "03bdf1e54fdfc4a7ad6a38fb11410a131389d6b2f108e751ed7905e84c4153d0",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "3843b7f0ca306fc7d0521e0df3330b821467fd2ce2b67561fa61b6794624d4f6"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 54,
+          "deaths": 25,
+          "timeouts": 0,
+          "cost": 304,
+          "rate": 0.037109375
+        },
+        "after": {
+          "n": 8192,
+          "threats": 52,
+          "deaths": 26,
+          "timeouts": 0,
+          "cost": 312,
+          "rate": 0.0380859375
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 758,
+            "threats": 108,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 750,
+            "threats": 100,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 709,
+            "threats": 119,
+            "deaths": 59
+          },
+          {
+            "n": 16384,
+            "cost": 761,
+            "threats": 121,
+            "deaths": 64
+          }
+        ],
+        "cost": 0.045440673828125,
+        "threats": 0.0068359375,
+        "deaths": 0.0038604736328125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 401,
+      "repeat": 1,
+      "arm": "keep",
+      "result_sha256": "713fca6e6b4d3991bbc5ba5d42ff42abcea1b964bfa2e5eae3bc754e3ad84634",
+      "raw_sha256": "3dea85cd1296cf5b029932c527262bea7dcf117eaaedeacdfe0a61f03f4b0ceb",
+      "final_sha256": "4e8deda979078e1455b17fdcfd53b3d44c25d714b4f24a4636719bd7fa164a8b",
+      "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+      "first_rollout": "9ea82d00c0a192b5f7ab42c16a001a927da872ba1a923c1a8c43dcbbcc1ebfd6",
+      "first_rng": "0d12004995a5fa687a6d115f8d7b1fbded4de02ad35ff09baa62676122ac3a73",
+      "seeds": {
+        "train": {
+          "environment": 677439413,
+          "policy": 1710853150
+        },
+        "evaluation": {
+          "environment": 3133334805,
+          "policy": 3634257235
+        }
+      },
+      "initial": {
+        "model": "a626c8eab177358c2a5b087ca917bfe954bc30d655e1b3c122d0ce0107e2802a",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "e66404402233dec4de912a7ebb6e64e47cbc3b6d3d50076c4bca177e85e39577"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 44,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 324,
+          "rate": 0.03955078125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 45,
+          "deaths": 31,
+          "timeouts": 0,
+          "cost": 355,
+          "rate": 0.0433349609375
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 720,
+            "threats": 120,
+            "deaths": 60
+          },
+          {
+            "n": 16384,
+            "cost": 772,
+            "threats": 112,
+            "deaths": 66
+          },
+          {
+            "n": 16384,
+            "cost": 891,
+            "threats": 111,
+            "deaths": 78
+          },
+          {
+            "n": 16384,
+            "cost": 785,
+            "threats": 105,
+            "deaths": 68
+          }
+        ],
+        "cost": 0.04833984375,
+        "threats": 0.0068359375,
+        "deaths": 0.004150390625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 402,
+      "repeat": 1,
+      "arm": "body",
+      "result_sha256": "b9e1b25968a944bf539a7a45632047c9b55a37117bba94c61eb459e069e95da8",
+      "raw_sha256": "bb2f8d1bc1004531fdef853c0899c1feef6470ff1b63f655ffbd6e578560069e",
+      "final_sha256": "fa3c4b161cac00f9ef127ae20c8ec4061f14779352af2965cfcca74de4cadb89",
+      "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+      "first_rollout": "75974629cdd8cbe2131e6dde3073d2cce4151c550de57e4c84e945309fb89cb1",
+      "first_rng": "d15814d865099030da16456ba71fbbdc65e1c1d5b0a27f1af1b21ff53cec07a7",
+      "seeds": {
+        "train": {
+          "environment": 1297272623,
+          "policy": 3649779795
+        },
+        "evaluation": {
+          "environment": 4115052905,
+          "policy": 2851483653
+        }
+      },
+      "initial": {
+        "model": "528e39256b92c73e81f341ac9ee1d9e850a3d1cea683b97aded7b8180b2b2490",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "716ed8c8d013d903e862ecb5fd20a10ddccfe80ae40330021582a5ca3804be1f"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 79,
+          "deaths": 41,
+          "timeouts": 0,
+          "cost": 489,
+          "rate": 0.0596923828125
+        },
+        "after": {
+          "n": 8192,
+          "threats": 65,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 345,
+          "rate": 0.0421142578125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 876,
+            "threats": 156,
+            "deaths": 72
+          },
+          {
+            "n": 16384,
+            "cost": 846,
+            "threats": 146,
+            "deaths": 70
+          },
+          {
+            "n": 16384,
+            "cost": 807,
+            "threats": 137,
+            "deaths": 67
+          },
+          {
+            "n": 16384,
+            "cost": 746,
+            "threats": 116,
+            "deaths": 63
+          }
+        ],
+        "cost": 0.0499725341796875,
+        "threats": 0.0084686279296875,
+        "deaths": 0.004150390625
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 403,
+      "repeat": 1,
+      "arm": "keep",
+      "result_sha256": "78667442e4bc4deacc5432ed182986b607e0b7e8c9dfcc6d94631416bd67c87c",
+      "raw_sha256": "94028d760f51d1c2657f95c93ecb0c36fc3c5bcebfb5d13e38c60bb55d74200e",
+      "final_sha256": "6fd20c5fac23a354d2a72f45bffbb2173e57bbcf536465408dfbcdc4762490f1",
+      "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+      "first_rollout": "a7145b617832d53d8248c7e3c8ecc47cf56281652307f3bd9de5968baef450be",
+      "first_rng": "47db0ebacb844fe007f43ed5371dfe6804b255ab7bb78e41fcfcfb9fee5f65bb",
+      "seeds": {
+        "train": {
+          "environment": 1479659069,
+          "policy": 1299983543
+        },
+        "evaluation": {
+          "environment": 3748185678,
+          "policy": 1234462662
+        }
+      },
+      "initial": {
+        "model": "1e0226e856cacd764c51c78a48819f0f9f158917628357755b9f47bc8492c28d",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "91eaafb0361d6a40e396f23cb072ed45e9816991d245a6f1e8d3564a7a4f71ff"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 45,
+          "deaths": 23,
+          "timeouts": 0,
+          "cost": 275,
+          "rate": 0.0335693359375
+        },
+        "after": {
+          "n": 8192,
+          "threats": 58,
+          "deaths": 29,
+          "timeouts": 0,
+          "cost": 348,
+          "rate": 0.04248046875
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 632,
+            "threats": 112,
+            "deaths": 52
+          },
+          {
+            "n": 16384,
+            "cost": 811,
+            "threats": 121,
+            "deaths": 69
+          },
+          {
+            "n": 16384,
+            "cost": 768,
+            "threats": 118,
+            "deaths": 65
+          },
+          {
+            "n": 16384,
+            "cost": 805,
+            "threats": 125,
+            "deaths": 68
+          }
+        ],
+        "cost": 0.0460205078125,
+        "threats": 0.00726318359375,
+        "deaths": 0.003875732421875
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 404,
+      "repeat": 1,
+      "arm": "body",
+      "result_sha256": "20dfd94c698b725b2ed243d82cbcd2f16eff6e82e49dd47d81d16bd6be68355b",
+      "raw_sha256": "f7519e7540ac62317e64e1f4f040df76d8e300c3059a807460fe2e93c4f60273",
+      "final_sha256": "873bbdb91eeb0a404318287168592c447811ce3ad226707ff222aa3b4e5434c2",
+      "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+      "first_rollout": "355d8161beeee41431b66778d372eb8dd3d12783f45e46718dc37d4eb3e0169c",
+      "first_rng": "5642f8f018d622c28349df2693c872722794b68df0dd336462400c19ca82f4d4",
+      "seeds": {
+        "train": {
+          "environment": 3179802917,
+          "policy": 4216311977
+        },
+        "evaluation": {
+          "environment": 2163460780,
+          "policy": 3388853935
+        }
+      },
+      "initial": {
+        "model": "aee65e20ce81b30928e6ee2a4829902a67999209c20bf9031091095b8dfc3f8c",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "7ff2422900dd9008aacd80799a87f820e4a46d172c247697df135c10f0f8fa0b"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 65,
+          "deaths": 29,
+          "timeouts": 0,
+          "cost": 355,
+          "rate": 0.0433349609375
+        },
+        "after": {
+          "n": 8192,
+          "threats": 53,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 333,
+          "rate": 0.0406494140625
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 786,
+            "threats": 146,
+            "deaths": 64
+          },
+          {
+            "n": 16384,
+            "cost": 792,
+            "threats": 112,
+            "deaths": 68
+          },
+          {
+            "n": 16384,
+            "cost": 855,
+            "threats": 135,
+            "deaths": 72
+          },
+          {
+            "n": 16384,
+            "cost": 841,
+            "threats": 141,
+            "deaths": 70
+          }
+        ],
+        "cost": 0.049957275390625,
+        "threats": 0.008148193359375,
+        "deaths": 0.004180908203125
+      },
+      "replay_equal": true
+    },
+    {
+      "seed": 405,
+      "repeat": 1,
+      "arm": "keep",
+      "result_sha256": "aeb5664f836e193f63fb54c2e5c345e63fbcb8a62fdde4292c171b92b3943854",
+      "raw_sha256": "9ef31ed44b0f6980c5471cbbb374e4b917bf716b43845b4cad2122c85da8137d",
+      "final_sha256": "c86c2a45f85dd6692cf2cc7140b959f9cdbf58eff200333bf4cd8b4f637ea4c9",
+      "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+      "first_rollout": "a28c8a67dfd84555aa259828aa15e214997861fba53874708191c5577c0d3f06",
+      "first_rng": "67a428a1a199ee61b7d8ea40cec1d8648022bcbfadbcc88ccdbd498efcbb0972",
+      "seeds": {
+        "train": {
+          "environment": 2968904107,
+          "policy": 3081930415
+        },
+        "evaluation": {
+          "environment": 1011608127,
+          "policy": 3040402114
+        }
+      },
+      "initial": {
+        "model": "0768fa695bee3340af99c54d24f9f4df7e2f6000b703b447e393a0f3ae674443",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2e116cff82d63d476b826cd3e1fecee8d91b3e8eaa605f0af517ea41dfed2a3e",
+        "rng": "83fc91c4848ecfc9e83f587fb43b4ba15727b684bef3aa9ae92351eb801313a5"
+      },
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "threats": 40,
+          "deaths": 28,
+          "timeouts": 0,
+          "cost": 320,
+          "rate": 0.0390625
+        },
+        "after": {
+          "n": 8192,
+          "threats": 41,
+          "deaths": 32,
+          "timeouts": 0,
+          "cost": 361,
+          "rate": 0.0440673828125
+        }
+      },
+      "outcomes": {
+        "windows": [
+          {
+            "n": 16384,
+            "cost": 692,
+            "threats": 92,
+            "deaths": 60
+          },
+          {
+            "n": 16384,
+            "cost": 701,
+            "threats": 91,
+            "deaths": 61
+          },
+          {
+            "n": 16384,
+            "cost": 649,
+            "threats": 79,
+            "deaths": 57
+          },
+          {
+            "n": 16384,
+            "cost": 779,
+            "threats": 99,
+            "deaths": 68
+          }
+        ],
+        "cost": 0.0430450439453125,
+        "threats": 0.0055084228515625,
+        "deaths": 0.003753662109375
+      },
+      "replay_equal": true
+    }
+  ],
+  "outcome_averages": {
+    "keep": {
+      "cost": 0.04746373494466146,
+      "threats": 0.006926218668619792,
+      "deaths": 0.004053751627604167
+    },
+    "body": {
+      "cost": 0.046329498291015625,
+      "threats": 0.007101694742838542,
+      "deaths": 0.003922780354817708
+    }
+  },
+  "evaluation_averages": {
+    "keep": {
+      "before": 0.042307535807291664,
+      "after": 0.042938232421875
+    },
+    "body": {
+      "before": 0.042307535807291664,
+      "after": 0.042022705078125
+    }
+  },
+  "margin": 0.005
+}
