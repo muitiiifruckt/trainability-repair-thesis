@@ -1,0 +1,20 @@
+{
+  "files": {
+    "calibration.json": "499453eab6202af43a71712116e00e454f4e8b8aafff561b7d7256fa6be50f14",
+    "oracle.json": "7b6dc1a546c33dcc47ae4d051fbed158c8eb6c684ed0153a270ed18dd2efaa2b",
+    "dependency_manifest.json": "3d4f66e738643aec89c01bb4b718b9ca55938ad7a6291beec0d6e378c1bc51a7",
+    "summary.json": "958fb4b70b333bbd9d0cdff7278024cea98af292058162c98b85f4723b546d60"
+  },
+  "git_lf_files": {
+    "calibration.json": "edd0216617316011c9bd57b33ba022ff525e962e4a05b9019297e0f841db482f",
+    "oracle.json": "852257944b6b47fd654ff606ce5590abdbf8a81a67c2c471d86dc351a89b37a6",
+    "dependency_manifest.json": "c647849680ab92e5c9312abfbf99bbc98c5f59f1eac7310d25d75bc14f583cba",
+    "summary.json": "d071c7eacfbb66e4894e907f4b742d813480274e779c341f13b1bf133f5a8a80"
+  },
+  "run_root": "runs/causal-trainability/sprint07_invaders_safety_v1",
+  "raw_summary_sha256": "aa1874724e4b42daf92ea3289eb6c6ebeba9ba7f9119b96e6324b3fc868b9b8d",
+  "support_sha256": "50caa8fcb456fcf484b05c5b140c1386d7f725a2db2f97dc46215aca4df5499a",
+  "common_outcome_checks": 60,
+  "recomputed_endpoints": 48,
+  "recomputed_starts": 24
+}

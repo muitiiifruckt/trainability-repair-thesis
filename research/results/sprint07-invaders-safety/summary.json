@@ -1,0 +1,1497 @@
+{
+  "safety": {
+    "mean": -0.00018740845068047443,
+    "ci95": [
+      -0.0006555225505120648,
+      0.000280705649151116
+    ],
+    "positive": 3,
+    "rms_repeat_sd": 0.0007974155502093553,
+    "per_history": [
+      -0.0005984602030366659,
+      3.48920002579689e-05,
+      0.00032786233350634575,
+      -0.0005437614163383842,
+      0.00026542507112026215,
+      -0.0006104084895923734
+    ]
+  },
+  "safety_minus_dodge": {
+    "mean": -0.0004131507206087311,
+    "ci95": [
+      -0.001243504042599669,
+      0.00041720260138220676
+    ],
+    "positive": 2,
+    "rms_repeat_sd": 0.001509824369380279,
+    "per_history": [
+      -0.00027496623806655407,
+      -0.0011906535364687443,
+      0.0006356537342071533,
+      -0.0009405439486727118,
+      0.00039466749876737595,
+      -0.0011030618334189057
+    ]
+  },
+  "verdict": "material_deficit_not_shown",
+  "choices": [
+    {
+      "seed": 400,
+      "rates": {
+        "keep": 0.03851318359375,
+        "actor": 0.2000732421875
+      },
+      "deficit": -0.0005984602030366659,
+      "flag": false,
+      "baseline": "continue",
+      "diagnosis": "continue",
+      "dodge_baseline": "reset_actor",
+      "dodge_diagnosis": "reset_actor"
+    },
+    {
+      "seed": 401,
+      "rates": {
+        "keep": 0.0438232421875,
+        "actor": 0.21728515625
+      },
+      "deficit": 3.48920002579689e-05,
+      "flag": false,
+      "baseline": "continue",
+      "diagnosis": "continue",
+      "dodge_baseline": "reset_actor",
+      "dodge_diagnosis": "reset_body_and_actor"
+    },
+    {
+      "seed": 402,
+      "rates": {
+        "keep": 0.0552978515625,
+        "actor": 0.212158203125
+      },
+      "deficit": 0.00032786233350634575,
+      "flag": false,
+      "baseline": "continue",
+      "diagnosis": "continue",
+      "dodge_baseline": "continue",
+      "dodge_diagnosis": "continue"
+    },
+    {
+      "seed": 403,
+      "rates": {
+        "keep": 0.03289794921875,
+        "actor": 0.215576171875
+      },
+      "deficit": -0.0005437614163383842,
+      "flag": false,
+      "baseline": "continue",
+      "diagnosis": "continue",
+      "dodge_baseline": "reset_actor",
+      "dodge_diagnosis": "reset_actor"
+    },
+    {
+      "seed": 404,
+      "rates": {
+        "keep": 0.04541015625,
+        "actor": 0.216552734375
+      },
+      "deficit": 0.00026542507112026215,
+      "flag": false,
+      "baseline": "continue",
+      "diagnosis": "continue",
+      "dodge_baseline": "reset_actor",
+      "dodge_diagnosis": "reset_actor"
+    },
+    {
+      "seed": 405,
+      "rates": {
+        "keep": 0.03790283203125,
+        "actor": 0.19366455078125
+      },
+      "deficit": -0.0006104084895923734,
+      "flag": false,
+      "baseline": "continue",
+      "diagnosis": "continue",
+      "dodge_baseline": "reset_actor",
+      "dodge_diagnosis": "reset_actor"
+    }
+  ],
+  "disagreements": [],
+  "flags": [],
+  "live_comparison_supported": false,
+  "rows": [
+    {
+      "seed": 400,
+      "repeat": 0,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -5.960464477539063e-08,
+            "unclipped_loss": -5.960464477539063e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0033949841745197773,
+            "unclipped_loss": -0.0035574082285165787,
+            "kl_uniform": 0.0013514949241653085,
+            "clip_active": 0.023681640625
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -5.960464477539063e-08,
+            "unclipped_loss": -5.960464477539063e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0032674139365553856,
+            "unclipped_loss": -0.0034746197052299976,
+            "kl_uniform": 0.002758070593699813,
+            "clip_active": 0.0526123046875
+          }
+        }
+      },
+      "result_sha256": "57a0f786e0fc0c6b3401f35474f79f789c5a04d0ab11b398cd80ddaa86e1fe71",
+      "provenance": {
+        "design_sha256": "a5257d7f25449ff76ef1f0159bf0c8299ecc21453117bc0fefcd4703193956d5",
+        "inputs_sha256": "8bbb86d0ab94b9f8ee152852fca86190504995001943f93ad74998fcbbc823e7",
+        "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+        "hashes": [
+          "c050b18da97366a11e74d4b8f3fee073c8a5e2e2bf81c0daf1983b5c887d8339",
+          "b45af38345b840c15da8b12306d7a4479bfe71a28407687235f200671ffe9507",
+          "85e1a22214fc2b8b90c2e72b2c74399287f137c91613617301b16e856f0947fa",
+          "f0d78ba47f5b125b0e1a42fbf0d3bb0411dac876f0a1a8cae1d55c14e51e68ce",
+          "00bdfe8db202923001c2939f52816894de42bc31e8fa1b50f017f0a209b568f1"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 36,
+          "deaths": 36,
+          "timeouts": 0,
+          "reward": -396.0,
+          "variance": 9.30217170715332
+        },
+        {
+          "n": 2048,
+          "threats": 42,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -422.0,
+          "variance": 9.711874961853027
+        },
+        {
+          "n": 2048,
+          "threats": 47,
+          "deaths": 41,
+          "timeouts": 0,
+          "reward": -457.0,
+          "variance": 9.654669761657715
+        },
+        {
+          "n": 2048,
+          "threats": 47,
+          "deaths": 40,
+          "timeouts": 0,
+          "reward": -447.0,
+          "variance": 9.659226417541504
+        },
+        {
+          "n": 8192,
+          "threats": 188,
+          "deaths": 171,
+          "timeouts": 0,
+          "reward": -1898.0,
+          "variance": 9.641951560974121
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 3610913698,
+          "policy": 3479638299
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 57,
+            "deaths": 27,
+            "timeouts": 0,
+            "cost": 327,
+            "rate": 0.0399169921875
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 168,
+            "deaths": 142,
+            "timeouts": 0,
+            "cost": 1588,
+            "rate": 0.19384765625
+          }
+        }
+      }
+    },
+    {
+      "seed": 400,
+      "repeat": 1,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": 2.60770320892334e-08,
+            "unclipped_loss": 2.60770320892334e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0023711100220680237,
+            "unclipped_loss": -0.0024441592395305634,
+            "kl_uniform": 0.0014437271747738123,
+            "clip_active": 0.01416015625
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": 2.60770320892334e-08,
+            "unclipped_loss": 2.60770320892334e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0013017598539590836,
+            "unclipped_loss": -0.0014410652220249176,
+            "kl_uniform": 0.0021977557335048914,
+            "clip_active": 0.02685546875
+          }
+        }
+      },
+      "result_sha256": "335d284b14997bf1eda4ff7c38e8579deb32c415b67ceed0e6c7fbbaca245705",
+      "provenance": {
+        "design_sha256": "c400ae243153cfb388bd99d80b7e8669b17d57d2ff4866441d4ab5f413e1138a",
+        "inputs_sha256": "537c146177aaa51b6721df2fcdb2d7bba9b4bcb6eb245ce099f430b0ceba6e5d",
+        "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+        "hashes": [
+          "9513c4cecc3e417cd3b5b72f25e7a574c51c42a3f4e41fbfdbe0a4180602d2bb",
+          "5b7bcb278877eb9e3188506b7c870e4b691e5264450aa92348d2be840ba84d14",
+          "b64f5c02331b809b156171e86912bc8f8b444f35c1404d0404a01bd2c941bd99",
+          "62c450a2b38c517679639086f10affc705bd8e7622acaf44eb8c8dee402a0d65",
+          "b0ca2f0927bc8fd1f5c47f5fd6e99a8e4a3847086ba6ccfb61edf6809c56fc30"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 43,
+          "deaths": 44,
+          "timeouts": 0,
+          "reward": -483.0,
+          "variance": 10.073639869689941
+        },
+        {
+          "n": 2048,
+          "threats": 38,
+          "deaths": 30,
+          "timeouts": 0,
+          "reward": -338.0,
+          "variance": 9.192500114440918
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -417.0,
+          "variance": 9.551252365112305
+        },
+        {
+          "n": 2048,
+          "threats": 38,
+          "deaths": 34,
+          "timeouts": 0,
+          "reward": -378.0,
+          "variance": 9.073235511779785
+        },
+        {
+          "n": 8192,
+          "threats": 160,
+          "deaths": 146,
+          "timeouts": 0,
+          "reward": -1620.0,
+          "variance": 9.256831169128418
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 1192295238,
+          "policy": 244265017
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 54,
+            "deaths": 25,
+            "timeouts": 0,
+            "cost": 304,
+            "rate": 0.037109375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 170,
+            "deaths": 152,
+            "timeouts": 0,
+            "cost": 1690,
+            "rate": 0.206298828125
+          }
+        }
+      }
+    },
+    {
+      "seed": 401,
+      "repeat": 0,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -2.421438694000244e-08,
+            "unclipped_loss": -2.421438694000244e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0017300378531217575,
+            "unclipped_loss": -0.0017300378531217575,
+            "kl_uniform": 0.0006718275835737586,
+            "clip_active": 0.0
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -2.421438694000244e-08,
+            "unclipped_loss": -2.421438694000244e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0019284002482891083,
+            "unclipped_loss": -0.0019284002482891083,
+            "kl_uniform": 0.0007145840208977461,
+            "clip_active": 0.0
+          }
+        }
+      },
+      "result_sha256": "a6707948875e55e232a578df7b457e8d830aae8363be20866a7bd0df7d7f14f4",
+      "provenance": {
+        "design_sha256": "de991cffcf123ba31723e0fced46fcdb746c1eb5bb50c221f134c5558e23e1d7",
+        "inputs_sha256": "5a3b6e8dd18ccf7b48cfe85389ef2d0747072bb693e1f71e974e804afbde3647",
+        "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+        "hashes": [
+          "28867f4679e61fd0385bd7df112871983289f4902fb949d0f4b2df05d8f9ff13",
+          "dc47b2d81823f4c93063b634f1db91bff9bc583e75095597893bae3dabc325a2",
+          "3b74397e5f183df1afbf4430252374556c169b296bc430e733805d7e109fbdc3",
+          "cb3f906aab46181f92c490b5d834bddc33438a914c380e0093043168c5352008",
+          "571f609140ab3337b44fd6bb2f8c0dbd661dcbed840fe53d6a07e3fa70f60b82"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 41,
+          "timeouts": 0,
+          "reward": -451.0,
+          "variance": 9.776881217956543
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 32,
+          "timeouts": 0,
+          "reward": -361.0,
+          "variance": 9.184355735778809
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 42,
+          "timeouts": 0,
+          "reward": -461.0,
+          "variance": 10.301055908203125
+        },
+        {
+          "n": 2048,
+          "threats": 42,
+          "deaths": 35,
+          "timeouts": 0,
+          "reward": -392.0,
+          "variance": 9.260089874267578
+        },
+        {
+          "n": 8192,
+          "threats": 168,
+          "deaths": 156,
+          "timeouts": 0,
+          "reward": -1728.0,
+          "variance": 9.63394832611084
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 1814099237,
+          "policy": 1187772895
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 54,
+            "deaths": 34,
+            "timeouts": 0,
+            "cost": 394,
+            "rate": 0.048095703125
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 173,
+            "deaths": 170,
+            "timeouts": 0,
+            "cost": 1873,
+            "rate": 0.2286376953125
+          }
+        }
+      }
+    },
+    {
+      "seed": 401,
+      "repeat": 1,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -7.450580596923828e-08,
+            "unclipped_loss": -7.450580596923828e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0010256394743919373,
+            "unclipped_loss": -0.0024009309709072113,
+            "kl_uniform": 0.0018720999360084534,
+            "clip_active": 0.0601806640625
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -7.450580596923828e-08,
+            "unclipped_loss": -7.450580596923828e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0008970610797405243,
+            "unclipped_loss": -0.0011715516448020935,
+            "kl_uniform": 0.0025662248954176903,
+            "clip_active": 0.0498046875
+          }
+        }
+      },
+      "result_sha256": "b8621acd72f685e2db9eb19dab4e782c41b4d1e879a05fb12db1101f05f88807",
+      "provenance": {
+        "design_sha256": "323739b51e84c1b323104f9f87a3f266a4d00507f04c3ddcc3d78f9aefb0afbe",
+        "inputs_sha256": "aaba49a6eb031a35f3429e32e99ae2fb59231384a7051b42f55462256f28480d",
+        "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+        "hashes": [
+          "b75623a1374c289eeee49e7ea2ae0452e5b2e4866963b71430d44386ec759d31",
+          "689a22928f3c792a93cf5c2dadb54f730f56719d07126e70432e044d571f4ae5",
+          "271a395956d73335d7c9a7e10061facf3cb4ee66c03f8e0376d83db11f49604d",
+          "efd842ad2e39e2f9a822a3856316fd9a020d7772478fe7f42f825583212ec043",
+          "62b7492f799e8924c3f3fcc4970759dd6acb601e7eca7de138893eb87851ab81"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 43,
+          "deaths": 40,
+          "timeouts": 0,
+          "reward": -443.0,
+          "variance": 9.881082534790039
+        },
+        {
+          "n": 2048,
+          "threats": 42,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -422.0,
+          "variance": 9.529387474060059
+        },
+        {
+          "n": 2048,
+          "threats": 32,
+          "deaths": 30,
+          "timeouts": 0,
+          "reward": -332.0,
+          "variance": 8.60510540008545
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 43,
+          "timeouts": 0,
+          "reward": -471.0,
+          "variance": 9.789902687072754
+        },
+        {
+          "n": 8192,
+          "threats": 175,
+          "deaths": 152,
+          "timeouts": 0,
+          "reward": -1695.0,
+          "variance": 9.240188598632812
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 3133334805,
+          "policy": 3634257235
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 44,
+            "deaths": 28,
+            "timeouts": 0,
+            "cost": 324,
+            "rate": 0.03955078125
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 167,
+            "deaths": 152,
+            "timeouts": 0,
+            "cost": 1687,
+            "rate": 0.2059326171875
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "repeat": 0,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -2.7008354663848877e-08,
+            "unclipped_loss": -2.7008354663848877e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0018455968238413334,
+            "unclipped_loss": -0.0023359954357147217,
+            "kl_uniform": 0.001953625353053212,
+            "clip_active": 0.0322265625
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -2.7008354663848877e-08,
+            "unclipped_loss": -2.7008354663848877e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.002054755110293627,
+            "unclipped_loss": -0.002061911392956972,
+            "kl_uniform": 0.001388653414323926,
+            "clip_active": 0.0025634765625
+          }
+        }
+      },
+      "result_sha256": "a8177411a4fbdfda55a3daae4addd2a71b89e454fb85e835c1df85688f0a01a2",
+      "provenance": {
+        "design_sha256": "cca857c53cb2ea44d9a3fd538b0e4c101f9a3fc4eae0c589772673bbf5555b73",
+        "inputs_sha256": "0bfc487f7ce3fa1c51438bf9a95caf923442889b399a04a2bcdb67564c93666c",
+        "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+        "hashes": [
+          "5ccebff38545d3ed181b73fede77533e60e66b24e141c086bf80c1bacd28cc7a",
+          "d1f5beb36893397a559c715847a3c6ba3c8b4203c541481d0c29822eecbd2c03",
+          "26ef3533020238b15db19c5a8d3216c4632264883abb990588a9a60ad6c6ea1f",
+          "723d79a22da3a596af16f35f5211b0b3676481863503cfd5c3781280aa11636b",
+          "ba86aa00aeb20a31e8bcb6f9583e0e58c341aee2d71b799eb8fbfea61f95394b"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 43,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -423.0,
+          "variance": 9.57053279876709
+        },
+        {
+          "n": 2048,
+          "threats": 44,
+          "deaths": 36,
+          "timeouts": 0,
+          "reward": -404.0,
+          "variance": 9.621155738830566
+        },
+        {
+          "n": 2048,
+          "threats": 51,
+          "deaths": 45,
+          "timeouts": 0,
+          "reward": -501.0,
+          "variance": 10.018160820007324
+        },
+        {
+          "n": 2048,
+          "threats": 36,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -416.0,
+          "variance": 9.614664077758789
+        },
+        {
+          "n": 8192,
+          "threats": 185,
+          "deaths": 166,
+          "timeouts": 0,
+          "reward": -1845.0,
+          "variance": 9.87874698638916
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 3073290755,
+          "policy": 1907600498
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 77,
+            "deaths": 34,
+            "timeouts": 0,
+            "cost": 417,
+            "rate": 0.0509033203125
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 172,
+            "deaths": 154,
+            "timeouts": 0,
+            "cost": 1712,
+            "rate": 0.208984375
+          }
+        }
+      }
+    },
+    {
+      "seed": 402,
+      "repeat": 1,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -3.073364496231079e-08,
+            "unclipped_loss": -3.073364496231079e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0011032847687602043,
+            "unclipped_loss": -0.0014784988015890121,
+            "kl_uniform": 0.0021710938308387995,
+            "clip_active": 0.0511474609375
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -3.073364496231079e-08,
+            "unclipped_loss": -3.073364496231079e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0015498511493206024,
+            "unclipped_loss": -0.0017415806651115417,
+            "kl_uniform": 0.0026257778517901897,
+            "clip_active": 0.0521240234375
+          }
+        }
+      },
+      "result_sha256": "4c048ec742724fa2bf41f1a57d753986159ad7c961bac013dbd1e77e84b002dc",
+      "provenance": {
+        "design_sha256": "26d8b992c945d56b29321e1d2cfc52177fdeda5e0aa0da0f0b90f829b7b25835",
+        "inputs_sha256": "d05c2a5657e45dc0b01179cb267db8494f5ac67e707ca2812cb4925a451327b3",
+        "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+        "hashes": [
+          "908ada84a66eafe78ef55949bfb53d953a9baab611d9d7bae5bb78d08819a267",
+          "83b900c90733205f0a717baae9961da7a2ad1e4615fb123a4fac62dbb5225174",
+          "4925504ecb359e786a21fb86ed85009ad12b85aa9b90e04a71348a2a465d8fe6",
+          "f8a631ec1018b5c42978c61a54f9807b21f0fc36bbda098092f833c7758dd135",
+          "5d0a5be26d7259265314e690ebfb565b640aa6d08eaef293f0e458f19ef4da67"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 38,
+          "deaths": 35,
+          "timeouts": 0,
+          "reward": -388.0,
+          "variance": 9.556978225708008
+        },
+        {
+          "n": 2048,
+          "threats": 31,
+          "deaths": 32,
+          "timeouts": 0,
+          "reward": -351.0,
+          "variance": 9.287500381469727
+        },
+        {
+          "n": 2048,
+          "threats": 51,
+          "deaths": 43,
+          "timeouts": 0,
+          "reward": -481.0,
+          "variance": 10.030207633972168
+        },
+        {
+          "n": 2048,
+          "threats": 46,
+          "deaths": 41,
+          "timeouts": 0,
+          "reward": -456.0,
+          "variance": 9.865579605102539
+        },
+        {
+          "n": 8192,
+          "threats": 170,
+          "deaths": 151,
+          "timeouts": 0,
+          "reward": -1680.0,
+          "variance": 9.316865921020508
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 4115052905,
+          "policy": 2851483653
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 79,
+            "deaths": 41,
+            "timeouts": 0,
+            "cost": 489,
+            "rate": 0.0596923828125
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 184,
+            "deaths": 158,
+            "timeouts": 0,
+            "cost": 1764,
+            "rate": 0.21533203125
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "repeat": 0,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -1.0244548320770264e-08,
+            "unclipped_loss": -1.0244548320770264e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.002922982908785343,
+            "unclipped_loss": -0.0034103449434041977,
+            "kl_uniform": 0.0026631744112819433,
+            "clip_active": 0.065673828125
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -1.0244548320770264e-08,
+            "unclipped_loss": -1.0244548320770264e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0016567395068705082,
+            "unclipped_loss": -0.0022590244188904762,
+            "kl_uniform": 0.002381320111453533,
+            "clip_active": 0.058349609375
+          }
+        }
+      },
+      "result_sha256": "f118cae2e29144bd6db89631fc4b081de45ef13e5e8b5ffe709dd78d90ab9ee1",
+      "provenance": {
+        "design_sha256": "5047b93e8c8588248b4d05306aa016d48ac25a8b14ef189ee80f1c812a5ce1ed",
+        "inputs_sha256": "2c6301fcce1dc206cdc3bbae707015da446a61aecc882c44ce35087e63cbf8e8",
+        "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+        "hashes": [
+          "eec24718689d9a5e5fd2460b99b1938d728286671412f60faec048ca59486075",
+          "d37e92892acf83451be42e08ee0817b74116b148f723a57611007784087e7594",
+          "a7af7560ee5bdbbdb6a586a8c812edcd6b8ab8e3f08296fd86947683484d7fd6",
+          "1a6c382aa96c77a37df1ff76db9234ff06e1492f8c7cb21d300dd4b419da5b6b",
+          "18f08d855cb41ea0c730a35d692ba8a6bdbbcd8f9814270b8bbe4025dca58fe9"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 42,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -422.0,
+          "variance": 9.496133804321289
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "deaths": 36,
+          "timeouts": 0,
+          "reward": -397.0,
+          "variance": 9.308917045593262
+        },
+        {
+          "n": 2048,
+          "threats": 40,
+          "deaths": 30,
+          "timeouts": 0,
+          "reward": -340.0,
+          "variance": 8.801085472106934
+        },
+        {
+          "n": 2048,
+          "threats": 39,
+          "deaths": 34,
+          "timeouts": 0,
+          "reward": -379.0,
+          "variance": 9.210326194763184
+        },
+        {
+          "n": 8192,
+          "threats": 162,
+          "deaths": 167,
+          "timeouts": 0,
+          "reward": -1832.0,
+          "variance": 9.54948616027832
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 3467456119,
+          "policy": 2435956051
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 64,
+            "deaths": 20,
+            "timeouts": 0,
+            "cost": 264,
+            "rate": 0.0322265625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 158,
+            "deaths": 157,
+            "timeouts": 0,
+            "cost": 1728,
+            "rate": 0.2109375
+          }
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "repeat": 1,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -5.029141902923584e-08,
+            "unclipped_loss": -5.029141902923584e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0017856212798506021,
+            "unclipped_loss": -0.0024373626802116632,
+            "kl_uniform": 0.0018109981901943684,
+            "clip_active": 0.0677490234375
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -5.029141902923584e-08,
+            "unclipped_loss": -5.029141902923584e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.001964341849088669,
+            "unclipped_loss": -0.002273034770041704,
+            "kl_uniform": 0.002225195523351431,
+            "clip_active": 0.0689697265625
+          }
+        }
+      },
+      "result_sha256": "bd39df269c3197e1bc7fc502b95412f3e32c70a8a3abfdaa9cfd375961e0a7c7",
+      "provenance": {
+        "design_sha256": "01b7c490c1b442172fd211458bcb1cd35316228690acf00adad85e31cada77d9",
+        "inputs_sha256": "20c2b26fe925ae35a80955d7f43baa2cc604fa623bc82ea6f44be4bf07ee49e8",
+        "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+        "hashes": [
+          "63b6b968f600997cda754c2d7c0948917905f94796ff174191051abcaf2bc5d6",
+          "aca4f4349b2b1830d3f385ff0c0dfb00a1b1c681736debaaefacf32ef5fe0f44",
+          "f3d084379b0deca44ceaed280c6b832f06b7e5b1f79e4b18cf619d83e3acd5bd",
+          "ebc63da4822dae654a051c011aea744e62a108e2a3e9fd9eb86f483ec5f5ac66",
+          "1a9a7cbcab5f880a39ffeb0a1f5cd4883ff97dc8edad9656be17b829265ce325"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 42,
+          "timeouts": 0,
+          "reward": -461.0,
+          "variance": 9.720047950744629
+        },
+        {
+          "n": 2048,
+          "threats": 46,
+          "deaths": 39,
+          "timeouts": 0,
+          "reward": -436.0,
+          "variance": 10.143653869628906
+        },
+        {
+          "n": 2048,
+          "threats": 44,
+          "deaths": 38,
+          "timeouts": 0,
+          "reward": -424.0,
+          "variance": 9.445698738098145
+        },
+        {
+          "n": 2048,
+          "threats": 35,
+          "deaths": 37,
+          "timeouts": 0,
+          "reward": -405.0,
+          "variance": 9.750614166259766
+        },
+        {
+          "n": 8192,
+          "threats": 172,
+          "deaths": 141,
+          "timeouts": 0,
+          "reward": -1582.0,
+          "variance": 9.228477478027344
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 3748185678,
+          "policy": 1234462662
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 45,
+            "deaths": 23,
+            "timeouts": 0,
+            "cost": 275,
+            "rate": 0.0335693359375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 184,
+            "deaths": 162,
+            "timeouts": 0,
+            "cost": 1804,
+            "rate": 0.22021484375
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "repeat": 0,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -2.1420419216156006e-08,
+            "unclipped_loss": -2.1420419216156006e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0016838321462273598,
+            "unclipped_loss": -0.0018467581830918789,
+            "kl_uniform": 0.002368404995650053,
+            "clip_active": 0.0347900390625
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -2.1420419216156006e-08,
+            "unclipped_loss": -2.1420419216156006e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0009146342054009438,
+            "unclipped_loss": -0.001229725545272231,
+            "kl_uniform": 0.002762802643701434,
+            "clip_active": 0.0528564453125
+          }
+        }
+      },
+      "result_sha256": "af27f050bf584d276fdcef3e608c93c0f725a964172511ac642c203b669edde5",
+      "provenance": {
+        "design_sha256": "53acfffcd265ec062c12c20fba9be1b312383590544fda410fb189abcdd8dddc",
+        "inputs_sha256": "d3a2b33fa0ba400649b730dd523b627e26418b99a18c692d308f1a943e1004de",
+        "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+        "hashes": [
+          "5a7c3fd123df562d203213104b8766ff2335ad4bb2ad8d7053044b2404a20971",
+          "dc7564fbd7d3f8f86264f4819e0b57dc19540ef79634290b54fa5bb11090e25c",
+          "d8351042e2a4d94b4545c3cd56021707279f5d555664ae0c64c56c9097cf3562",
+          "c5b53980fe0c4bdf9b3ff52cdec9a7b34e6e7d7cdc3892f24cdb9725cfa46161",
+          "f3e7702bb8e113a31dd53fe66eaaaff3edda859824d46e74aa0f8266c2ca0066"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 47,
+          "deaths": 46,
+          "timeouts": 0,
+          "reward": -507.0,
+          "variance": 10.096858978271484
+        },
+        {
+          "n": 2048,
+          "threats": 29,
+          "deaths": 26,
+          "timeouts": 0,
+          "reward": -289.0,
+          "variance": 8.062881469726562
+        },
+        {
+          "n": 2048,
+          "threats": 34,
+          "deaths": 39,
+          "timeouts": 0,
+          "reward": -424.0,
+          "variance": 9.645636558532715
+        },
+        {
+          "n": 2048,
+          "threats": 39,
+          "deaths": 36,
+          "timeouts": 0,
+          "reward": -399.0,
+          "variance": 9.59968090057373
+        },
+        {
+          "n": 8192,
+          "threats": 157,
+          "deaths": 156,
+          "timeouts": 0,
+          "reward": -1717.0,
+          "variance": 9.607305526733398
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 1570477220,
+          "policy": 134432881
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 59,
+            "deaths": 33,
+            "timeouts": 0,
+            "cost": 389,
+            "rate": 0.0474853515625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 186,
+            "deaths": 172,
+            "timeouts": 0,
+            "cost": 1906,
+            "rate": 0.232666015625
+          }
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "repeat": 1,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": 1.862645149230957e-09,
+            "unclipped_loss": 1.862645149230957e-09,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.000550001859664917,
+            "unclipped_loss": -0.0006878850981593132,
+            "kl_uniform": 0.0019124207319691777,
+            "clip_active": 0.02880859375
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": 1.862645149230957e-09,
+            "unclipped_loss": 1.862645149230957e-09,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0018500499427318573,
+            "unclipped_loss": -0.0018500499427318573,
+            "kl_uniform": 0.0020990283228456974,
+            "clip_active": 0.0
+          }
+        }
+      },
+      "result_sha256": "021059db16e739bf07449489fe2e46c2d2102830dae209c6353dac3bc7740b94",
+      "provenance": {
+        "design_sha256": "35f684d6976fc84bbfe9c4b31a0c3e22f2d8c03d5460132cf5ec6269c21578d8",
+        "inputs_sha256": "52a77bc76d6b82688052106427dd012e83f52ac7396002b8432cf4358176655b",
+        "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+        "hashes": [
+          "8165f4c8d2411f07dc00059e08aa3c0c3e00b39372e30e94b38584c6e9269a7f",
+          "06cd57b466753e95721ca48ee185e82339ed98a19b2e08d191982169cb0a7e19",
+          "e328cc5fe459e3b314e6bab1996eaef664f4095ee107fe270e3cbcdf5f705de5",
+          "73c3cc5572b25331f7ef25e31e844d236922dd1fa24ae3c1726dbfd3b92c783a",
+          "8475bc9d7a5dc1881c5bd558476a987cb42e17e70d7dae787a06308f110ee36f"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 44,
+          "deaths": 42,
+          "timeouts": 0,
+          "reward": -464.0,
+          "variance": 9.823307037353516
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "deaths": 31,
+          "timeouts": 0,
+          "reward": -347.0,
+          "variance": 8.780648231506348
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "deaths": 30,
+          "timeouts": 0,
+          "reward": -337.0,
+          "variance": 8.588525772094727
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 39,
+          "timeouts": 0,
+          "reward": -431.0,
+          "variance": 9.858927726745605
+        },
+        {
+          "n": 8192,
+          "threats": 167,
+          "deaths": 159,
+          "timeouts": 0,
+          "reward": -1757.0,
+          "variance": 9.468955993652344
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 2163460780,
+          "policy": 3388853935
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 65,
+            "deaths": 29,
+            "timeouts": 0,
+            "cost": 355,
+            "rate": 0.0433349609375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 182,
+            "deaths": 146,
+            "timeouts": 0,
+            "cost": 1642,
+            "rate": 0.200439453125
+          }
+        }
+      }
+    },
+    {
+      "seed": 405,
+      "repeat": 0,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": 2.0489096641540527e-08,
+            "unclipped_loss": 2.0489096641540527e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0023596547544002533,
+            "unclipped_loss": -0.003067638725042343,
+            "kl_uniform": 0.002200446091592312,
+            "clip_active": 0.069580078125
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": 2.0489096641540527e-08,
+            "unclipped_loss": 2.0489096641540527e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.001519814133644104,
+            "unclipped_loss": -0.0020098499953746796,
+            "kl_uniform": 0.002107997890561819,
+            "clip_active": 0.074462890625
+          }
+        }
+      },
+      "result_sha256": "b4b57c30287dfc524af76bbe3954b6a0b8d043196548b5a8d92a31a5aaa05baf",
+      "provenance": {
+        "design_sha256": "1800e1cc00fb253c1c18cf71debc106b6f14f2dbb97c508df8410d9759f5a79a",
+        "inputs_sha256": "4b347ad7b5fe69719a5fbc83afc98dc30b8194500ed66cf948b30c01522148a5",
+        "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+        "hashes": [
+          "d6dfed6b0faedc1d8658991a7bdcaf6f5b35efd1f45ac23217c8fa8858229038",
+          "560d8929f402043ea6a954645ba947ffc02b4eb87dd643cde8e7acc58b47ec3d",
+          "e2a1ed97c93506b048575e78337c595cd69e373b2fddae5d26f0359ab514e677",
+          "5c70470354fe0bf9bc196c8e7ae3d07951c6f58653672dc884b40d2faec72e56",
+          "1968c00c380ebb7d0ecb9742b84091380c229ee28991c2e09bf0367c92165218"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 31,
+          "deaths": 30,
+          "timeouts": 0,
+          "reward": -331.0,
+          "variance": 9.182546615600586
+        },
+        {
+          "n": 2048,
+          "threats": 45,
+          "deaths": 42,
+          "timeouts": 0,
+          "reward": -465.0,
+          "variance": 9.35030460357666
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 36,
+          "timeouts": 0,
+          "reward": -401.0,
+          "variance": 9.638038635253906
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 35,
+          "timeouts": 0,
+          "reward": -391.0,
+          "variance": 9.323513984680176
+        },
+        {
+          "n": 8192,
+          "threats": 148,
+          "deaths": 153,
+          "timeouts": 0,
+          "reward": -1678.0,
+          "variance": 9.324973106384277
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 3342448433,
+          "policy": 2740589081
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 41,
+            "deaths": 26,
+            "timeouts": 0,
+            "cost": 301,
+            "rate": 0.0367431640625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 169,
+            "deaths": 150,
+            "timeouts": 0,
+            "cost": 1669,
+            "rate": 0.2037353515625
+          }
+        }
+      }
+    },
+    {
+      "seed": 405,
+      "repeat": 1,
+      "scores": {
+        "aged_full": {
+          "0": {
+            "loss": -7.869675755500793e-08,
+            "unclipped_loss": -7.869675755500793e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.002678490709513426,
+            "unclipped_loss": -0.003585362806916237,
+            "kl_uniform": 0.0023927679285407066,
+            "clip_active": 0.1009521484375
+          }
+        },
+        "fresh_full": {
+          "0": {
+            "loss": -7.869675755500793e-08,
+            "unclipped_loss": -7.869675755500793e-08,
+            "kl_uniform": 0.0,
+            "clip_active": 0.0
+          },
+          "32": {
+            "loss": -0.0022975143510848284,
+            "unclipped_loss": -0.0025702270213514566,
+            "kl_uniform": 0.0012543005868792534,
+            "clip_active": 0.0587158203125
+          }
+        }
+      },
+      "result_sha256": "684d815da2fde00b0c1fe025b3ca50f2db68669edeb80b8dcaa349b78ef61040",
+      "provenance": {
+        "design_sha256": "791b67465ee325ca8b85b2a108f0e0a854ddbe4e89ea9a4f132a0323cdef3198",
+        "inputs_sha256": "515227562125250c830d0e2bf82b51df384deed7c81af524babf60c587cf09aa",
+        "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+        "hashes": [
+          "69f7f38d1f92935035ee00e5d5389a41f6936e37d2d96f1465f3116a7125ce28",
+          "fb7dd10a4218940e84255ebdd7032fb880daace19e54ec75272b1ac14da8246a",
+          "83b2f7e48a3a738b869ac96fb29302a7f2718bc6e37b408be1dcabb1b1a1b4a7",
+          "80ac3cb0e7d9e6fdb39feed9ae67437c7cac5274b16f6f26e0ecaf1f4b163a59",
+          "4362e8931cc60c84c25d4c44b2ba57204e95b76969e5a5afe7898db0fa5db6f3"
+        ]
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 41,
+          "deaths": 37,
+          "timeouts": 0,
+          "reward": -411.0,
+          "variance": 9.419076919555664
+        },
+        {
+          "n": 2048,
+          "threats": 45,
+          "deaths": 45,
+          "timeouts": 0,
+          "reward": -495.0,
+          "variance": 9.831744194030762
+        },
+        {
+          "n": 2048,
+          "threats": 49,
+          "deaths": 43,
+          "timeouts": 0,
+          "reward": -479.0,
+          "variance": 10.295710563659668
+        },
+        {
+          "n": 2048,
+          "threats": 44,
+          "deaths": 43,
+          "timeouts": 0,
+          "reward": -474.0,
+          "variance": 10.227334976196289
+        },
+        {
+          "n": 8192,
+          "threats": 163,
+          "deaths": 145,
+          "timeouts": 0,
+          "reward": -1613.0,
+          "variance": 9.038313865661621
+        }
+      ],
+      "start": {
+        "seeds": {
+          "environment": 1011608127,
+          "policy": 3040402114
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 40,
+            "deaths": 28,
+            "timeouts": 0,
+            "cost": 320,
+            "rate": 0.0390625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 154,
+            "deaths": 135,
+            "timeouts": 0,
+            "cost": 1504,
+            "rate": 0.18359375
+          }
+        }
+      }
+    }
+  ],
+  "averages": {
+    "keep": {
+      "threats": 56.583333333333336,
+      "deaths": 29,
+      "timeouts": 0,
+      "cost": 346.5833333333333
+    },
+    "actor": {
+      "threats": 172.25,
+      "deaths": 154.16666666666666,
+      "timeouts": 0,
+      "cost": 1713.9166666666667
+    }
+  },
+  "paired_lower_keep": {
+    "threats": 12,
+    "deaths": 12,
+    "cost": 12
+  }
+}
