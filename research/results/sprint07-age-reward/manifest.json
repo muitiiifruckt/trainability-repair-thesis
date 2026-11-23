@@ -1,0 +1,24 @@
+{
+  "files": {
+    "summary.json": "206523c4843a8505d59a6f7dd916f078d62f8f83f0df1d61c1c6ccb69664818b",
+    "sources.json": "522d61763e4db9bc16d286b44717dece68a626d69e95fe376e2f66feb20aa1b1",
+    "dependency_manifest.json": "3bf25da9a6b45e3ffa714c6a37cebdba9c20649e82b866d08413315c111ab7ad",
+    "calibration_sources.json": "18eaf0bd9b023197b32cd25f4b94023a35d1f69aa0ceca2699d2df0b3309cfaa",
+    "calibration_reward.json": "8f4f6d47b00ec9ae681ddcc3fd38e3100ecb82cb6489674711ec69211adb754c"
+  },
+  "git_lf_files": {
+    "summary.json": "e4ae3689932d6240838b5b8b19d73b973b1fd82bdbda9b553a8fda6ebabec480",
+    "sources.json": "11b1c230245dd87dba43c50aa7790f615e0bc94e6bcf089723272e16ff2f488c",
+    "dependency_manifest.json": "ead6e3f2e2c628d3d20ea82c3314d5f201db5853c093706cf8567d0ba237f953",
+    "calibration_sources.json": "69818abc8e185fd99347af5bef83870a806343ba3f8597ca3160fdb0e09d86c4",
+    "calibration_reward.json": "23644f6ca8a4e400fec38a24821c1153762754417676792c6021f3df0604705c"
+  },
+  "source_root": "runs/causal-trainability/sprint07_age_sources_v1",
+  "reward_root": "runs/causal-trainability/sprint07_age_reward_v1",
+  "source_summary_sha256": "343888edf42801708055e2f6822c6c5757f7c2fca34c7ca075f433bdff68a467",
+  "reward_summary_sha256": "befc91356d351749062d613b3377aa79df77164aef3bbc4b374291b61524e6eb",
+  "source_boundaries_replayed": 6,
+  "common_streams_verified": 12,
+  "evaluations_recomputed": 96,
+  "start_evaluations_recomputed": 24
+}
