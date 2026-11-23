@@ -20,7 +20,7 @@ from scripts import sprint07_independent_reward as base
 
 sources, runner, read = base.sources, base.runner, base.read
 transfer = sources.transfer
-OUT = transfer.ROOT / "runs/causal-trainability/sprint07_goal_schedule_v1"
+OUT = transfer.ROOT / "runs/causal-trainability/sprint07_goal_schedule_v2"
 PROTOCOL = transfer.ROOT / "notes/sprint07_goal_schedule.md"
 SCHEDULES = {"blocked": "AAAABBBB", "alternating": "ABABABAB"}
 ARMS, SEEDS, TECH = tuple(SCHEDULES), sources.SEEDS, (100, 101)
@@ -138,7 +138,9 @@ def check(folder, expected, identity):
         every = row["config"]["block_steps"] // BATCH
         points = list(range(every, row["config"]["total_steps"] // BATCH + 1, every))
         assert {f"snapshots/{arm}_u{u}.pt" for u in (0,*points)} <= files["artifacts"].keys()
-        for label, updates in (("initial", [0]), (arm, points)):
+        telemetry_every = row["config"]["telemetry_every"]
+        trace_points = [p for p in points if p % telemetry_every == 0]
+        for label, updates in (("initial", [0]), (arm, trace_points)):
             log = f"telemetry/{label}.jsonl"
             assert log in files["artifacts"]
             trace = list(map(json.loads, (folder / log).read_text(encoding="utf-8").splitlines()))
@@ -151,7 +153,7 @@ def check(folder, expected, identity):
 def run(folder, seed, arm, source, block, logging):
     weights, src_cfg, sha = source
     cfg = dict(src_cfg, total_steps=block * 8, block_steps=block, schedule=SCHEDULES[arm], sticky_action_prob=.25,
-               telemetry_every=block//BATCH, snapshot_fractions=[i/8 for i in range(9)],
+               telemetry_every=2*block//BATCH, snapshot_fractions=[i/8 for i in range(9)],
                checkpoint_fractions=[0.,1.], run_name=arm, run_kind="s07_goal_schedule")
     folder.mkdir(parents=True, exist_ok=False)
     agent, seeds = initialize(folder, seed, weights, cfg)
