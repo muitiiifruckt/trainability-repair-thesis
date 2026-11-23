@@ -4,7 +4,7 @@
 
 Все шесть источников 300–305 прошли по 999 424 перехода. Корень `runs/causal-trainability/sprint07_independent_sources_v1`, заморозка `2c61af8`, `summary.json` содержит шесть проверенных записей. Для каждого источника воспроизведено последнее обновление. [Протокол](../notes/sprint07_independent_reward.md)
 
-Далее встречная калибровка и измерение дефицита при двух наградах в `runs/causal-trainability/sprint07_independent_reward_v1`. Команды — `.venv/Scripts/python.exe -m scripts.sprint07_independent_reward calibrate` и затем та же команда с `science`. Проверка правила использует стартовую оценку и фиксированный порог +0,001, без просмотра исходов живого ремонта у этих источников.
+Далее встречная калибровка и измерение дефицита при двух наградах в `runs/causal-trainability/sprint07_independent_reward_v2`. Команды — `.venv/Scripts/python.exe -m scripts.sprint07_independent_reward calibrate` и затем та же команда с `science`. Проверка правила использует стартовую оценку и фиксированный порог +0,001, без просмотра исходов живого ремонта у этих источников.
 
 ## Дополнение к спринту 07 — вклад исходной матрицы actor
 

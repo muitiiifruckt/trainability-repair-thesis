@@ -1,7 +1,10 @@
 """Run the frozen common-data deficit screen before any live repair outcomes."""
 import argparse
+import io
+import json
 import math
 import os
+import struct
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
@@ -20,7 +23,7 @@ from scripts import sprint07_live_reward as live
 
 
 runner, base, read = sources.runner, sources.runner.base, sources.transfer.read
-OUT = sources.transfer.ROOT / "runs/causal-trainability/sprint07_independent_reward_v1"
+OUT = sources.transfer.ROOT / "runs/causal-trainability/sprint07_independent_reward_v2"
 GOALS = ("native", "left")
 ARMS = ("aged_full", "fresh_full")
 REPEATS = (0, 1)
@@ -80,6 +83,42 @@ def verify(job, expected):
     return verify_attempt(folder, expected)
 
 
+def snapshots_for(folder):
+    blob = (folder / runner.SNAPSHOTS).read_bytes()
+    offset = 0
+    for arm in ARMS:
+        size, = struct.unpack_from("<Q", blob, offset)
+        offset += 8
+        assert 0 < size <= len(blob) - offset
+        with io.BytesIO(memoryview(blob)[offset:offset + size]) as stream:
+            snapshots = torch.load(stream, weights_only=True, map_location="cpu")
+        assert set(snapshots) == {f"{arm}_u{u}" for u in runner.POINTS}
+        yield arm, snapshots
+        offset += size
+    assert offset == len(blob)
+
+
+def verify_goal(folder, expected):
+    row = read(folder / "result.json")
+    assert row == expected
+    assert row["config_sha256"] == [config_hash(c) for c in row["configs"]]
+    index = folder / "artifacts.jsonl"
+    assert digest(index) == row["artifacts_sha256"]
+    files = {entry["path"]: entry["sha256"] for entry in map(json.loads, index.read_text(encoding="utf-8").splitlines())}
+    assert "targets.pt" in files and all(digest(folder / file) == sha for file, sha in files.items())
+    if row["logging"]:
+        telemetry = "telemetry/actor_probe.jsonl"
+        assert {runner.SNAPSHOTS, telemetry} <= files.keys()
+        trace = [json.loads(line) for line in (folder / telemetry).read_text(encoding="utf-8").splitlines()]
+        assert len(trace) == len(ARMS) * len(runner.POINTS)
+        for arm, snapshots in snapshots_for(folder):
+            kept = [entry for entry in trace if entry["run_id"] == arm]
+            assert tuple(entry["update"] for entry in kept) == runner.POINTS
+            assert all(set(entry["layers"]) == {"actor", "critic", "conv", "fc"} for entry in kept)
+            final = snapshots[f"{arm}_u{runner.POINTS[-1]}"]
+            assert row["cells"][arm]["state"] == fingerprint({k: final[k] for k in ("model", "optimizer")})
+
+
 def verify_attempt(folder, expected):
     path = folder / "result.json"
     row = read(path)
@@ -87,7 +126,7 @@ def verify_attempt(folder, expected):
     assert row["identity"] == contract() and digest(folder / "inputs.pt") == row["inputs_sha256"]
     for goal in GOALS:
         assert digest(folder / goal / "result.json") == row["goal_sha256"][goal]
-        assert runner.verify(folder / goal) == row["goals"][goal]
+        verify_goal(folder / goal, row["goals"][goal])
     return row, folder
 
 
