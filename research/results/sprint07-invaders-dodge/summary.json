@@ -1,0 +1,2472 @@
+{
+  "effects": {
+    "native": {
+      "mean": 0.000567708668919901,
+      "ci95": [
+        -0.0003432154993848657,
+        0.0014786328372246678
+      ],
+      "positive": 4,
+      "rms_repeat_sd": 0.0010281488197931695,
+      "per_history": [
+        -0.0002858191728591919,
+        0.0009651428554207087,
+        -0.0007698223926126957,
+        0.001073841005563736,
+        0.001269741915166378,
+        0.0011531678028404713
+      ]
+    },
+    "dodge": {
+      "mean": 0.00022574226992825666,
+      "ci95": [
+        -0.00040609043402641595,
+        0.0008575749738829292
+      ],
+      "positive": 3,
+      "rms_repeat_sd": 0.0010850884940943476,
+      "per_history": [
+        -0.00032349396497011185,
+        0.0012255455367267132,
+        -0.00030779140070080757,
+        0.0003967825323343277,
+        -0.0001292424276471138,
+        0.0004926533438265324
+      ]
+    },
+    "dodge_minus_native": {
+      "mean": -0.0003419663989916444,
+      "ci95": [
+        -0.0010740032657922084,
+        0.0003900704678089196
+      ],
+      "positive": 2,
+      "rms_repeat_sd": 0.0005446495994976168,
+      "per_history": [
+        -3.767479211091995e-05,
+        0.0002604026813060045,
+        0.0004620309919118881,
+        -0.0006770584732294083,
+        -0.0013989843428134918,
+        -0.0006605144590139389
+      ]
+    },
+    "dodge_training_specialization_aged_full": {
+      "mean": 0.0003403267279888193,
+      "ci95": [
+        -0.00039841412836614506,
+        0.0010790675843437836
+      ],
+      "positive": 4,
+      "rms_repeat_sd": 0.0012057884185990222,
+      "per_history": [
+        0.0007296167314052582,
+        -0.0007769935764372349,
+        0.001092514954507351,
+        -0.0001439505722373724,
+        0.000277515035122633,
+        0.0008632577955722809
+      ]
+    },
+    "dodge_training_specialization_fresh_full": {
+      "mean": 0.00047245707052449387,
+      "ci95": [
+        0.00016568724344396461,
+        0.0007792268976050231
+      ],
+      "positive": 6,
+      "rms_repeat_sd": 0.0008127799647311885,
+      "per_history": [
+        0.0006708395667374134,
+        0.00014552287757396698,
+        0.0007007243111729622,
+        0.0003562488127499819,
+        0.00015263049863278866,
+        0.00080877635627985
+      ]
+    },
+    "native_training_specialization_aged_full": {
+      "mean": 0.004504746738045166,
+      "ci95": [
+        0.0032711609509444997,
+        0.005738332525145833
+      ],
+      "positive": 6,
+      "rms_repeat_sd": 0.0023968599704624815,
+      "per_history": [
+        0.005089234095066786,
+        0.005196723039261997,
+        0.004875190788879991,
+        0.0057859416119754314,
+        0.003147170878946781,
+        0.00293422001414001
+      ]
+    },
+    "native_training_specialization_fresh_full": {
+      "mean": 0.006018964011066903,
+      "ci95": [
+        0.005013608587391349,
+        0.0070243194347424575
+      ],
+      "positive": 6,
+      "rms_repeat_sd": 0.0015530758166311157,
+      "per_history": [
+        0.004954426782205701,
+        0.005095921806059778,
+        0.006518509471789002,
+        0.005849224515259266,
+        0.006158258765935898,
+        0.007537442725151777
+      ]
+    }
+  },
+  "verdict": "material_deficit_not_shown",
+  "choices": [
+    {
+      "seed": 400,
+      "rates": {
+        "keep": 0.0054931640625,
+        "actor": 0.00665283203125
+      },
+      "deficit": -0.00032349396497011185,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 401,
+      "rates": {
+        "keep": 0.00482177734375,
+        "actor": 0.00555419921875
+      },
+      "deficit": 0.0012255455367267132,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_body_and_actor"
+    },
+    {
+      "seed": 402,
+      "rates": {
+        "keep": 0.007568359375,
+        "actor": 0.00653076171875
+      },
+      "deficit": -0.00030779140070080757,
+      "baseline": "continue",
+      "diagnosis": "continue"
+    },
+    {
+      "seed": 403,
+      "rates": {
+        "keep": 0.0057373046875,
+        "actor": 0.00616455078125
+      },
+      "deficit": 0.0003967825323343277,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 404,
+      "rates": {
+        "keep": 0.005859375,
+        "actor": 0.00689697265625
+      },
+      "deficit": -0.0001292424276471138,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    },
+    {
+      "seed": 405,
+      "rates": {
+        "keep": 0.00384521484375,
+        "actor": 0.00567626953125
+      },
+      "deficit": 0.0004926533438265324,
+      "baseline": "reset_actor",
+      "diagnosis": "reset_actor"
+    }
+  ],
+  "disagreements": [
+    401
+  ],
+  "live_comparison_supported": false,
+  "cells": [
+    {
+      "seed": 400,
+      "repeat": 0,
+      "inputs_sha256": "8bbb86d0ab94b9f8ee152852fca86190504995001943f93ad74998fcbbc823e7",
+      "result_sha256": "84c15e33239274b99129c1a13ae7d8cd98efe287b1d3e1e9e7fd4be901f58774",
+      "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+      "start": {
+        "seeds": {
+          "environment": 3610913698,
+          "policy": 3479638299
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 57,
+            "dodges": 46,
+            "rate": 0.005615234375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 168,
+            "dodges": 59,
+            "rate": 0.0072021484375
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005756080150604248,
+                "unclipped_loss": -0.006428476423025131,
+                "kl_uniform": 0.002399084158241749,
+                "clip_active": 0.0711669921875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 5.587935447692871e-09,
+                "unclipped_loss": 5.587935447692871e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00019325502216815948,
+                "unclipped_loss": -0.0005566570907831192,
+                "kl_uniform": 0.002399084158241749,
+                "clip_active": 0.02099609375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0055744946002960205,
+                "unclipped_loss": -0.005852581933140755,
+                "kl_uniform": 0.002463516779243946,
+                "clip_active": 0.055908203125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 5.587935447692871e-09,
+                "unclipped_loss": 5.587935447692871e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.00022459402680397034,
+                "unclipped_loss": -2.351216971874237e-05,
+                "kl_uniform": 0.002463516779243946,
+                "clip_active": 0.064453125
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0005041360855102539,
+                "unclipped_loss": 0.000441988930106163,
+                "kl_uniform": 0.001810824847780168,
+                "clip_active": 0.01806640625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 5.587935447692871e-09,
+                "unclipped_loss": 5.587935447692871e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0003418605774641037,
+                "unclipped_loss": -0.0003788173198699951,
+                "kl_uniform": 0.001810824847780168,
+                "clip_active": 0.0194091796875
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0013496540486812592,
+                "unclipped_loss": -0.001402905210852623,
+                "kl_uniform": 0.0008774196030572057,
+                "clip_active": 0.0086669921875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 5.587935447692871e-09,
+                "unclipped_loss": 5.587935447692871e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00042584631592035294,
+                "unclipped_loss": -0.0005060611292719841,
+                "kl_uniform": 0.0008774196030572057,
+                "clip_active": 0.0047607421875
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 36,
+          "dodges": 9,
+          "native_reward": 98.0,
+          "advantage_variance": 0.04192228987812996
+        },
+        {
+          "n": 2048,
+          "threats": 42,
+          "dodges": 11,
+          "native_reward": 100.0,
+          "advantage_variance": 0.04122505709528923
+        },
+        {
+          "n": 2048,
+          "threats": 47,
+          "dodges": 16,
+          "native_reward": 107.0,
+          "advantage_variance": 0.059334639459848404
+        },
+        {
+          "n": 2048,
+          "threats": 47,
+          "dodges": 16,
+          "native_reward": 104.0,
+          "advantage_variance": 0.06106094643473625
+        },
+        {
+          "n": 8192,
+          "threats": 188,
+          "dodges": 48,
+          "native_reward": 403.0,
+          "advantage_variance": 0.04881296679377556
+        }
+      ]
+    },
+    {
+      "seed": 400,
+      "repeat": 1,
+      "inputs_sha256": "537c146177aaa51b6721df2fcdb2d7bba9b4bcb6eb245ce099f430b0ceba6e5d",
+      "result_sha256": "cfd4ab74455a07efd5e1ba52c156cfb860f17aa3e2c092ec7e07ddb0cf8e174d",
+      "source_sha256": "e50b76d38557fb1325c1a7d82ef16a206ac0eeceb4cfaa468f231a797677926c",
+      "start": {
+        "seeds": {
+          "environment": 1192295238,
+          "policy": 244265017
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 54,
+            "dodges": 44,
+            "rate": 0.00537109375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 170,
+            "dodges": 50,
+            "rate": 0.006103515625
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 1.862645149230957e-09,
+                "unclipped_loss": 1.862645149230957e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004576070234179497,
+                "unclipped_loss": -0.005762254353612661,
+                "kl_uniform": 0.0024503301829099655,
+                "clip_active": 0.0838623046875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.0244548320770264e-08,
+                "unclipped_loss": -1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -6.454624235630035e-05,
+                "unclipped_loss": -0.0012868279591202736,
+                "kl_uniform": 0.0024503301829099655,
+                "clip_active": 0.0277099609375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 1.862645149230957e-09,
+                "unclipped_loss": 1.862645149230957e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0041860174387693405,
+                "unclipped_loss": -0.004319009371101856,
+                "kl_uniform": 0.0026397136971354485,
+                "clip_active": 0.0665283203125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.0244548320770264e-08,
+                "unclipped_loss": -1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 4.7038309276103973e-05,
+                "unclipped_loss": -1.4220364391803741e-05,
+                "kl_uniform": 0.0026397136971354485,
+                "clip_active": 0.0596923828125
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 1.862645149230957e-09,
+                "unclipped_loss": 1.862645149230957e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0006578182801604271,
+                "unclipped_loss": -0.0008551878854632378,
+                "kl_uniform": 0.0016128703719004989,
+                "clip_active": 0.023193359375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.0244548320770264e-08,
+                "unclipped_loss": -1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0013751741498708725,
+                "unclipped_loss": -0.0016900897026062012,
+                "kl_uniform": 0.0016128703719004989,
+                "clip_active": 0.0267333984375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 1.862645149230957e-09,
+                "unclipped_loss": 1.862645149230957e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0014979955740272999,
+                "unclipped_loss": 0.0014979955740272999,
+                "kl_uniform": 0.0009147948585450649,
+                "clip_active": 0.0
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.0244548320770264e-08,
+                "unclipped_loss": -1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0006442004814743996,
+                "unclipped_loss": -0.0006442004814743996,
+                "kl_uniform": 0.0009147948585450649,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 43,
+          "dodges": 8,
+          "native_reward": 109.0,
+          "advantage_variance": 0.0294098611921072
+        },
+        {
+          "n": 2048,
+          "threats": 38,
+          "dodges": 13,
+          "native_reward": 100.0,
+          "advantage_variance": 0.05032312870025635
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "dodges": 11,
+          "native_reward": 116.0,
+          "advantage_variance": 0.039562854915857315
+        },
+        {
+          "n": 2048,
+          "threats": 38,
+          "dodges": 13,
+          "native_reward": 94.0,
+          "advantage_variance": 0.05162442848086357
+        },
+        {
+          "n": 8192,
+          "threats": 160,
+          "dodges": 46,
+          "native_reward": 376.0,
+          "advantage_variance": 0.046564552932977676
+        }
+      ]
+    },
+    {
+      "seed": 401,
+      "repeat": 0,
+      "inputs_sha256": "5a3b6e8dd18ccf7b48cfe85389ef2d0747072bb693e1f71e974e804afbde3647",
+      "result_sha256": "648a0360ecbe28655885cf77e01bad8f965807aa81eb01a517d0a910c9eead5e",
+      "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+      "start": {
+        "seeds": {
+          "environment": 1814099237,
+          "policy": 1187772895
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 54,
+            "dodges": 45,
+            "rate": 0.0054931640625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 173,
+            "dodges": 44,
+            "rate": 0.00537109375
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -1.955777406692505e-08,
+                "unclipped_loss": -1.955777406692505e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005005214363336563,
+                "unclipped_loss": -0.005120960995554924,
+                "kl_uniform": 0.0022001052275300026,
+                "clip_active": 0.0279541015625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0011066272854804993,
+                "unclipped_loss": -0.0012083705514669418,
+                "kl_uniform": 0.0022001052275300026,
+                "clip_active": 0.0203857421875
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -1.955777406692505e-08,
+                "unclipped_loss": -1.955777406692505e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004344930872321129,
+                "unclipped_loss": -0.004677220247685909,
+                "kl_uniform": 0.002279187785461545,
+                "clip_active": 0.060546875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0006333235651254654,
+                "unclipped_loss": -0.000840810127556324,
+                "kl_uniform": 0.002279187785461545,
+                "clip_active": 0.015625
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -1.955777406692505e-08,
+                "unclipped_loss": -1.955777406692505e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0018547892104834318,
+                "unclipped_loss": -0.0018914705142378807,
+                "kl_uniform": 0.0011687527876347303,
+                "clip_active": 0.009033203125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0012829294428229332,
+                "unclipped_loss": -0.0013372525572776794,
+                "kl_uniform": 0.0011687527876347303,
+                "clip_active": 0.006591796875
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -1.955777406692505e-08,
+                "unclipped_loss": -1.955777406692505e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0005699822213500738,
+                "unclipped_loss": -0.0007271713111549616,
+                "kl_uniform": 0.00258982228115201,
+                "clip_active": 0.037353515625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0009099561721086502,
+                "unclipped_loss": -0.001008959487080574,
+                "kl_uniform": 0.00258982228115201,
+                "clip_active": 0.0411376953125
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 10,
+          "native_reward": 74.0,
+          "advantage_variance": 0.03605570271611214
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 15,
+          "native_reward": 99.0,
+          "advantage_variance": 0.06090749427676201
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 7,
+          "native_reward": 89.0,
+          "advantage_variance": 0.028218846768140793
+        },
+        {
+          "n": 2048,
+          "threats": 42,
+          "dodges": 16,
+          "native_reward": 102.0,
+          "advantage_variance": 0.06982716917991638
+        },
+        {
+          "n": 8192,
+          "threats": 168,
+          "dodges": 39,
+          "native_reward": 403.0,
+          "advantage_variance": 0.03766217082738876
+        }
+      ]
+    },
+    {
+      "seed": 401,
+      "repeat": 1,
+      "inputs_sha256": "aaba49a6eb031a35f3429e32e99ae2fb59231384a7051b42f55462256f28480d",
+      "result_sha256": "1bdc99794b0cb3181aa3d093d54dcd43a93465e9cd87533a2bd8f0ca2f2f73b0",
+      "source_sha256": "45503ab2914df02eddd14e723e73f5d542d38a6b58165c8e3e12e17811922fdc",
+      "start": {
+        "seeds": {
+          "environment": 3133334805,
+          "policy": 3634257235
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 44,
+            "dodges": 34,
+            "rate": 0.004150390625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 167,
+            "dodges": 47,
+            "rate": 0.0057373046875
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 2.561137080192566e-08,
+                "unclipped_loss": 2.561137080192566e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0027983789332211018,
+                "unclipped_loss": -0.0040793754160404205,
+                "kl_uniform": 0.0032696472480893135,
+                "clip_active": 0.084716796875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 8.568167686462402e-08,
+                "unclipped_loss": 8.568167686462402e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -6.224960088729858e-05,
+                "unclipped_loss": -0.000889219343662262,
+                "kl_uniform": 0.0032696472480893135,
+                "clip_active": 0.064208984375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 2.561137080192566e-08,
+                "unclipped_loss": 2.561137080192566e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005388948135077953,
+                "unclipped_loss": -0.0057738590985536575,
+                "kl_uniform": 0.0018849666230380535,
+                "clip_active": 0.06201171875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 8.568167686462402e-08,
+                "unclipped_loss": 8.568167686462402e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.001141611486673355,
+                "unclipped_loss": -0.0013423431664705276,
+                "kl_uniform": 0.0018849666230380535,
+                "clip_active": 0.0233154296875
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 2.561137080192566e-08,
+                "unclipped_loss": 2.561137080192566e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0044446419924497604,
+                "unclipped_loss": 0.00033550849184393883,
+                "kl_uniform": 0.0043926662765443325,
+                "clip_active": 0.234375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 8.568167686462402e-08,
+                "unclipped_loss": 8.568167686462402e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.001668039709329605,
+                "unclipped_loss": -0.0018387529999017715,
+                "kl_uniform": 0.0043926662765443325,
+                "clip_active": 0.2396240234375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 2.561137080192566e-08,
+                "unclipped_loss": 2.561137080192566e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.001027946826070547,
+                "unclipped_loss": 1.6721896827220917e-05,
+                "kl_uniform": 0.00282953679561615,
+                "clip_active": 0.1334228515625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 8.568167686462402e-08,
+                "unclipped_loss": 8.568167686462402e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0011560246348381042,
+                "unclipped_loss": -0.0019916854798793793,
+                "kl_uniform": 0.00282953679561615,
+                "clip_active": 0.1005859375
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 43,
+          "dodges": 14,
+          "native_reward": 95.0,
+          "advantage_variance": 0.05872965231537819
+        },
+        {
+          "n": 2048,
+          "threats": 42,
+          "dodges": 12,
+          "native_reward": 113.0,
+          "advantage_variance": 0.04520031064748764
+        },
+        {
+          "n": 2048,
+          "threats": 32,
+          "dodges": 11,
+          "native_reward": 114.0,
+          "advantage_variance": 0.03940250724554062
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 6,
+          "native_reward": 97.0,
+          "advantage_variance": 0.022963043302297592
+        },
+        {
+          "n": 8192,
+          "threats": 175,
+          "dodges": 60,
+          "native_reward": 411.0,
+          "advantage_variance": 0.06635616719722748
+        }
+      ]
+    },
+    {
+      "seed": 402,
+      "repeat": 0,
+      "inputs_sha256": "0bfc487f7ce3fa1c51438bf9a95caf923442889b399a04a2bcdb67564c93666c",
+      "result_sha256": "a976b392a4af0e6fb08da8528acc592f37ea6014ff1e1316b5e3608e682fe0ad",
+      "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+      "start": {
+        "seeds": {
+          "environment": 3073290755,
+          "policy": 1907600498
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 77,
+            "dodges": 65,
+            "rate": 0.0079345703125
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 172,
+            "dodges": 51,
+            "rate": 0.0062255859375
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.006962873507291079,
+                "unclipped_loss": -0.007913759909570217,
+                "kl_uniform": 0.0028420579619705677,
+                "clip_active": 0.103271484375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 4.936009645462036e-08,
+                "unclipped_loss": 4.936009645462036e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -5.195010453462601e-05,
+                "unclipped_loss": -0.0005748942494392395,
+                "kl_uniform": 0.0028420579619705677,
+                "clip_active": 0.0482177734375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00674305809661746,
+                "unclipped_loss": -0.0068923356011509895,
+                "kl_uniform": 0.0024831832852214575,
+                "clip_active": 0.0576171875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 4.936009645462036e-08,
+                "unclipped_loss": 4.936009645462036e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -9.683985263109207e-05,
+                "unclipped_loss": -0.0002273954451084137,
+                "kl_uniform": 0.0024831832852214575,
+                "clip_active": 0.0400390625
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0017409026622772217,
+                "unclipped_loss": -0.0018874290399253368,
+                "kl_uniform": 0.0010535657638683915,
+                "clip_active": 0.0181884765625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 4.936009645462036e-08,
+                "unclipped_loss": 4.936009645462036e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -8.38935375213623e-05,
+                "unclipped_loss": -0.00016194768249988556,
+                "kl_uniform": 0.0010535657638683915,
+                "clip_active": 0.021240234375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -4.6566128730773926e-08,
+                "unclipped_loss": -4.6566128730773926e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0018624132499098778,
+                "unclipped_loss": 0.001830405555665493,
+                "kl_uniform": 0.0022111705038696527,
+                "clip_active": 0.0072021484375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 4.936009645462036e-08,
+                "unclipped_loss": 4.936009645462036e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0005145668983459473,
+                "unclipped_loss": -0.0005339886993169785,
+                "kl_uniform": 0.0022111705038696527,
+                "clip_active": 0.0081787109375
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 43,
+          "dodges": 13,
+          "native_reward": 83.0,
+          "advantage_variance": 0.057069081813097
+        },
+        {
+          "n": 2048,
+          "threats": 44,
+          "dodges": 14,
+          "native_reward": 91.0,
+          "advantage_variance": 0.06616953760385513
+        },
+        {
+          "n": 2048,
+          "threats": 51,
+          "dodges": 13,
+          "native_reward": 97.0,
+          "advantage_variance": 0.04606008157134056
+        },
+        {
+          "n": 2048,
+          "threats": 36,
+          "dodges": 7,
+          "native_reward": 96.0,
+          "advantage_variance": 0.026115773245692253
+        },
+        {
+          "n": 8192,
+          "threats": 185,
+          "dodges": 49,
+          "native_reward": 413.0,
+          "advantage_variance": 0.047040075063705444
+        }
+      ]
+    },
+    {
+      "seed": 402,
+      "repeat": 1,
+      "inputs_sha256": "d05c2a5657e45dc0b01179cb267db8494f5ac67e707ca2812cb4925a451327b3",
+      "result_sha256": "3797104b2383ed8840d8a161f397a19fdf400cf5fc14fca07346c69a0884cca2",
+      "source_sha256": "4aa7a4f12d0188e2a03c165c437c3114d319b0444b0d9cba364292274f273f84",
+      "start": {
+        "seeds": {
+          "environment": 4115052905,
+          "policy": 2851483653
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 79,
+            "dodges": 59,
+            "rate": 0.0072021484375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 184,
+            "dodges": 56,
+            "rate": 0.0068359375
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -2.9802322387695312e-08,
+                "unclipped_loss": -2.9802322387695312e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004510102793574333,
+                "unclipped_loss": -0.004801006987690926,
+                "kl_uniform": 0.001906110905110836,
+                "clip_active": 0.042236328125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -5.4016709327697754e-08,
+                "unclipped_loss": -5.4016709327697754e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.000731905922293663,
+                "unclipped_loss": 0.0005714790895581245,
+                "kl_uniform": 0.001906110905110836,
+                "clip_active": 0.0472412109375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -2.9802322387695312e-08,
+                "unclipped_loss": -2.9802322387695312e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00319027341902256,
+                "unclipped_loss": -0.0031902771443128586,
+                "kl_uniform": 0.002038868609815836,
+                "clip_active": 0.0001220703125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -5.4016709327697754e-08,
+                "unclipped_loss": -5.4016709327697754e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0006087971851229668,
+                "unclipped_loss": 0.0006087971851229668,
+                "kl_uniform": 0.002038868609815836,
+                "clip_active": 0.0
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -2.9802322387695312e-08,
+                "unclipped_loss": -2.9802322387695312e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 1.8307939171791077e-05,
+                "unclipped_loss": 1.5407800674438477e-05,
+                "kl_uniform": 0.001204729895107448,
+                "clip_active": 0.0013427734375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -5.4016709327697754e-08,
+                "unclipped_loss": -5.4016709327697754e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0014211805537343025,
+                "unclipped_loss": -0.0014447392895817757,
+                "kl_uniform": 0.001204729895107448,
+                "clip_active": 0.0015869140625
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -2.9802322387695312e-08,
+                "unclipped_loss": -2.9802322387695312e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0012412741780281067,
+                "unclipped_loss": 0.0012412741780281067,
+                "kl_uniform": 0.0007132010068744421,
+                "clip_active": 0.0
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -5.4016709327697754e-08,
+                "unclipped_loss": -5.4016709327697754e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0003749243915081024,
+                "unclipped_loss": -0.0003749243915081024,
+                "kl_uniform": 0.0007132010068744421,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 38,
+          "dodges": 9,
+          "native_reward": 95.0,
+          "advantage_variance": 0.03471388295292854
+        },
+        {
+          "n": 2048,
+          "threats": 31,
+          "dodges": 5,
+          "native_reward": 108.0,
+          "advantage_variance": 0.019131621345877647
+        },
+        {
+          "n": 2048,
+          "threats": 51,
+          "dodges": 15,
+          "native_reward": 115.0,
+          "advantage_variance": 0.056656744331121445
+        },
+        {
+          "n": 2048,
+          "threats": 46,
+          "dodges": 15,
+          "native_reward": 92.0,
+          "advantage_variance": 0.05746467038989067
+        },
+        {
+          "n": 8192,
+          "threats": 170,
+          "dodges": 54,
+          "native_reward": 386.0,
+          "advantage_variance": 0.05739463493227959
+        }
+      ]
+    },
+    {
+      "seed": 403,
+      "repeat": 0,
+      "inputs_sha256": "2c6301fcce1dc206cdc3bbae707015da446a61aecc882c44ce35087e63cbf8e8",
+      "result_sha256": "9da89d07b050c0e82c9940ae4a8e3320e3017d46879a2d1eaa7276792aed8837",
+      "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+      "start": {
+        "seeds": {
+          "environment": 3467456119,
+          "policy": 2435956051
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 64,
+            "dodges": 56,
+            "rate": 0.0068359375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 158,
+            "dodges": 40,
+            "rate": 0.0048828125
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 1.0244548320770264e-08,
+                "unclipped_loss": 1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0046163639053702354,
+                "unclipped_loss": -0.006470160558819771,
+                "kl_uniform": 0.002164428122341633,
+                "clip_active": 0.09033203125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0046870708465576e-08,
+                "unclipped_loss": -4.0046870708465576e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0008872789330780506,
+                "unclipped_loss": -0.0015500388108193874,
+                "kl_uniform": 0.002164428122341633,
+                "clip_active": 0.0439453125
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 1.0244548320770264e-08,
+                "unclipped_loss": 1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005629266612231731,
+                "unclipped_loss": -0.005669401027262211,
+                "kl_uniform": 0.0019817999564111233,
+                "clip_active": 0.0093994140625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0046870708465576e-08,
+                "unclipped_loss": -4.0046870708465576e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0009956914000213146,
+                "unclipped_loss": -0.0010101553052663803,
+                "kl_uniform": 0.0019817999564111233,
+                "clip_active": 0.003173828125
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 1.0244548320770264e-08,
+                "unclipped_loss": 1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0007715439423918724,
+                "unclipped_loss": -0.000401805154979229,
+                "kl_uniform": 0.0016841620672494173,
+                "clip_active": 0.0732421875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0046870708465576e-08,
+                "unclipped_loss": -4.0046870708465576e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.00030688755214214325,
+                "unclipped_loss": -0.0002207402139902115,
+                "kl_uniform": 0.0016841620672494173,
+                "clip_active": 0.0355224609375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 1.0244548320770264e-08,
+                "unclipped_loss": 1.0244548320770264e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.000931951217353344,
+                "unclipped_loss": 0.000931951217353344,
+                "kl_uniform": 0.00014590904174838215,
+                "clip_active": 0.0
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0046870708465576e-08,
+                "unclipped_loss": -4.0046870708465576e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -8.718576282262802e-05,
+                "unclipped_loss": -8.718576282262802e-05,
+                "kl_uniform": 0.00014590904174838215,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 42,
+          "dodges": 13,
+          "native_reward": 110.0,
+          "advantage_variance": 0.05124855041503906
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "dodges": 12,
+          "native_reward": 114.0,
+          "advantage_variance": 0.046180520206689835
+        },
+        {
+          "n": 2048,
+          "threats": 40,
+          "dodges": 14,
+          "native_reward": 91.0,
+          "advantage_variance": 0.058033909648656845
+        },
+        {
+          "n": 2048,
+          "threats": 39,
+          "dodges": 11,
+          "native_reward": 115.0,
+          "advantage_variance": 0.04733702167868614
+        },
+        {
+          "n": 8192,
+          "threats": 162,
+          "dodges": 37,
+          "native_reward": 393.0,
+          "advantage_variance": 0.035157158970832825
+        }
+      ]
+    },
+    {
+      "seed": 403,
+      "repeat": 1,
+      "inputs_sha256": "20c2b26fe925ae35a80955d7f43baa2cc604fa623bc82ea6f44be4bf07ee49e8",
+      "result_sha256": "803dfe9189850d4ad12bf2930b068f67c9bfcbf0b251c4514b0b6c57ae8c64d1",
+      "source_sha256": "e73e7cd0a62c4e2df162b5ab2a1b1e5502f262a5ec29b581d2f811b7523c5f29",
+      "start": {
+        "seeds": {
+          "environment": 3748185678,
+          "policy": 1234462662
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 45,
+            "dodges": 38,
+            "rate": 0.004638671875
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 184,
+            "dodges": 61,
+            "rate": 0.0074462890625
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -1.862645149230957e-08,
+                "unclipped_loss": -1.862645149230957e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.003963937982916832,
+                "unclipped_loss": -0.004829866345971823,
+                "kl_uniform": 0.0026044719852507114,
+                "clip_active": 0.0875244140625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0007847016677260399,
+                "unclipped_loss": -0.001402299851179123,
+                "kl_uniform": 0.0026044719852507114,
+                "clip_active": 0.1097412109375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -1.862645149230957e-08,
+                "unclipped_loss": -1.862645149230957e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005098717287182808,
+                "unclipped_loss": -0.005342288874089718,
+                "kl_uniform": 0.0032694507390260696,
+                "clip_active": 0.0496826171875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0004694554954767227,
+                "unclipped_loss": -0.0006889887154102325,
+                "kl_uniform": 0.0032694507390260696,
+                "clip_active": 0.0311279296875
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -1.862645149230957e-08,
+                "unclipped_loss": -1.862645149230957e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.002220037393271923,
+                "unclipped_loss": 0.0013376884162425995,
+                "kl_uniform": 0.0019940671045333147,
+                "clip_active": 0.0615234375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.001690967008471489,
+                "unclipped_loss": -0.0025732433423399925,
+                "kl_uniform": 0.0019940671045333147,
+                "clip_active": 0.047607421875
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -1.862645149230957e-08,
+                "unclipped_loss": -1.862645149230957e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 3.85139137506485e-05,
+                "unclipped_loss": -0.00022076070308685303,
+                "kl_uniform": 0.0013364000478759408,
+                "clip_active": 0.041015625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.002090458758175373,
+                "unclipped_loss": -0.0023464588448405266,
+                "kl_uniform": 0.0013364000478759408,
+                "clip_active": 0.0174560546875
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 8,
+          "native_reward": 124.0,
+          "advantage_variance": 0.03106863610446453
+        },
+        {
+          "n": 2048,
+          "threats": 46,
+          "dodges": 10,
+          "native_reward": 95.0,
+          "advantage_variance": 0.03598133847117424
+        },
+        {
+          "n": 2048,
+          "threats": 44,
+          "dodges": 15,
+          "native_reward": 109.0,
+          "advantage_variance": 0.06070810928940773
+        },
+        {
+          "n": 2048,
+          "threats": 35,
+          "dodges": 8,
+          "native_reward": 99.0,
+          "advantage_variance": 0.03410410135984421
+        },
+        {
+          "n": 8192,
+          "threats": 172,
+          "dodges": 57,
+          "native_reward": 416.0,
+          "advantage_variance": 0.05150683596730232
+        }
+      ]
+    },
+    {
+      "seed": 404,
+      "repeat": 0,
+      "inputs_sha256": "d3a2b33fa0ba400649b730dd523b627e26418b99a18c692d308f1a943e1004de",
+      "result_sha256": "79d5c6de08b7ed2407713ee0d12eaae7b5818f28ed30dffe34970c0eb2e4c702",
+      "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+      "start": {
+        "seeds": {
+          "environment": 1570477220,
+          "policy": 134432881
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 59,
+            "dodges": 45,
+            "rate": 0.0054931640625
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 186,
+            "dodges": 47,
+            "rate": 0.0057373046875
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -2.60770320892334e-08,
+                "unclipped_loss": -2.60770320892334e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005159836262464523,
+                "unclipped_loss": -0.0054315850138664246,
+                "kl_uniform": 0.0023957211524248123,
+                "clip_active": 0.0465087890625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.1641532182693481e-08,
+                "unclipped_loss": -1.1641532182693481e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0013337479904294014,
+                "unclipped_loss": -0.0015452788211405277,
+                "kl_uniform": 0.0023957211524248123,
+                "clip_active": 0.0328369140625
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -2.60770320892334e-08,
+                "unclipped_loss": -2.60770320892334e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.006109811365604401,
+                "unclipped_loss": -0.007311560213565826,
+                "kl_uniform": 0.002880704589188099,
+                "clip_active": 0.137939453125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.1641532182693481e-08,
+                "unclipped_loss": -1.1641532182693481e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00041152769699692726,
+                "unclipped_loss": -0.0010756482370197773,
+                "kl_uniform": 0.002880704589188099,
+                "clip_active": 0.0677490234375
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -2.60770320892334e-08,
+                "unclipped_loss": -2.60770320892334e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005383079871535301,
+                "unclipped_loss": -0.005549827590584755,
+                "kl_uniform": 0.0017107364255934954,
+                "clip_active": 0.0281982421875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.1641532182693481e-08,
+                "unclipped_loss": -1.1641532182693481e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0007129982113838196,
+                "unclipped_loss": -0.000872545875608921,
+                "kl_uniform": 0.0017107364255934954,
+                "clip_active": 0.045166015625
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -2.60770320892334e-08,
+                "unclipped_loss": -2.60770320892334e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -5.6881457567214966e-05,
+                "unclipped_loss": -5.6881457567214966e-05,
+                "kl_uniform": 0.0009898508433252573,
+                "clip_active": 0.0
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -1.1641532182693481e-08,
+                "unclipped_loss": -1.1641532182693481e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0010944325476884842,
+                "unclipped_loss": -0.0010944325476884842,
+                "kl_uniform": 0.0009898508433252573,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 47,
+          "dodges": 11,
+          "native_reward": 122.0,
+          "advantage_variance": 0.04211832582950592
+        },
+        {
+          "n": 2048,
+          "threats": 29,
+          "dodges": 11,
+          "native_reward": 79.0,
+          "advantage_variance": 0.042884938418865204
+        },
+        {
+          "n": 2048,
+          "threats": 34,
+          "dodges": 8,
+          "native_reward": 99.0,
+          "advantage_variance": 0.0287180058658123
+        },
+        {
+          "n": 2048,
+          "threats": 39,
+          "dodges": 9,
+          "native_reward": 115.0,
+          "advantage_variance": 0.042384546250104904
+        },
+        {
+          "n": 8192,
+          "threats": 157,
+          "dodges": 41,
+          "native_reward": 401.0,
+          "advantage_variance": 0.04179421439766884
+        }
+      ]
+    },
+    {
+      "seed": 404,
+      "repeat": 1,
+      "inputs_sha256": "52a77bc76d6b82688052106427dd012e83f52ac7396002b8432cf4358176655b",
+      "result_sha256": "b6d86899eb51090e29e97ced4cd1b8d442cbcc94c26fd88e86e96ac455115d54",
+      "source_sha256": "f1d40e3b326421cbdf475bb673140f69f8ae9beb109dac65c868f1a15d35716f",
+      "start": {
+        "seeds": {
+          "environment": 2163460780,
+          "policy": 3388853935
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 65,
+            "dodges": 51,
+            "rate": 0.0062255859375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 182,
+            "dodges": 66,
+            "rate": 0.008056640625
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004880452528595924,
+                "unclipped_loss": -0.004944179207086563,
+                "kl_uniform": 0.0012591254198923707,
+                "clip_active": 0.015869140625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0004706084728240967,
+                "unclipped_loss": 0.0004108212888240814,
+                "kl_uniform": 0.0012591254198923707,
+                "clip_active": 0.0234375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.006469961255788803,
+                "unclipped_loss": -0.006715390831232071,
+                "kl_uniform": 0.001842288882471621,
+                "clip_active": 0.05322265625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0004428960382938385,
+                "unclipped_loss": -0.0006441548466682434,
+                "kl_uniform": 0.001842288882471621,
+                "clip_active": 0.032958984375
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0016371328383684158,
+                "unclipped_loss": 0.0015827659517526627,
+                "kl_uniform": 0.0010656268568709493,
+                "clip_active": 0.0042724609375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0007051713764667511,
+                "unclipped_loss": -0.0007364600896835327,
+                "kl_uniform": 0.0010656268568709493,
+                "clip_active": 0.005859375
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -7.450580596923828e-09,
+                "unclipped_loss": -7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00020637363195419312,
+                "unclipped_loss": -0.00020637363195419312,
+                "kl_uniform": 0.00010303808085154742,
+                "clip_active": 0.0
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": -4.0978193283081055e-08,
+                "unclipped_loss": -4.0978193283081055e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -6.525218486785889e-05,
+                "unclipped_loss": -6.525218486785889e-05,
+                "kl_uniform": 0.00010303808085154742,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 44,
+          "dodges": 15,
+          "native_reward": 106.0,
+          "advantage_variance": 0.06330257654190063
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "dodges": 13,
+          "native_reward": 112.0,
+          "advantage_variance": 0.05399829149246216
+        },
+        {
+          "n": 2048,
+          "threats": 37,
+          "dodges": 14,
+          "native_reward": 95.0,
+          "advantage_variance": 0.052481263875961304
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 9,
+          "native_reward": 98.0,
+          "advantage_variance": 0.03228761628270149
+        },
+        {
+          "n": 8192,
+          "threats": 167,
+          "dodges": 51,
+          "native_reward": 379.0,
+          "advantage_variance": 0.04812924936413765
+        }
+      ]
+    },
+    {
+      "seed": 405,
+      "repeat": 0,
+      "inputs_sha256": "4b347ad7b5fe69719a5fbc83afc98dc30b8194500ed66cf948b30c01522148a5",
+      "result_sha256": "b76b086b2e83ba8e0e04b0916b89717bee439fc800f90144d29b6bb2249d33a1",
+      "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+      "start": {
+        "seeds": {
+          "environment": 3342448433,
+          "policy": 2740589081
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 41,
+            "dodges": 33,
+            "rate": 0.0040283203125
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 169,
+            "dodges": 52,
+            "rate": 0.00634765625
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 4.6566128730773926e-09,
+                "unclipped_loss": 4.6566128730773926e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.004710612818598747,
+                "unclipped_loss": -0.004801488481462002,
+                "kl_uniform": 0.0023302400950342417,
+                "clip_active": 0.02490234375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.00021384097635746002,
+                "unclipped_loss": 0.00014685094356536865,
+                "kl_uniform": 0.0023302400950342417,
+                "clip_active": 0.0391845703125
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 4.6566128730773926e-09,
+                "unclipped_loss": 4.6566128730773926e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0061953263357281685,
+                "unclipped_loss": -0.006660575978457928,
+                "kl_uniform": 0.003519216785207391,
+                "clip_active": 0.105224609375
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.000629110261797905,
+                "unclipped_loss": -0.0009503904730081558,
+                "kl_uniform": 0.003519216785207391,
+                "clip_active": 0.0926513671875
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": 4.6566128730773926e-09,
+                "unclipped_loss": 4.6566128730773926e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0015817191451787949,
+                "unclipped_loss": -0.0022266884334385395,
+                "kl_uniform": 0.002654457464814186,
+                "clip_active": 0.0596923828125
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0009336443617939949,
+                "unclipped_loss": -0.0015612887218594551,
+                "kl_uniform": 0.002654457464814186,
+                "clip_active": 0.0679931640625
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": 4.6566128730773926e-09,
+                "unclipped_loss": 4.6566128730773926e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0016343984752893448,
+                "unclipped_loss": 0.0016342196613550186,
+                "kl_uniform": 0.0011694524437189102,
+                "clip_active": 0.000244140625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 7.450580596923828e-09,
+                "unclipped_loss": 7.450580596923828e-09,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0014957292005419731,
+                "unclipped_loss": -0.0014957292005419731,
+                "kl_uniform": 0.0011694524437189102,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 31,
+          "dodges": 6,
+          "native_reward": 91.0,
+          "advantage_variance": 0.022985363379120827
+        },
+        {
+          "n": 2048,
+          "threats": 45,
+          "dodges": 18,
+          "native_reward": 99.0,
+          "advantage_variance": 0.07491414994001389
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 11,
+          "native_reward": 111.0,
+          "advantage_variance": 0.041633740067481995
+        },
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 14,
+          "native_reward": 100.0,
+          "advantage_variance": 0.05329310894012451
+        },
+        {
+          "n": 8192,
+          "threats": 148,
+          "dodges": 40,
+          "native_reward": 363.0,
+          "advantage_variance": 0.03817001357674599
+        }
+      ]
+    },
+    {
+      "seed": 405,
+      "repeat": 1,
+      "inputs_sha256": "515227562125250c830d0e2bf82b51df384deed7c81af524babf60c587cf09aa",
+      "result_sha256": "d4727a0f5420a919702596a408e80a1c91487a6d98b9360d78ce9640c2546982",
+      "source_sha256": "d7466ddb42fa1608e53b9f6943b47dee99fbc056fa0a1af24b971e77c7bfdc74",
+      "start": {
+        "seeds": {
+          "environment": 1011608127,
+          "policy": 3040402114
+        },
+        "evaluations": {
+          "keep": {
+            "n": 8192,
+            "threats": 40,
+            "dodges": 30,
+            "rate": 0.003662109375
+          },
+          "actor": {
+            "n": 8192,
+            "threats": 154,
+            "dodges": 41,
+            "rate": 0.0050048828125
+          }
+        }
+      },
+      "cross": {
+        "native": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -1.471489667892456e-07,
+                "unclipped_loss": -1.471489667892456e-07,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0041915662586688995,
+                "unclipped_loss": -0.004463508725166321,
+                "kl_uniform": 0.0012811271008104086,
+                "clip_active": 0.0340576171875
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 2.2351741790771484e-08,
+                "unclipped_loss": 2.2351741790771484e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 9.388662874698639e-05,
+                "unclipped_loss": 1.797359436750412e-05,
+                "kl_uniform": 0.0012811271008104086,
+                "clip_active": 0.010009765625
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -1.471489667892456e-07,
+                "unclipped_loss": -1.471489667892456e-07,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.005013188347220421,
+                "unclipped_loss": -0.005134624429047108,
+                "kl_uniform": 0.0020127552561461926,
+                "clip_active": 0.0338134765625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 2.2351741790771484e-08,
+                "unclipped_loss": 2.2351741790771484e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0001574316993355751,
+                "unclipped_loss": -0.00022485572844743729,
+                "kl_uniform": 0.0020127552561461926,
+                "clip_active": 0.0093994140625
+              }
+            }
+          }
+        },
+        "dodge": {
+          "aged_full": {
+            "native": {
+              "0": {
+                "loss": -1.471489667892456e-07,
+                "unclipped_loss": -1.471489667892456e-07,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.0014520199038088322,
+                "unclipped_loss": -0.0018994258716702461,
+                "kl_uniform": 0.0016248389147222042,
+                "clip_active": 0.0484619140625
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 2.2351741790771484e-08,
+                "unclipped_loss": 2.2351741790771484e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.00048514362424612045,
+                "unclipped_loss": -0.0007555028423666954,
+                "kl_uniform": 0.0016248389147222042,
+                "clip_active": 0.06640625
+              }
+            }
+          },
+          "fresh_full": {
+            "native": {
+              "0": {
+                "loss": -1.471489667892456e-07,
+                "unclipped_loss": -1.471489667892456e-07,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": 0.0022319722920656204,
+                "unclipped_loss": 0.0022319722920656204,
+                "kl_uniform": 0.001511063426733017,
+                "clip_active": 0.0
+              }
+            },
+            "dodge": {
+              "0": {
+                "loss": 2.2351741790771484e-08,
+                "unclipped_loss": 2.2351741790771484e-08,
+                "kl_uniform": 0.0,
+                "clip_active": 0.0
+              },
+              "32": {
+                "loss": -0.000908365473151207,
+                "unclipped_loss": -0.000908365473151207,
+                "kl_uniform": 0.001511063426733017,
+                "clip_active": 0.0
+              }
+            }
+          }
+        }
+      },
+      "support": [
+        {
+          "n": 2048,
+          "threats": 41,
+          "dodges": 12,
+          "native_reward": 118.0,
+          "advantage_variance": 0.04544226825237274
+        },
+        {
+          "n": 2048,
+          "threats": 45,
+          "dodges": 9,
+          "native_reward": 100.0,
+          "advantage_variance": 0.0358181893825531
+        },
+        {
+          "n": 2048,
+          "threats": 49,
+          "dodges": 13,
+          "native_reward": 113.0,
+          "advantage_variance": 0.04850152134895325
+        },
+        {
+          "n": 2048,
+          "threats": 44,
+          "dodges": 7,
+          "native_reward": 94.0,
+          "advantage_variance": 0.025143686681985855
+        },
+        {
+          "n": 8192,
+          "threats": 163,
+          "dodges": 55,
+          "native_reward": 371.0,
+          "advantage_variance": 0.05757945030927658
+        }
+      ]
+    }
+  ]
+}

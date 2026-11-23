@@ -1,0 +1,25 @@
+{
+  "files": {
+    "sources.json": "34aec65891ee8f90d4e9e0cf0e2d8ea6e7974b0da7ede77fc54f800fb05bbdd8",
+    "summary.json": "6ff9f7fa19583bf9d381df6b05492194e01e29cafc0db2f1fdfe4c88e02d35bb",
+    "oracle.json": "e4c167db8f2f6d5c443f2bed14d835cfece49f9cfc44a0e9873f2007b206682a",
+    "dependency_manifest.json": "d1616feb65cf77e76aa8c9ffb685b1af40dea9387129d19e5fc63e6042caf48c",
+    "calibration_sources.json": "28e20b785bda35a5ba7e83cf745657955fce4bdd046ef3b3e9033b65d85e5054",
+    "calibration_dodge.json": "c1fb7f45cea36804bc817e21ef10bae88acee187858816ad12bb8e185fdd4beb"
+  },
+  "git_lf_files": {
+    "sources.json": "5e395293a00f0ae789fbab113e3b6bac0337587bda0d43509c671a651a525f6d",
+    "summary.json": "a131743dd95c327e5d035a03b28f3e17c5bc29720de7395a35356d5ccfc1da2b",
+    "oracle.json": "5cd111e1d6363458d2706083a4a3efd1d13e10bbc83cb62740ac5dcbf747be26",
+    "dependency_manifest.json": "bad22a96162ec902d0354618d385dd0a3156e20c8f7c660bf89af59603561bcb",
+    "calibration_sources.json": "cd6b74de736bff1ddf2c100f018cc2ccdba3b177c92d0438ad27e44c20b5a3a4",
+    "calibration_dodge.json": "3f57f1339aa4cc112dae6b9d6f19efc540d914aa3262d708e2cd2b2ef259b4d6"
+  },
+  "source_root": "runs/causal-trainability/sprint07_invaders_sources_v1",
+  "diagnostic_root": "runs/causal-trainability/sprint07_invaders_dodge_v1",
+  "source_sha256": "bbc52e1ce336a7f5362be9abd2da3ab0d445a8223ca7ad50b82b0402b2625ed6",
+  "raw_summary_sha256": "3c92703989b22f72fb615cec9011b31a2511da631cc275ffd5ef794087406732",
+  "data_gate_sha256": "c7224d1940fab4dd46ecd1412b4450af7e45bb35c70b3b11a34ba57a8d5ccc6b",
+  "cross_evaluations_recomputed": 192,
+  "start_evaluations_recomputed": 24
+}
