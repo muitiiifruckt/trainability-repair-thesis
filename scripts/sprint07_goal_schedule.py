@@ -14,17 +14,17 @@ from causal_trainability import hybrids
 from causal_trainability.ppo_minatar import PPO, VecMinAtar, seed_of
 from causal_trainability.sprint03_live import atomic_json, digest
 from causal_trainability.sprint04_pilot import fingerprint
-from causal_trainability.telemetry import Telemetry, code_revision, config_hash, record_artifact
+from causal_trainability.telemetry import Telemetry, TelemetryStore, code_revision, config_hash, record_artifact
 from scripts import sprint07_independent_reward as base
 
 
 sources, runner, read = base.sources, base.runner, base.read
 transfer = sources.transfer
-OUT = transfer.ROOT / "runs/causal-trainability/sprint07_goal_schedule_v2"
+OUT = transfer.ROOT / "runs/causal-trainability/sprint07_goal_schedule_v3"
 PROTOCOL = transfer.ROOT / "notes/sprint07_goal_schedule.md"
 SCHEDULES = {"blocked": "AAAABBBB", "alternating": "ABABABAB"}
 ARMS, SEEDS, TECH = tuple(SCHEDULES), sources.SEEDS, (100, 101)
-BATCH, BLOCK, TECH_BLOCK = 1024, 16384, 4096
+BATCH, BLOCK, TECH_BLOCK = 1024, 16384, 8192
 
 
 class RewardGame:
@@ -118,6 +118,34 @@ def load_input(seed, technical):
     return weights, cfg, sha
 
 
+def train_schedule(agent, logging):
+    cfg = agent.cfg
+    arm = cfg["run_name"]
+    store = TelemetryStore(agent.out, "curriculum") if logging else None
+    every = cfg["telemetry_every"]
+    telemetry = Telemetry(agent.out, arm, agent.model.layers(), agent.optimizer, every=every,
+                          meta=dict(kind="s07_goal_schedule", config_hash=config_hash(cfg)),
+                          enabled=logging, store=store)
+    block_updates = cfg["block_steps"] // BATCH
+    telemetry.step(0, force=True)
+    telemetry.snapshot(0, agent.model, agent.optimizer)
+    for agent.iteration in range(1, agent.iterations + 1):
+        batch = agent.rollout()
+        if agent.iteration in (1, agent.iterations):
+            agent.checkpoint("age0.00" if agent.iteration == 1 else "age1.00")
+        updates = agent.learn(batch)
+        if logging and agent.iteration % every == 0:
+            telemetry.step(agent.iteration, metrics=dict(updates, env_steps=agent.global_step))
+        if logging and agent.iteration % block_updates == 0:
+            telemetry.snapshot(agent.iteration, agent.model, agent.optimizer)
+    if store is not None:
+        store.close()
+
+
+def boundary_states(folder):
+    return torch.load(folder / "snapshots/curriculum.pt", weights_only=True, map_location="cpu")
+
+
 def check(folder, expected, identity):
     row = read(folder / "result.json")
     assert row["identity"] == identity and all(row[k] == v for k, v in expected.items()) and row["replay_equal"]
@@ -137,16 +165,14 @@ def check(folder, expected, identity):
         arm = row["arm"]
         every = row["config"]["block_steps"] // BATCH
         points = list(range(every, row["config"]["total_steps"] // BATCH + 1, every))
-        assert {f"snapshots/{arm}_u{u}.pt" for u in (0,*points)} <= files["artifacts"].keys()
+        telemetry_path = "telemetry/curriculum.jsonl"
+        assert {telemetry_path, "snapshots/curriculum.pt"} <= files["artifacts"].keys()
+        assert set(boundary_states(folder)) == {f"{arm}_u{u}" for u in (0, *points)}
         telemetry_every = row["config"]["telemetry_every"]
-        trace_points = [p for p in points if p % telemetry_every == 0]
-        for label, updates in (("initial", [0]), (arm, trace_points)):
-            log = f"telemetry/{label}.jsonl"
-            assert log in files["artifacts"]
-            trace = list(map(json.loads, (folder / log).read_text(encoding="utf-8").splitlines()))
-            assert [r["update"] for r in trace] == updates
-            assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in trace)
-            assert all("adam_step" in layer for r in trace for layer in r["layers"].values())
+        trace = list(map(json.loads, (folder / telemetry_path).read_text(encoding="utf-8").splitlines()))
+        assert [r["update"] for r in trace] == [0, *(p for p in points if p % telemetry_every == 0)]
+        assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in trace)
+        assert all("adam_step" in layer for r in trace for layer in r["layers"].values())
     return row
 
 
@@ -162,11 +188,7 @@ def run(folder, seed, arm, source, block, logging):
     torch.save(dict(theta0=agent.theta0), folder / "theta0.pt")
     record_artifact(folder, folder / "theta0.pt", "theta0")
     started = perf_counter()
-    telemetry = Telemetry(folder, "initial", agent.model.layers(), agent.optimizer, every=cfg["telemetry_every"],
-                          meta=dict(kind="s07_goal_schedule_initial", config_hash=config_hash(cfg)), enabled=logging)
-    telemetry.step(0, force=True)
-    telemetry.close()
-    agent.train(telemetry_enabled=logging)
+    train_schedule(agent, logging)
     seconds = perf_counter() - started
     assert torch.equal(rng, torch.get_rng_state()) and agent.global_step == cfg["total_steps"]
     raw = torch.stack(agent.curves)
@@ -271,8 +293,7 @@ def science(pool):
         snapshots = []
         for arm in ARMS:
             folder,_ = sealed(root/f"s{seed}"/arm, dict(seed=seed,arm=arm,logging=True), contract())
-            point = folder/f"snapshots/{arm}_u{BLOCK//BATCH}.pt"
-            snapshots.append(fingerprint(torch.load(point,weights_only=True)))
+            snapshots.append(fingerprint(boundary_states(folder)[f"{arm}_u{BLOCK//BATCH}"]))
         assert snapshots[0] == snapshots[1]
     atomic_json(OUT/"summary.json", dict(identity=contract(), rows=rows, gate_sha256=digest(gate_path), matched_first_blocks=6))
 

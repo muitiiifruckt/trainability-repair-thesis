@@ -2,7 +2,7 @@
 
 ## Дополнение к спринту 07 — история переключений целей
 
-Продолжения Breakout 300–305 на `AAAABBBB` и `ABABABAB`, корень `runs/causal-trainability/sprint07_goal_schedule_v2`. Запускать `.venv/Scripts/python.exe -m scripts.sprint07_goal_schedule calibrate`, затем `science`. При возобновлении сначала проверять живые процессы и запечатанные ветки. После продолжений — диагностика на общем потоке на новой цели справа. [Протокол](../notes/sprint07_goal_schedule.md)
+Продолжения Breakout 300–305 на `AAAABBBB` и `ABABABAB`, корень `runs/causal-trainability/sprint07_goal_schedule_v3`. Запускать `.venv/Scripts/python.exe -m scripts.sprint07_goal_schedule calibrate`, затем `science`. При возобновлении сначала проверять живые процессы и запечатанные ветки. После продолжений — диагностика на общем потоке на новой цели справа. [Протокол](../notes/sprint07_goal_schedule.md)
 
 ## Дополнение к спринту 07 — живой сброс тела при общей политике
 
