@@ -4,7 +4,7 @@
 
 Фиксированное попарное сравнение архитектур на seeds 300–305 с одинаковыми индексами среды. Обучены шесть источников по 999 424 перехода с побитовой проверкой последнего обновления. Корень `runs/causal-trainability/sprint07_layernorm_sources_v1`, заморозка `cab5572`. [Протокол](../notes/sprint07_goal_schedule_layernorm.md)
 
-Далее повтор расписаний командой `.venv/Scripts/python.exe -m scripts.sprint07_layernorm_schedule calibrate`, затем `science`. Диагностика на тех же запечатанных данных, что для CNN, командами `.venv/Scripts/python.exe -m scripts.sprint07_layernorm_probe calibrate` и `science`. Корни `runs/causal-trainability/sprint07_layernorm_schedule_v1` и `runs/causal-trainability/sprint07_layernorm_probe_v1`. Разность контрастов считается попарно по шести seeds.
+Расписания завершены в `runs/causal-trainability/sprint07_layernorm_schedule_v1`, заморозка `620c88d`. Диагностика на тех же запечатанных данных, что для CNN, командами `.venv/Scripts/python.exe -m scripts.sprint07_layernorm_probe calibrate` и `science`. Корень `runs/causal-trainability/sprint07_layernorm_probe_v2`. Разность контрастов считается попарно по шести seeds.
 
 ## Дополнение к спринту 07 — история переключений целей
 

@@ -1,5 +1,6 @@
 """Compare CNN and CNN+LayerNorm bodies on the same archived transitions."""
 import argparse
+import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -10,14 +11,28 @@ import torch
 
 from causal_trainability.sprint03_live import atomic_json, digest
 from causal_trainability.sprint04_pilot import fingerprint
-from causal_trainability.telemetry import code_revision, config_hash, record_artifact
+from causal_trainability.telemetry import Telemetry, TelemetryStore, code_revision, config_hash, record_artifact
 from scripts import sprint07_goal_schedule_probe as original
 from scripts import sprint07_layernorm_schedule as schedule
 
 
 sources, runner, read = schedule.sources, schedule.runner, schedule.read
-OUT = schedule.transfer.ROOT / "runs/causal-trainability/sprint07_layernorm_probe_v1"
+OUT = schedule.transfer.ROOT / "runs/causal-trainability/sprint07_layernorm_probe_v2"
 SEEDS, TECH, REPEATS = sources.SEEDS, sources.TECH, original.REPEATS
+
+
+class CellTrace:
+    def __init__(self, folder, store, label, cfg):
+        self.folder, self.store, self.label, self.cfg = folder, store, label, cfg
+
+    def log(self, _arm, update, agent):
+        if update == 0:
+            self.telemetry = Telemetry(self.folder, self.label, agent.model.layers(), agent.optimizer,
+                                       every=16, meta=dict(kind="s07_ln_probe", config_hash=config_hash(self.cfg)),
+                                       store=self.store)
+        if update in original.PROBE_POINTS:
+            self.telemetry.step(update, force=True)
+            self.telemetry.snapshot(update, agent.model, agent.optimizer)
 
 
 @lru_cache(maxsize=1)
@@ -78,11 +93,39 @@ def common_data(seed, repeat, technical):
 def verify(folder, expected):
     row = read(folder / "result.json")
     assert row["identity"] == contract() and all(row[k] == v for k, v in expected.items())
-    for goal, trial in row["goals"].items():
+    for trial in row["goals"].values():
         assert trial["config"]["arch"] == sources.ARCH
         assert trial["config_sha256"] == config_hash(trial["config"])
-        original.verify_goal(folder / goal, trial)
+    assert digest(folder / "targets.pt") == row["targets_sha256"]
+    assert digest(folder / "artifacts.jsonl") == row["artifacts_sha256"]
+    if row["logging"]:
+        snapshots(folder, row)
     return row
+
+
+def snapshots(folder, row):
+    index = (folder / "artifacts.jsonl").read_text(encoding="utf-8").splitlines()
+    files = {entry["path"]: entry["sha256"] for entry in map(json.loads, index)}
+    assert all(digest(folder / name) == sha for name, sha in files.items())
+    trace_path = "telemetry/layernorm_probe.jsonl"
+    bundle_path = "snapshots/layernorm_probe.pt"
+    assert {trace_path, bundle_path, "runs_index.jsonl", "targets.pt"} <= files.keys()
+    trace = list(map(json.loads, (folder / trace_path).read_text(encoding="utf-8").splitlines()))
+    packed = torch.load(folder / bundle_path, weights_only=True, map_location="cpu")
+    names = [f"{goal}_{arm}" for goal in original.GOALS for arm in original.CELLS]
+    assert set(packed) == {f"{name}_u{u}" for name in names for u in original.PROBE_POINTS}
+    assert len(trace) == len(packed)
+    for goal in original.GOALS:
+        for arm in original.CELLS:
+            label = f"{goal}_{arm}"
+            entries = [r for r in trace if r["run_id"] == label]
+            assert tuple(r["update"] for r in entries) == original.PROBE_POINTS
+            assert all(set(r["layers"]) == {"conv", "fc", "actor", "critic"} for r in entries)
+            assert all("adam_step" in r["layers"][k] for r in entries[1:] for k in ("conv", "fc", "actor"))
+            final = packed[f"{label}_u32"]
+            state = {k: final[k] for k in ("model", "optimizer")}
+            assert fingerprint(state) == row["goals"][goal]["cells"][arm]["state"]
+    return packed
 
 
 def experiment(job, seed, repeat, weights, logging, technical):
@@ -100,30 +143,34 @@ def experiment(job, seed, repeat, weights, logging, technical):
     folder = job / f"attempt_{len(list(job.glob('attempt_*'))):03d}"
     folder.mkdir(parents=True)
     rng = torch.get_rng_state().clone()
+    store = TelemetryStore(folder, "layernorm_probe") if logging else None
     goals = {}
     for goal, stream in streams.items():
         cfg = dict(arch["goals"]["left"]["configs"][0], reward_goal=goal, arch=sources.ARCH)
-        trial = folder / goal
-        trial.mkdir()
-        logger = original.ProbeLogger(trial, cfg) if logging else None
         cells = {}
         for arm in original.CELLS:
             weights_now = theta0 if arm == "fresh" else states[arm]["model"]
-            logs = original.age_probe.AgeLogger(logger, arm) if logger is not None else None
-            cells[arm] = runner.cell("aged_full", cfg, trial, dict(model=weights_now),
+            logs = CellTrace(folder, store, f"{goal}_{arm}", cfg) if store is not None else None
+            cells[arm] = runner.cell("aged_full", cfg, folder, dict(model=weights_now),
                                      stream[:-1], stream[-1], expected["order"], logs)
-        if logger is not None:
-            logger.close()
         assert len({v["scores"]["0"]["loss"] for v in cells.values()}) == len({v["generator"] for v in cells.values()}) == 1
-        torch.save([{k: b[k] for k in ("raw_rewards", "advantages")} for b in stream], trial / "targets.pt")
-        record_artifact(trial, trial / "targets.pt", "targets_on_archived_transitions")
-        goals[goal] = dict(cells=cells, logging=logging, config=cfg, config_sha256=config_hash(cfg),
-                           index_sha256=digest(trial/"artifacts.jsonl"), batch_hashes=[fingerprint(b) for b in stream])
+        goals[goal] = dict(cells=cells, config=cfg, config_sha256=config_hash(cfg),
+                           batch_hashes=[fingerprint(b) for b in stream])
+    if store is not None:
+        store.close()
+        for file in ("runs_index.jsonl", "revision.json"):
+            record_artifact(folder, folder / file, "telemetry_index")
+    targets = {goal: [{k: b[k] for k in ("raw_rewards", "advantages")} for b in stream]
+               for goal, stream in streams.items()}
+    torch.save(targets, folder / "targets.pt")
+    record_artifact(folder, folder / "targets.pt", "targets_on_archived_transitions")
     ev_cfg = dict(arch["goals"]["left"]["configs"][1], arch=sources.ARCH)
     start = original.starts(folder, ev_cfg, seed, repeat, states, theta0)
     assert torch.equal(rng, torch.get_rng_state())
     path = folder / "result.json"
-    atomic_json(path, dict(**expected, identity=contract(), goals=goals, start=start))
+    atomic_json(path, dict(**expected, identity=contract(), goals=goals, start=start,
+                           targets_sha256=digest(folder / "targets.pt"),
+                           artifacts_sha256=digest(folder / "artifacts.jsonl")))
     row = verify(folder, expected)
     atomic_json(seal_path, dict(attempt=folder.name, sha256=digest(path)))
     if not technical:
