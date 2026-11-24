@@ -1,38 +1,26 @@
 """Compare CNN and CNN+LayerNorm bodies on the same archived transitions."""
 import argparse
+import hashlib
+import io
 import json
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
-from time import perf_counter
+from time import perf_counter, sleep
 
 import torch
 
 from causal_trainability.sprint03_live import atomic_json, digest
 from causal_trainability.sprint04_pilot import fingerprint
-from causal_trainability.telemetry import Telemetry, TelemetryStore, code_revision, config_hash, record_artifact
+from causal_trainability.telemetry import code_revision, config_hash, record_artifact
 from scripts import sprint07_goal_schedule_probe as original
 from scripts import sprint07_layernorm_schedule as schedule
 
 
 sources, runner, read = schedule.sources, schedule.runner, schedule.read
-OUT = schedule.transfer.ROOT / "runs/causal-trainability/sprint07_layernorm_probe_v2"
+OUT = schedule.transfer.ROOT / "runs/causal-trainability/sprint07_layernorm_probe_v3"
 SEEDS, TECH, REPEATS = sources.SEEDS, sources.TECH, original.REPEATS
-
-
-class CellTrace:
-    def __init__(self, folder, store, label, cfg):
-        self.folder, self.store, self.label, self.cfg = folder, store, label, cfg
-
-    def log(self, _arm, update, agent):
-        if update == 0:
-            self.telemetry = Telemetry(self.folder, self.label, agent.model.layers(), agent.optimizer,
-                                       every=16, meta=dict(kind="s07_ln_probe", config_hash=config_hash(self.cfg)),
-                                       store=self.store)
-        if update in original.PROBE_POINTS:
-            self.telemetry.step(update, force=True)
-            self.telemetry.snapshot(update, agent.model, agent.optimizer)
 
 
 @lru_cache(maxsize=1)
@@ -106,13 +94,24 @@ def verify(folder, expected):
 def snapshots(folder, row):
     index = (folder / "artifacts.jsonl").read_text(encoding="utf-8").splitlines()
     files = {entry["path"]: entry["sha256"] for entry in map(json.loads, index)}
-    assert all(digest(folder / name) == sha for name, sha in files.items())
-    trace_path = "telemetry/layernorm_probe.jsonl"
-    bundle_path = "snapshots/layernorm_probe.pt"
+    trace_path = "telemetry/actor_probe.jsonl"
+    bundle_path = runner.SNAPSHOTS
     assert {trace_path, bundle_path, "runs_index.jsonl", "targets.pt"} <= files.keys()
+    assert all(digest(folder / name) == sha for name, sha in files.items() if name != bundle_path)
     trace = list(map(json.loads, (folder / trace_path).read_text(encoding="utf-8").splitlines()))
-    packed = torch.load(folder / bundle_path, weights_only=True, map_location="cpu")
     names = [f"{goal}_{arm}" for goal in original.GOALS for arm in original.CELLS]
+    data = (folder / bundle_path).read_bytes()
+    assert hashlib.sha256(data).hexdigest() == files[bundle_path]
+    frames = memoryview(data)
+    packed = {}
+    for label in names:
+        size = int.from_bytes(frames[:8], "little")
+        assert 0 < size <= len(frames) - 8
+        part = torch.load(io.BytesIO(frames[8:8 + size]), weights_only=True, map_location="cpu")
+        assert set(part) == {f"{label}_u{u}" for u in original.PROBE_POINTS}
+        packed.update(part)
+        frames = frames[8 + size:]
+    assert not frames
     assert set(packed) == {f"{name}_u{u}" for name in names for u in original.PROBE_POINTS}
     assert len(trace) == len(packed)
     for goal in original.GOALS:
@@ -129,6 +128,7 @@ def snapshots(folder, row):
 
 
 def experiment(job, seed, repeat, weights, logging, technical):
+    started = perf_counter()
     states, theta0, provenance = weights
     arch, streams, support, prior_sha = common_data(seed, repeat, technical)
     expected = dict(seed=seed, repeat=repeat, logging=logging, technical=technical,
@@ -143,21 +143,25 @@ def experiment(job, seed, repeat, weights, logging, technical):
     folder = job / f"attempt_{len(list(job.glob('attempt_*'))):03d}"
     folder.mkdir(parents=True)
     rng = torch.get_rng_state().clone()
-    store = TelemetryStore(folder, "layernorm_probe") if logging else None
+    cfgs = {goal: dict(arch["goals"]["left"]["configs"][0], reward_goal=goal, arch=sources.ARCH)
+            for goal in original.GOALS}
+    logger = original.ProbeLogger(folder, cfgs["left"]) if logging else None
+    if logger is not None:
+        logger.cfg_hash = config_hash(cfgs)
     goals = {}
     for goal, stream in streams.items():
-        cfg = dict(arch["goals"]["left"]["configs"][0], reward_goal=goal, arch=sources.ARCH)
+        cfg = cfgs[goal]
         cells = {}
         for arm in original.CELLS:
             weights_now = theta0 if arm == "fresh" else states[arm]["model"]
-            logs = CellTrace(folder, store, f"{goal}_{arm}", cfg) if store is not None else None
+            logs = original.age_probe.AgeLogger(logger, f"{goal}_{arm}") if logger is not None else None
             cells[arm] = runner.cell("aged_full", cfg, folder, dict(model=weights_now),
                                      stream[:-1], stream[-1], expected["order"], logs)
         assert len({v["scores"]["0"]["loss"] for v in cells.values()}) == len({v["generator"] for v in cells.values()}) == 1
         goals[goal] = dict(cells=cells, config=cfg, config_sha256=config_hash(cfg),
                            batch_hashes=[fingerprint(b) for b in stream])
-    if store is not None:
-        store.close()
+    if logger is not None:
+        logger.close()
         for file in ("runs_index.jsonl", "revision.json"):
             record_artifact(folder, folder / file, "telemetry_index")
     targets = {goal: [{k: b[k] for k in ("raw_rewards", "advantages")} for b in stream]
@@ -167,10 +171,11 @@ def experiment(job, seed, repeat, weights, logging, technical):
     ev_cfg = dict(arch["goals"]["left"]["configs"][1], arch=sources.ARCH)
     start = original.starts(folder, ev_cfg, seed, repeat, states, theta0)
     assert torch.equal(rng, torch.get_rng_state())
+    seconds = perf_counter() - started
     path = folder / "result.json"
     atomic_json(path, dict(**expected, identity=contract(), goals=goals, start=start,
                            targets_sha256=digest(folder / "targets.pt"),
-                           artifacts_sha256=digest(folder / "artifacts.jsonl")))
+                           artifacts_sha256=digest(folder / "artifacts.jsonl"), seconds=seconds))
     row = verify(folder, expected)
     atomic_json(seal_path, dict(attempt=folder.name, sha256=digest(path)))
     if not technical:
@@ -184,11 +189,16 @@ def work(i, root, tasks, logging, technical):
         os.environ["THESIS_ACTOR_PROBE_CPUS"] = ",".join(map(str, cores))
         runner.base.pin_thread(cores[0])
     states = {s: load_weights(s, technical) for s in {seed for seed, _ in tasks}}
+    if technical:
+        atomic_json(root / f"ready{i}.json", dict(slot=i))
+        deadline = perf_counter() + 60
+        while not (root / f"ready{1-i}.json").exists():
+            if perf_counter() > deadline:
+                raise TimeoutError("The other calibration worker did not reach the start barrier")
+            sleep(.01)
     rows = []
     for seed, repeat in tasks:
-        before = perf_counter()
-        result = experiment(root / f"s{seed}/r{repeat}", seed, repeat, states[seed], logging, technical)
-        rows.append(dict(result, seconds=perf_counter() - before) if technical else result)
+        rows.append(experiment(root / f"s{seed}/r{repeat}", seed, repeat, states[seed], logging, technical))
     return rows
 
 
