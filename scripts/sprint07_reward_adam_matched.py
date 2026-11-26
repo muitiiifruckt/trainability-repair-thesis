@@ -15,9 +15,10 @@ from scripts import sprint07_reward_adam as adam
 
 
 live, runner, paired, read = adam.live, adam.runner, adam.paired, adam.read
-OUT = live.ROOT / "runs/causal-trainability/sprint07_reward_adam_matched_v2"
+OUT = live.ROOT / "runs/causal-trainability/sprint07_reward_adam_matched_v3"
 PROTOCOL = live.ROOT / "notes/sprint07_reward_adam_matched.md"
 ARMS, SEEDS, TECH, REPEATS, STEPS, STICKY = adam.ARMS, adam.SEEDS, adam.TECH, adam.REPEATS, adam.STEPS, adam.STICKY
+CAL_REPEATS = (0, 1, 2, 3)
 
 
 class MatchedActor(MatchedPolicy):
@@ -45,7 +46,8 @@ def contract():
                 matched_verifier=paired.__file__,
                 prior=adam.OUT / "summary.json", prior_forecast=adam.OUT / "forecast.json")
     return dict(files={k: digest(v) for k, v in deps.items()}, revision=code_revision(), seeds=list(SEEDS),
-                arms=list(ARMS), repeats=list(REPEATS), sticky=STICKY, steps=STEPS, margin=adam.MARGIN)
+                arms=list(ARMS), repeats=list(REPEATS), calibration_repeats=list(CAL_REPEATS),
+                sticky=STICKY, steps=STEPS, margin=adam.MARGIN)
 
 
 def initialize(folder, seed, repeat, arm, weights, cfg):
@@ -176,6 +178,14 @@ def launch(pool, path, specs, flags, tech, steps=STEPS):
     return runner.run_concurrent(pool, path, specs, flags, tech, run_group=partial(group,steps=steps))["rows"]
 
 
+def passes(samples):
+    expected = [(s, r) for r in CAL_REPEATS for s in TECH]
+    if [(x["seed"], x["repeat"]) for x in samples] != expected:
+        return False
+    overhead = [x["on"] / x["off"] - 1 for x in samples]
+    return all(x["bit_equal"] for x in samples) and max(mean(overhead), median(overhead)) <= .05
+
+
 def calibrate():
     probe()
     root = OUT / "calibration"
@@ -186,8 +196,8 @@ def calibrate():
         records = {}
         for arm in ARMS:
             values = []
-            for repeat in REPEATS:
-                flags = (not repeat, bool(repeat))
+            for repeat in CAL_REPEATS:
+                flags = (repeat % 2 == 0, repeat % 2 == 1)
                 rows = []
                 for stage, modes in enumerate((flags, flags[::-1])):
                     path = attempt/arm/f"r{repeat}/{stage}"
@@ -201,7 +211,7 @@ def calibrate():
                 print("CAL",arm,repeat,[round(100*(x["on"]/x["off"]-1),2) for x in values[-2:]],flush=True)
             records[arm]=values
             atomic_json(attempt/"timing.json",records)
-    passed = all(adam.passes(v) for v in records.values())
+    passed = all(passes(v) for v in records.values())
     atomic_json(root/"summary.json",dict(identity=contract(),samples=records,attempt=attempt.name,
                                          probe_sha256=digest(OUT/"probe.json"),passed=passed))
     print("GATE",passed,flush=True)
@@ -261,7 +271,7 @@ def science():
     path = OUT/"calibration/summary.json"
     gate = read(path)
     assert gate["identity"] == contract() and gate["passed"] and gate["probe_sha256"] == digest(OUT/"probe.json")
-    assert all(adam.passes(gate["samples"][a]) for a in ARMS)
+    assert set(gate["samples"]) == set(ARMS) and all(passes(gate["samples"][a]) for a in ARMS)
     forecasts, sha = checked_forecast()
     root = OUT/"science"
     queue = root/f"queue_{len(list(root.glob('queue_*'))):03d}"

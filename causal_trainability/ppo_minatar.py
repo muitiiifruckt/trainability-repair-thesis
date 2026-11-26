@@ -330,14 +330,14 @@ class PPO:
                                      "global_step": self.global_step, "iteration": self.iteration}) + "\n")
         return path
 
-    def train(self, telemetry_enabled=True, resume=False, *, telemetry_revision=None):
+    def train(self, telemetry_enabled=True, resume=False):
         """Train to the budget; with resume=True continue a restored checkpoint, starting with its rollout."""
         cfg = self.cfg
         self.out.mkdir(parents=True, exist_ok=True)
         reference = reference_batch(cfg)
         run_id = cfg.get("run_name") or f"ppo_{cfg['game']}_{cfg['arch']}_s{cfg['seed']}"
         telemetry = Telemetry(self.out, run_id, self.model.layers(), self.optimizer, every=cfg["telemetry_every"],
-                              enabled=telemetry_enabled, revision=telemetry_revision,
+                              enabled=telemetry_enabled,
                               meta={"kind": cfg.get("run_kind", "ppo_source"), "game": cfg["game"], "arch": cfg["arch"],
                                     "seed": cfg["seed"], "shift": cfg.get("shift"), "config_hash": config_hash(cfg)})
         snapshot_at = {round(f * self.iterations) for f in cfg["snapshot_fractions"]}
