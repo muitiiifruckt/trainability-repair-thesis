@@ -1,0 +1,22 @@
+{
+  "files": {
+    "calibration.json": "827b967a2585c39124a1e3f004842f9cceb185449df0c9b9c656e4a27ffe7414",
+    "forecast.json": "faf1eea8a7c58197d8277b905f78bd03004e26628d943c1eba48977708050151",
+    "forecast_verified.json": "ef3565375f9eb098f6a798b04d80e78262d4aa7390649d71777000f4d92f8c01",
+    "dependency_manifest.json": "434f4bccd820a9181760b42169047ecec7f183f0f5d4a10aaafc8bb1cdda818c",
+    "summary.json": "105a3e4749553a803e4df669193e58d1e5278ec6354add40d8db8b8389ced74b"
+  },
+  "git_lf_files": {
+    "calibration.json": "0695ab079ef612193783137acb80e2779743647f6d5ecb2701485dea2ec4d6b8",
+    "forecast.json": "73a201dc21e2d825b76574a36aa7ae2578572eaa7def9d6b9d4f015b5de6f561",
+    "forecast_verified.json": "cfe35ea460315bb64f2b84bd2705e380a1e1625a531e4bc075f2eed412e215d3",
+    "dependency_manifest.json": "1c46c019ee367d778c11ef56617454697f64f3f612b25f3eafe54a50a8e37058",
+    "summary.json": "f7faa0dfb93d4bba0915b9699ca3025c49eecdc2a2e4d794ebdd92f28518331f"
+  },
+  "run_root": "runs/causal-trainability/sprint07_reward_adam_v1",
+  "raw_summary_sha256": "aa650d3e151c7a778ac6556c5102be21853e8d58e535c0d3baa9b68b6fd152d0",
+  "matched_rollout_triplets": 12,
+  "raw_branches_recomputed": 36,
+  "final_update_replays": 36,
+  "forecast_checkpoints_recomputed": 18
+}

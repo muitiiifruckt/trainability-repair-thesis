@@ -1,0 +1,2645 @@
+{
+  "effects": {
+    "actor_minus_keep": {
+      "mean": -0.000957489013671875,
+      "ci95": [
+        -0.0025983979762588096,
+        0.0006834199489150594
+      ],
+      "per_history": [
+        -0.001129150390625,
+        -0.00041961669921875,
+        7.62939453125e-06,
+        0.0001220703125,
+        -0.00402069091796875,
+        -0.00030517578125
+      ]
+    },
+    "all_minus_keep": {
+      "mean": 0.0010846455891927083,
+      "ci95": [
+        -0.005953999055229247,
+        0.008123290233614664
+      ],
+      "per_history": [
+        -0.00130462646484375,
+        -0.000457763671875,
+        0.01399993896484375,
+        9.1552734375e-05,
+        -0.00583648681640625,
+        1.52587890625e-05
+      ]
+    },
+    "all_minus_actor": {
+      "mean": 0.0020421346028645835,
+      "ci95": [
+        -0.0041521287673649335,
+        0.0082363979730941
+      ],
+      "per_history": [
+        -0.00017547607421875,
+        -3.814697265625e-05,
+        0.0139923095703125,
+        -3.0517578125e-05,
+        -0.0018157958984375,
+        0.0003204345703125
+      ]
+    },
+    "rule_minus_keep": {
+      "mean": -0.000926971435546875,
+      "ci95": [
+        -0.0025837120063132686,
+        0.0007297691352195186
+      ],
+      "per_history": [
+        -0.001129150390625,
+        -0.00041961669921875,
+        7.62939453125e-06,
+        0.0,
+        -0.00402069091796875,
+        0.0
+      ]
+    },
+    "rule_minus_actor": {
+      "mean": 3.0517578125e-05,
+      "ci95": [
+        -0.000119698775155289,
+        0.000180733931405289
+      ],
+      "per_history": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0001220703125,
+        0.0,
+        0.00030517578125
+      ]
+    }
+  },
+  "early": {
+    "actor_minus_keep": {
+      "mean": -1.0172526041666666e-05,
+      "ci95": [
+        -0.00031646568741211837,
+        0.000296120635328785
+      ],
+      "per_history": [
+        0.00030517578125,
+        -0.000213623046875,
+        6.103515625e-05,
+        -0.00042724609375,
+        -9.1552734375e-05,
+        0.00030517578125
+      ]
+    },
+    "all_minus_keep": {
+      "mean": 1.0172526041666666e-05,
+      "ci95": [
+        -0.0002907150372616732,
+        0.0003110600893450066
+      ],
+      "per_history": [
+        0.000274658203125,
+        0.00018310546875,
+        0.0,
+        -0.00030517578125,
+        -0.0003662109375,
+        0.000274658203125
+      ]
+    },
+    "all_minus_actor": {
+      "mean": 2.0345052083333332e-05,
+      "ci95": [
+        -0.00021470801643528158,
+        0.00025539812060194824
+      ],
+      "per_history": [
+        -3.0517578125e-05,
+        0.000396728515625,
+        -6.103515625e-05,
+        0.0001220703125,
+        -0.000274658203125,
+        -3.0517578125e-05
+      ]
+    }
+  },
+  "final": {
+    "actor_minus_keep": {
+      "mean": -0.006174723307291667,
+      "ci95": [
+        -0.017408249256045467,
+        0.005058802641462132
+      ],
+      "per_history": [
+        -0.0054931640625,
+        -6.103515625e-05,
+        -0.003173828125,
+        -0.00018310546875,
+        -0.027587890625,
+        -0.00054931640625
+      ]
+    },
+    "all_minus_keep": {
+      "mean": 0.008351643880208334,
+      "ci95": [
+        -0.03351624435970396,
+        0.05021953212012063
+      ],
+      "per_history": [
+        -0.00714111328125,
+        0.00030517578125,
+        0.0863037109375,
+        -0.0006103515625,
+        -0.02960205078125,
+        0.0008544921875
+      ]
+    },
+    "all_minus_actor": {
+      "mean": 0.0145263671875,
+      "ci95": [
+        -0.02403006914991658,
+        0.05308280352491658
+      ],
+      "per_history": [
+        -0.00164794921875,
+        0.0003662109375,
+        0.0894775390625,
+        -0.00042724609375,
+        -0.00201416015625,
+        0.00140380859375
+      ]
+    }
+  },
+  "verdict": "equivalent",
+  "matched_pairs": 12,
+  "rows": [
+    {
+      "seed": 200,
+      "repeat": 0,
+      "arm": "keep",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "result_sha256": "34a21e94df1cacf4064d62295f2109f1b2fb78077c59da2a95d153fa8b6daa6c",
+      "initial_adam_slots": 8,
+      "raw_sha256": "121816f10bab86f3aeb94bc6d3b6abae45fe881e4029b8fcee78c3c6f362d13f",
+      "final_sha256": "9bfeb6357d15aa2115a116dbc2fc82d3ce85651a826436d8b16d7168eb5cef79",
+      "first_rollout": "fbe418f63cf24e4aba944aa2bbc071bbad338c164b916f77ed213691d4cfb626",
+      "first_rng": "75dd38963826d86d018221f8107346ac8149fa6164eaa8a159ea2d2960f68299",
+      "seeds": {
+        "environment": 1002831513,
+        "policy": 4027725520,
+        "eval_env": 3344363988,
+        "eval_policy": 2793445110
+      },
+      "initial": {
+        "model": "89cfa274d7aea08562030815f1f5523fb972d58cc3092aca9f3ce5aa610b56c6",
+        "optimizer": "f5dc02168a51d34dade7fe48d6cc97aaee6769996712282edbd8adc371079592",
+        "obs": "8d020ba33f681eeb5c37c466dbfb0b8ba382f26b4fe1d4307fc48677ffa698ef",
+        "rng": "e8dda46b51f9cb26a3eeae0379ae843b138f89788b707f7910f853227df8c04a",
+        "body": "1954e96cc95d75dea164a64a2bb4740c0dcbbc51c63e7fca239a69ab3618c657"
+      },
+      "auc": 0.001129150390625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 4,
+          "mean": 0.000244140625
+        },
+        {
+          "n": 16384,
+          "total": 21,
+          "mean": 0.00128173828125
+        },
+        {
+          "n": 16384,
+          "total": 24,
+          "mean": 0.00146484375
+        },
+        {
+          "n": 16384,
+          "total": 25,
+          "mean": 0.00152587890625
+        }
+      ],
+      "seconds": 13.938241999999946,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 3,
+          "rate": 0.0003662109375,
+          "episodes": 126,
+          "mean_episode_length": 62.857142857142854,
+          "mean_episode_reward": 0.023809523809523808
+        },
+        "after": {
+          "n": 8192,
+          "total": 24,
+          "rate": 0.0029296875,
+          "episodes": 140,
+          "mean_episode_length": 56.7,
+          "mean_episode_reward": 0.17142857142857143
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "repeat": 0,
+      "arm": "all",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "result_sha256": "aab2d660b081fbc55afa4522513c0d7c3c07d38158aeb066e2182cdcd9b21b96",
+      "initial_adam_slots": 0,
+      "raw_sha256": "9eebefd3543e550930bf629595b629e0ee51b6f44e963c739b230d1e2e21b319",
+      "final_sha256": "99afd06c8ac14fc32cbb37eb2255f52eeaebbe37822c6c8f75cfcca12f4daf1f",
+      "first_rollout": "fbe418f63cf24e4aba944aa2bbc071bbad338c164b916f77ed213691d4cfb626",
+      "first_rng": "75dd38963826d86d018221f8107346ac8149fa6164eaa8a159ea2d2960f68299",
+      "seeds": {
+        "environment": 1002831513,
+        "policy": 4027725520,
+        "eval_env": 3344363988,
+        "eval_policy": 2793445110
+      },
+      "initial": {
+        "model": "89cfa274d7aea08562030815f1f5523fb972d58cc3092aca9f3ce5aa610b56c6",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "8d020ba33f681eeb5c37c466dbfb0b8ba382f26b4fe1d4307fc48677ffa698ef",
+        "rng": "e8dda46b51f9cb26a3eeae0379ae843b138f89788b707f7910f853227df8c04a",
+        "body": "1954e96cc95d75dea164a64a2bb4740c0dcbbc51c63e7fca239a69ab3618c657"
+      },
+      "auc": 0.0011138916015625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 14,
+          "mean": 0.0008544921875
+        },
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        },
+        {
+          "n": 16384,
+          "total": 21,
+          "mean": 0.00128173828125
+        },
+        {
+          "n": 16384,
+          "total": 21,
+          "mean": 0.00128173828125
+        }
+      ],
+      "seconds": 13.186592999999903,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 3,
+          "rate": 0.0003662109375,
+          "episodes": 126,
+          "mean_episode_length": 62.857142857142854,
+          "mean_episode_reward": 0.023809523809523808
+        },
+        "after": {
+          "n": 8192,
+          "total": 8,
+          "rate": 0.0009765625,
+          "episodes": 139,
+          "mean_episode_length": 57.39568345323741,
+          "mean_episode_reward": 0.05755395683453238
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "arm": "actor",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "result_sha256": "868f1c5e8fd35dc80e77627dded548fc2757f5920a4f506e67181fe755fa2cce",
+      "initial_adam_slots": 6,
+      "raw_sha256": "7cec62f483427cfc5f76c69a594c7f4ffd188fd7f8e50541b85b0cb33da3ece0",
+      "final_sha256": "a15665ed751b7bed32337b6460f285bafc5b6818949d426e575edca7cb0f6148",
+      "first_rollout": "ca5d8173cacd83f66202922dc9c2ddea9f48217f213201fa823fd263eef30fc2",
+      "first_rng": "996d9190f8d8cddce10b61a8a58d9a17a14bef1184118e32bb30290c02947e24",
+      "seeds": {
+        "environment": 2552566394,
+        "policy": 3925020795,
+        "eval_env": 966630892,
+        "eval_policy": 2084828989
+      },
+      "initial": {
+        "model": "8a23745e9eacc449ad52ebcb6983aa6a79f2008727168b603066abf4a49cb66b",
+        "optimizer": "d0a41c65e833b5f88df9d63fd3da75eb0ebdb4125f8f82e56b11438165eb93c6",
+        "obs": "e718049d08a322bdb7d0e6194e8fb6630e5542694a08a4eb712bd2d05c7c6413",
+        "rng": "7944c1648a2d8be18fdcb0d143b6db884819929aeb1c623a304903406cf26d9d",
+        "body": "0a03f1c3b03b09e6309bea05fcbfb91ba1b3921b613cdce52d8180ec2ebcfba8"
+      },
+      "auc": 0.00115966796875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 15,
+          "mean": 0.00091552734375
+        },
+        {
+          "n": 16384,
+          "total": 22,
+          "mean": 0.0013427734375
+        },
+        {
+          "n": 16384,
+          "total": 28,
+          "mean": 0.001708984375
+        },
+        {
+          "n": 16384,
+          "total": 11,
+          "mean": 0.00067138671875
+        }
+      ],
+      "seconds": 12.574018500000193,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 2,
+          "rate": 0.000244140625,
+          "episodes": 121,
+          "mean_episode_length": 65.38842975206612,
+          "mean_episode_reward": 0.01652892561983471
+        },
+        "after": {
+          "n": 8192,
+          "total": 12,
+          "rate": 0.00146484375,
+          "episodes": 127,
+          "mean_episode_length": 62.39370078740158,
+          "mean_episode_reward": 0.09448818897637795
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "arm": "keep",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "result_sha256": "037ff21f4f9764c89627fd845e81268bed17e968fea9b86ca9bee65d56c3d87a",
+      "initial_adam_slots": 8,
+      "raw_sha256": "b274859eb9aa0ed2f1f038027b66e3832b6b005486bfbd6cad68d1dc441ab6b0",
+      "final_sha256": "b6676bd7efdc53270045dafe3eb3b4cc895ab900c7a26bc8833f2ed783e4eb1b",
+      "first_rollout": "579ecfc198990aa0e7a7afec8cebb06cbac958011857ef01801127ec17cdb941",
+      "first_rng": "3f16c6b6d9b2d659759f115be8456facada6fe1c7cd4e9fdf2386892e71ad305",
+      "seeds": {
+        "environment": 1421048656,
+        "policy": 1751377686,
+        "eval_env": 3368253204,
+        "eval_policy": 1674500362
+      },
+      "initial": {
+        "model": "272543a3c84949c4906ee3b5128d50895632882fa2298b3f09ed87082ec0c7ad",
+        "optimizer": "87100c3aa099ba14e14d523f8f18eb14eee9589af2e66a909e1e9bd18f084f8c",
+        "obs": "7aaf38e4a3ab18c9c4a0e9aa40d2bec5c6f3080a6056386d98aff467c68e414a",
+        "rng": "5346be45b7f530670bf2732c85491ce48484d743ec9921f76a9f54e05b3c1737",
+        "body": "01d7bece160548e9daee12f69e9ccdb1c5d657371434fa61e858163c08a368e6"
+      },
+      "auc": 0.0037078857421875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 47,
+          "mean": 0.00286865234375
+        },
+        {
+          "n": 16384,
+          "total": 41,
+          "mean": 0.00250244140625
+        },
+        {
+          "n": 16384,
+          "total": 85,
+          "mean": 0.00518798828125
+        },
+        {
+          "n": 16384,
+          "total": 70,
+          "mean": 0.0042724609375
+        }
+      ],
+      "seconds": 13.017584400000032,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 19,
+          "rate": 0.0023193359375,
+          "episodes": 129,
+          "mean_episode_length": 62.21705426356589,
+          "mean_episode_reward": 0.14728682170542637
+        },
+        "after": {
+          "n": 8192,
+          "total": 52,
+          "rate": 0.00634765625,
+          "episodes": 145,
+          "mean_episode_length": 55.241379310344826,
+          "mean_episode_reward": 0.35172413793103446
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "arm": "all",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "result_sha256": "114a2e40f87398e0990f8d48f8efa2d78c80cfe3503afd3ee035df09b91dd422",
+      "initial_adam_slots": 0,
+      "raw_sha256": "b96b205725c3b3514b7a49e5c2b7738c2785deb4ab7b8fa501b1275beae05a57",
+      "final_sha256": "a51e671b5b7dda615fc6ee9cf703f1e7e70622543e3b71d600dce92737a70265",
+      "first_rollout": "579ecfc198990aa0e7a7afec8cebb06cbac958011857ef01801127ec17cdb941",
+      "first_rng": "3f16c6b6d9b2d659759f115be8456facada6fe1c7cd4e9fdf2386892e71ad305",
+      "seeds": {
+        "environment": 1421048656,
+        "policy": 1751377686,
+        "eval_env": 3368253204,
+        "eval_policy": 1674500362
+      },
+      "initial": {
+        "model": "272543a3c84949c4906ee3b5128d50895632882fa2298b3f09ed87082ec0c7ad",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "7aaf38e4a3ab18c9c4a0e9aa40d2bec5c6f3080a6056386d98aff467c68e414a",
+        "rng": "5346be45b7f530670bf2732c85491ce48484d743ec9921f76a9f54e05b3c1737",
+        "body": "01d7bece160548e9daee12f69e9ccdb1c5d657371434fa61e858163c08a368e6"
+      },
+      "auc": 0.03179931640625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 35,
+          "mean": 0.00213623046875
+        },
+        {
+          "n": 16384,
+          "total": 60,
+          "mean": 0.003662109375
+        },
+        {
+          "n": 16384,
+          "total": 324,
+          "mean": 0.019775390625
+        },
+        {
+          "n": 16384,
+          "total": 1665,
+          "mean": 0.10162353515625
+        }
+      ],
+      "seconds": 12.87735090000001,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 19,
+          "rate": 0.0023193359375,
+          "episodes": 129,
+          "mean_episode_length": 62.21705426356589,
+          "mean_episode_reward": 0.14728682170542637
+        },
+        "after": {
+          "n": 8192,
+          "total": 1488,
+          "rate": 0.181640625,
+          "episodes": 267,
+          "mean_episode_length": 29.94007490636704,
+          "mean_episode_reward": 5.48689138576779
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "arm": "actor",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "result_sha256": "1194ea62db761f36a61aab021bf8bd7a1dfb271bdbaa295d9c1e0a79c3bea8f6",
+      "initial_adam_slots": 6,
+      "raw_sha256": "10e4fbf62b4d11e1f4faa34fbc2c6e9d56571188cf93459b24dba508602e244b",
+      "final_sha256": "c0b9fb4dafd030ec28cb7171b20aef6ad4aa63d22f2fca0005f6bb4a6122f8d6",
+      "first_rollout": "cc8b5cae08f089f85802201b55681aed7151df233f6d6fb82e2e5b18d3241ff5",
+      "first_rng": "242a927461261ad6314e18b77d8960a655828eefb10feb2766104f72a5502725",
+      "seeds": {
+        "environment": 2108590816,
+        "policy": 1729220130,
+        "eval_env": 1630888705,
+        "eval_policy": 1613488262
+      },
+      "initial": {
+        "model": "fac8939829f4c9399422babe9ef2876cdb1afca368414bb69d4a04fc5fa4cf01",
+        "optimizer": "4190f0fbee3c490caa6ca03be7547c960a28ef07c7021cfcdacfd74b4a69d940",
+        "obs": "e2e3c30023b31c92296207794b3bed03cee0a0e0bc04af386a2e931f7eb129c9",
+        "rng": "71065027ee06be299dd8129b85adca50bc6a55b949af607cc9122a6022809ee8",
+        "body": "92a3a6926f0aee7752547bb566b335683ee96d75b539c73ac2b3d02735c8488d"
+      },
+      "auc": 0.0014801025390625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 16,
+          "mean": 0.0009765625
+        },
+        {
+          "n": 16384,
+          "total": 31,
+          "mean": 0.00189208984375
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        },
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        }
+      ],
+      "seconds": 12.874388000000181,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 15,
+          "rate": 0.0018310546875,
+          "episodes": 121,
+          "mean_episode_length": 65.35537190082644,
+          "mean_episode_reward": 0.12396694214876033
+        },
+        "after": {
+          "n": 8192,
+          "total": 12,
+          "rate": 0.00146484375,
+          "episodes": 128,
+          "mean_episode_length": 62.1875,
+          "mean_episode_reward": 0.09375
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "arm": "keep",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "result_sha256": "80259e9e3397016e9a9349a71720013149fb27aaaf0c680d024464226b3dceea",
+      "initial_adam_slots": 8,
+      "raw_sha256": "1033a1dc7518c695e1ea0bc70896c89794098e38d3af8b1748f4b484b128263b",
+      "final_sha256": "7667bde8fc9750657a33a4565123c637fe7a7aafe51688dc6cafd44b5e55e8d9",
+      "first_rollout": "2ccc8d51f53576a6468aaa4ea274734400b3ef2fd7cbd6d4cca51ea5448482be",
+      "first_rng": "e52d968f85b80a31563f6cfdcefdde16a054eac561920abd1373fa2825169c2d",
+      "seeds": {
+        "environment": 2008700460,
+        "policy": 788177677,
+        "eval_env": 4174965275,
+        "eval_policy": 609820814
+      },
+      "initial": {
+        "model": "8ca684b09b57e3f970612c8909b1bac24d2f512f22088fee29d72d6c120f8979",
+        "optimizer": "5a8e28bddcc8fae69fc01b31c10b6af50a42f3b4d5538454862dbc1ed0afc186",
+        "obs": "3479f2aeb77acc9709b79674fb8617dbcf460713e83be8f8dbce8d9b81d1f449",
+        "rng": "cf8a1e2bea3e48ecf3904519b9ab9a2b3d17cd9e62c2858821972c23e8dea90a",
+        "body": "4e0438ead4c7751897f8916ab25d67a4acfc1deb2fb4c74f91b5709cd5088fac"
+      },
+      "auc": 0.0076751708984375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 7,
+          "mean": 0.00042724609375
+        },
+        {
+          "n": 16384,
+          "total": 36,
+          "mean": 0.002197265625
+        },
+        {
+          "n": 16384,
+          "total": 133,
+          "mean": 0.00811767578125
+        },
+        {
+          "n": 16384,
+          "total": 327,
+          "mean": 0.01995849609375
+        }
+      ],
+      "seconds": 12.8328633000001,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 5,
+          "rate": 0.0006103515625,
+          "episodes": 118,
+          "mean_episode_length": 67.59322033898304,
+          "mean_episode_reward": 0.0423728813559322
+        },
+        "after": {
+          "n": 8192,
+          "total": 450,
+          "rate": 0.054931640625,
+          "episodes": 208,
+          "mean_episode_length": 38.18269230769231,
+          "mean_episode_reward": 2.1538461538461537
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "arm": "all",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "result_sha256": "9280071a48313df53e2f7bc95a7ef1c9e9ac8d1432c2ce557ce4fa852407a479",
+      "initial_adam_slots": 0,
+      "raw_sha256": "ac3118111ef4fd54cbefe2568804ab6d3af93f4d005c9a321d5f7e1c6f6c1440",
+      "final_sha256": "82297effe6770cf96404fc8ef18f00f577c89d967da7e659b6abe2b67633d8d7",
+      "first_rollout": "2ccc8d51f53576a6468aaa4ea274734400b3ef2fd7cbd6d4cca51ea5448482be",
+      "first_rng": "e52d968f85b80a31563f6cfdcefdde16a054eac561920abd1373fa2825169c2d",
+      "seeds": {
+        "environment": 2008700460,
+        "policy": 788177677,
+        "eval_env": 4174965275,
+        "eval_policy": 609820814
+      },
+      "initial": {
+        "model": "8ca684b09b57e3f970612c8909b1bac24d2f512f22088fee29d72d6c120f8979",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "3479f2aeb77acc9709b79674fb8617dbcf460713e83be8f8dbce8d9b81d1f449",
+        "rng": "cf8a1e2bea3e48ecf3904519b9ab9a2b3d17cd9e62c2858821972c23e8dea90a",
+        "body": "4e0438ead4c7751897f8916ab25d67a4acfc1deb2fb4c74f91b5709cd5088fac"
+      },
+      "auc": 0.0013275146484375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 4,
+          "mean": 0.000244140625
+        },
+        {
+          "n": 16384,
+          "total": 26,
+          "mean": 0.0015869140625
+        },
+        {
+          "n": 16384,
+          "total": 19,
+          "mean": 0.00115966796875
+        },
+        {
+          "n": 16384,
+          "total": 38,
+          "mean": 0.0023193359375
+        }
+      ],
+      "seconds": 12.510596300000088,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 5,
+          "rate": 0.0006103515625,
+          "episodes": 118,
+          "mean_episode_length": 67.59322033898304,
+          "mean_episode_reward": 0.0423728813559322
+        },
+        "after": {
+          "n": 8192,
+          "total": 67,
+          "rate": 0.0081787109375,
+          "episodes": 132,
+          "mean_episode_length": 60.10606060606061,
+          "mean_episode_reward": 0.5075757575757576
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "arm": "actor",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "result_sha256": "4916e5a52d24b0022ed4bcde20e4518ce8ac0e3843cd90828e940ef69aa5be83",
+      "initial_adam_slots": 6,
+      "raw_sha256": "fea0bff52ecfbc7689e9ded145fa7f984ff90bfb8956645ba90de340cce9de28",
+      "final_sha256": "26f7fdf32cd2882e96f2e5a0f4cca2d90b0f4fc57f115908a6c5aa8dcefe5f55",
+      "first_rollout": "8c8f614d58c9e52470b54e092e7b123576042288728cccdc95083aa6b3e3dfec",
+      "first_rng": "b7f9889b83fdbcf0e66fa4b11c4bf514afcb29078e75bd5ae67861386e267afd",
+      "seeds": {
+        "environment": 51268377,
+        "policy": 630682587,
+        "eval_env": 3240371239,
+        "eval_policy": 1808693571
+      },
+      "initial": {
+        "model": "89e0c1bc6da609c714c1e7b11bb7edfd8a3ce90af0886dddcf73c6823a70adc1",
+        "optimizer": "2b3c371e7272f61249898f6444e79338b2c827ef5c4f31ede414c0b178e134fe",
+        "obs": "9ddd6089e26b77c18762cda5de6bfd765a1dcdae0d4d5be9b2d5efee726cd907",
+        "rng": "f6957ec3cd2c45fd243248bac8ef01908215bda98dc4c69b0045f16c5f8bc034",
+        "body": "0beaf0ece6d0c0d5299f4c3e0f54ccee5f300cfb22cdaa95a81c5c8f7a6d0346"
+      },
+      "auc": 0.001190185546875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        },
+        {
+          "n": 16384,
+          "total": 14,
+          "mean": 0.0008544921875
+        },
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        },
+        {
+          "n": 16384,
+          "total": 20,
+          "mean": 0.001220703125
+        }
+      ],
+      "seconds": 13.419427799999994,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 13,
+          "rate": 0.0015869140625,
+          "episodes": 134,
+          "mean_episode_length": 59.32835820895522,
+          "mean_episode_reward": 0.09701492537313433
+        },
+        "after": {
+          "n": 8192,
+          "total": 25,
+          "rate": 0.0030517578125,
+          "episodes": 144,
+          "mean_episode_length": 54.90277777777778,
+          "mean_episode_reward": 0.1736111111111111
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "arm": "keep",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "result_sha256": "32956e180d944d98ddfd873e4703cc4920c2f7d1fc9c465a38278f8fb89c2957",
+      "initial_adam_slots": 8,
+      "raw_sha256": "8552aac8496c22dab3e09cc2fa183c990271a9e760385899480ce2d1124ed6f9",
+      "final_sha256": "913f647fb9aeda30048f85d1fae4dc70fff2262ccfbd3f529df09e1065af1b7f",
+      "first_rollout": "11d1ab994b1fa2b30c4a98a441f042c1291b33f499ffabc80c48fb0e0be4c4d7",
+      "first_rng": "2549a90f68661411922e25983d7d1fcc5b6a34f4a0b00ea508ff8eccc754dcd7",
+      "seeds": {
+        "environment": 494380530,
+        "policy": 2901895113,
+        "eval_env": 936820451,
+        "eval_policy": 3210586047
+      },
+      "initial": {
+        "model": "89cfa274d7aea08562030815f1f5523fb972d58cc3092aca9f3ce5aa610b56c6",
+        "optimizer": "f5dc02168a51d34dade7fe48d6cc97aaee6769996712282edbd8adc371079592",
+        "obs": "f8b1def742c64e44e4639c9e156b3ca0d98fac0843e9ef46dfc3ec7ea43d8dd7",
+        "rng": "b4d916e02f8d7dd1164b6c81b1106cf7c0599cfdd58260fff10192d28d04bba0",
+        "body": "1954e96cc95d75dea164a64a2bb4740c0dcbbc51c63e7fca239a69ab3618c657"
+      },
+      "auc": 0.00372314453125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 11,
+          "mean": 0.00067138671875
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        },
+        {
+          "n": 16384,
+          "total": 86,
+          "mean": 0.0052490234375
+        },
+        {
+          "n": 16384,
+          "total": 124,
+          "mean": 0.007568359375
+        }
+      ],
+      "seconds": 13.12465069999962,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 8,
+          "rate": 0.0009765625,
+          "episodes": 134,
+          "mean_episode_length": 59.73134328358209,
+          "mean_episode_reward": 0.05970149253731343
+        },
+        "after": {
+          "n": 8192,
+          "total": 105,
+          "rate": 0.0128173828125,
+          "episodes": 141,
+          "mean_episode_length": 56.836879432624116,
+          "mean_episode_reward": 0.7446808510638298
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "arm": "all",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "result_sha256": "d6326df0a4325ce318c82fac53d4320c15cff6ef0c5d1bcb46d6a22f0f8ea6e7",
+      "initial_adam_slots": 0,
+      "raw_sha256": "ffe30be8ca35a733367bdc146e9d96b068b831ebc81381194c78f047ef5847fa",
+      "final_sha256": "08b36565ab0f8886e60670ebbd5bc1367854b74f51d461b6f86fdf71d61b3f10",
+      "first_rollout": "11d1ab994b1fa2b30c4a98a441f042c1291b33f499ffabc80c48fb0e0be4c4d7",
+      "first_rng": "2549a90f68661411922e25983d7d1fcc5b6a34f4a0b00ea508ff8eccc754dcd7",
+      "seeds": {
+        "environment": 494380530,
+        "policy": 2901895113,
+        "eval_env": 936820451,
+        "eval_policy": 3210586047
+      },
+      "initial": {
+        "model": "89cfa274d7aea08562030815f1f5523fb972d58cc3092aca9f3ce5aa610b56c6",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "f8b1def742c64e44e4639c9e156b3ca0d98fac0843e9ef46dfc3ec7ea43d8dd7",
+        "rng": "b4d916e02f8d7dd1164b6c81b1106cf7c0599cfdd58260fff10192d28d04bba0",
+        "body": "1954e96cc95d75dea164a64a2bb4740c0dcbbc51c63e7fca239a69ab3618c657"
+      },
+      "auc": 0.001129150390625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 10,
+          "mean": 0.0006103515625
+        },
+        {
+          "n": 16384,
+          "total": 24,
+          "mean": 0.00146484375
+        },
+        {
+          "n": 16384,
+          "total": 15,
+          "mean": 0.00091552734375
+        },
+        {
+          "n": 16384,
+          "total": 25,
+          "mean": 0.00152587890625
+        }
+      ],
+      "seconds": 13.722789300000386,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 8,
+          "rate": 0.0009765625,
+          "episodes": 134,
+          "mean_episode_length": 59.73134328358209,
+          "mean_episode_reward": 0.05970149253731343
+        },
+        "after": {
+          "n": 8192,
+          "total": 4,
+          "rate": 0.00048828125,
+          "episodes": 137,
+          "mean_episode_length": 58.42335766423358,
+          "mean_episode_reward": 0.029197080291970802
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "arm": "actor",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "result_sha256": "90cfcff6de8bd1f5fb8d9234a05fef07e17653cf4bbc053b7e81b6f57bc7aeaa",
+      "initial_adam_slots": 6,
+      "raw_sha256": "ef988a373abde28df15b12e306d46bd5e39c97d69bd663b3454881e9ad6e73a7",
+      "final_sha256": "304cb61e019a4831ef3372e45a223f5093daf3f0f72b8c1ea0388c26a923397d",
+      "first_rollout": "cf0255a4048f5d07b3efc899deb4beeb7d5fb86222882ddbe6ed2795c514c654",
+      "first_rng": "aa6b089a3b2052e90a66dedcc0f80d5b3c5ef348196a458d50f5ffecaaae1a16",
+      "seeds": {
+        "environment": 3114244681,
+        "policy": 1491483499,
+        "eval_env": 4280904277,
+        "eval_policy": 3612386136
+      },
+      "initial": {
+        "model": "8a23745e9eacc449ad52ebcb6983aa6a79f2008727168b603066abf4a49cb66b",
+        "optimizer": "d0a41c65e833b5f88df9d63fd3da75eb0ebdb4125f8f82e56b11438165eb93c6",
+        "obs": "a6b50915d7a7ff57bddc6edb5435be8fa09dc70ec0ebda5f9811a43af5be7d27",
+        "rng": "e965edc15ebf58dea6182735b4755ea1b8dfde6c42e92f4e78e9cd1094892f98",
+        "body": "0a03f1c3b03b09e6309bea05fcbfb91ba1b3921b613cdce52d8180ec2ebcfba8"
+      },
+      "auc": 0.00091552734375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 10,
+          "mean": 0.0006103515625
+        },
+        {
+          "n": 16384,
+          "total": 20,
+          "mean": 0.001220703125
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        },
+        {
+          "n": 16384,
+          "total": 7,
+          "mean": 0.00042724609375
+        }
+      ],
+      "seconds": 13.192056300000331,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 4,
+          "rate": 0.00048828125,
+          "episodes": 126,
+          "mean_episode_length": 62.95238095238095,
+          "mean_episode_reward": 0.023809523809523808
+        },
+        "after": {
+          "n": 8192,
+          "total": 6,
+          "rate": 0.000732421875,
+          "episodes": 133,
+          "mean_episode_length": 60.43609022556391,
+          "mean_episode_reward": 0.045112781954887216
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "arm": "keep",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "result_sha256": "15a03ebec2f3c7630f6e4de867654745de8c576a58a7172fbe706d8d5a91123b",
+      "initial_adam_slots": 8,
+      "raw_sha256": "041ec5f874b2601c57442e16de0d98f3a1a72a0dac850094fa426e05844ea34b",
+      "final_sha256": "adf3ea1f312aed2d1888aa4f2fbcc69e5415de6a9de4b6bdaea309e2bac247f9",
+      "first_rollout": "088efcae56428a589ed402263cb0e55f34232c8a8deefaf279c8a08b8a97bcae",
+      "first_rng": "041e86958891579dbd9197ee563015f5cab2825276b6fd3147f823d4b7581d1b",
+      "seeds": {
+        "environment": 2753713347,
+        "policy": 2065027809,
+        "eval_env": 2154167875,
+        "eval_policy": 1365802025
+      },
+      "initial": {
+        "model": "272543a3c84949c4906ee3b5128d50895632882fa2298b3f09ed87082ec0c7ad",
+        "optimizer": "87100c3aa099ba14e14d523f8f18eb14eee9589af2e66a909e1e9bd18f084f8c",
+        "obs": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+        "rng": "675421883a8d0888d710a42e0c69e319306efda69c59f77008282dce84337617",
+        "body": "01d7bece160548e9daee12f69e9ccdb1c5d657371434fa61e858163c08a368e6"
+      },
+      "auc": 0.0033416748046875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 42,
+          "mean": 0.0025634765625
+        },
+        {
+          "n": 16384,
+          "total": 48,
+          "mean": 0.0029296875
+        },
+        {
+          "n": 16384,
+          "total": 63,
+          "mean": 0.00384521484375
+        },
+        {
+          "n": 16384,
+          "total": 66,
+          "mean": 0.0040283203125
+        }
+      ],
+      "seconds": 13.138271299999815,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 30,
+          "rate": 0.003662109375,
+          "episodes": 124,
+          "mean_episode_length": 64.12903225806451,
+          "mean_episode_reward": 0.23387096774193547
+        },
+        "after": {
+          "n": 8192,
+          "total": 57,
+          "rate": 0.0069580078125,
+          "episodes": 139,
+          "mean_episode_length": 57.510791366906474,
+          "mean_episode_reward": 0.4028776978417266
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "arm": "all",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "result_sha256": "f3f51be8c4fb1c4676c54d584ea72fe92576bc33354454fb2b76958b1177b216",
+      "initial_adam_slots": 0,
+      "raw_sha256": "e416c8ba070807db0b50a44b4b34f3d39ba243f9beb5817cd4bc523e450dcd19",
+      "final_sha256": "84593533b749cb82f6f4fbe38f68b236899dd310581732848e7afeee580e784f",
+      "first_rollout": "088efcae56428a589ed402263cb0e55f34232c8a8deefaf279c8a08b8a97bcae",
+      "first_rng": "041e86958891579dbd9197ee563015f5cab2825276b6fd3147f823d4b7581d1b",
+      "seeds": {
+        "environment": 2753713347,
+        "policy": 2065027809,
+        "eval_env": 2154167875,
+        "eval_policy": 1365802025
+      },
+      "initial": {
+        "model": "272543a3c84949c4906ee3b5128d50895632882fa2298b3f09ed87082ec0c7ad",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+        "rng": "675421883a8d0888d710a42e0c69e319306efda69c59f77008282dce84337617",
+        "body": "01d7bece160548e9daee12f69e9ccdb1c5d657371434fa61e858163c08a368e6"
+      },
+      "auc": 0.0032501220703125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 54,
+          "mean": 0.0032958984375
+        },
+        {
+          "n": 16384,
+          "total": 51,
+          "mean": 0.00311279296875
+        },
+        {
+          "n": 16384,
+          "total": 59,
+          "mean": 0.00360107421875
+        },
+        {
+          "n": 16384,
+          "total": 49,
+          "mean": 0.00299072265625
+        }
+      ],
+      "seconds": 13.153578700000253,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 30,
+          "rate": 0.003662109375,
+          "episodes": 124,
+          "mean_episode_length": 64.12903225806451,
+          "mean_episode_reward": 0.23387096774193547
+        },
+        "after": {
+          "n": 8192,
+          "total": 35,
+          "rate": 0.0042724609375,
+          "episodes": 133,
+          "mean_episode_length": 59.00751879699248,
+          "mean_episode_reward": 0.24060150375939848
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "arm": "actor",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "result_sha256": "22cfc6809a3e98e7c0899ac2545bae717c7e36d27d751ecf8734b6c0f9368dd9",
+      "initial_adam_slots": 6,
+      "raw_sha256": "89a779ae1d112fd202f153e374843ce07ea675898cccce6c6a3ee4949eb81bd1",
+      "final_sha256": "f1ef04c0f094b2fdac14dc6a1b8fe1642b65a283af913f335f8ff4da2ac52fbb",
+      "first_rollout": "c1630168bcee2e901de84eaec387e57d685f6f388b33a58357e02c14191cfc5b",
+      "first_rng": "062ef7b7ca8b52c377f24c508d8744a41eb9aa4bb5a2976c629aeb09f1ef3bfa",
+      "seeds": {
+        "environment": 3124180350,
+        "policy": 4233602023,
+        "eval_env": 781761449,
+        "eval_policy": 3257562217
+      },
+      "initial": {
+        "model": "fac8939829f4c9399422babe9ef2876cdb1afca368414bb69d4a04fc5fa4cf01",
+        "optimizer": "4190f0fbee3c490caa6ca03be7547c960a28ef07c7021cfcdacfd74b4a69d940",
+        "obs": "00e7abec7cf0501834c3399c8e0b9efb25ac29474b185d86a1484f34199cd7fd",
+        "rng": "f6e3b3a3c7a35fe3a82b9939916f9c961394b292cc77404a4ade71092c31d2eb",
+        "body": "92a3a6926f0aee7752547bb566b335683ee96d75b539c73ac2b3d02735c8488d"
+      },
+      "auc": 0.001800537109375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 21,
+          "mean": 0.00128173828125
+        },
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        },
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        },
+        {
+          "n": 16384,
+          "total": 43,
+          "mean": 0.00262451171875
+        }
+      ],
+      "seconds": 13.280347800000072,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 15,
+          "rate": 0.0018310546875,
+          "episodes": 129,
+          "mean_episode_length": 61.70542635658915,
+          "mean_episode_reward": 0.11627906976744186
+        },
+        "after": {
+          "n": 8192,
+          "total": 23,
+          "rate": 0.0028076171875,
+          "episodes": 125,
+          "mean_episode_length": 63.392,
+          "mean_episode_reward": 0.184
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "arm": "keep",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "result_sha256": "f479d648408e13774f24c4a0a2f8ee51b73c866f2f063861d3c1aa3b52196d90",
+      "initial_adam_slots": 8,
+      "raw_sha256": "f19d9d60bfb86252cc95ef7dc1c7d16a0caba03ce76a8db364c7caada50e3a54",
+      "final_sha256": "87606069efcb17fdce311cf2cdaad7bc7d231250be4b4b5607be6fd48217e55a",
+      "first_rollout": "a076da43299c797a270307b42d72d81e22d8104b68c1dc60a190efff4f1a8365",
+      "first_rng": "8277b1422ef3e804ef3441d15fc20394b7730022fa3e9ce81579a3055b5f6c7c",
+      "seeds": {
+        "environment": 140300763,
+        "policy": 2878342544,
+        "eval_env": 908204730,
+        "eval_policy": 2321936308
+      },
+      "initial": {
+        "model": "8ca684b09b57e3f970612c8909b1bac24d2f512f22088fee29d72d6c120f8979",
+        "optimizer": "5a8e28bddcc8fae69fc01b31c10b6af50a42f3b4d5538454862dbc1ed0afc186",
+        "obs": "2030307449df8b1ab0c7c43867f594812a326661e64b8dfd1895ceeb29fecf98",
+        "rng": "24b151426c7d921e324ba5197b22edbc9bb089e26cb436198d30d202042b22c4",
+        "body": "4e0438ead4c7751897f8916ab25d67a4acfc1deb2fb4c74f91b5709cd5088fac"
+      },
+      "auc": 0.0063629150390625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 15,
+          "mean": 0.00091552734375
+        },
+        {
+          "n": 16384,
+          "total": 14,
+          "mean": 0.0008544921875
+        },
+        {
+          "n": 16384,
+          "total": 133,
+          "mean": 0.00811767578125
+        },
+        {
+          "n": 16384,
+          "total": 255,
+          "mean": 0.01556396484375
+        }
+      ],
+      "seconds": 13.287799600000199,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 10,
+          "rate": 0.001220703125,
+          "episodes": 111,
+          "mean_episode_length": 70.48648648648648,
+          "mean_episode_reward": 0.07207207207207207
+        },
+        "after": {
+          "n": 8192,
+          "total": 157,
+          "rate": 0.0191650390625,
+          "episodes": 152,
+          "mean_episode_length": 52.828947368421055,
+          "mean_episode_reward": 1.0328947368421053
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "arm": "all",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "result_sha256": "5d4a22fb7aa0fb96466c476ef78bea52d688706b8a292ce50ba31ff28a38ee66",
+      "initial_adam_slots": 0,
+      "raw_sha256": "9ba55854422a432edb3d79fc358d390430be69559123d3334519a205605f1426",
+      "final_sha256": "df8df110f2872ba7f4f4904742042704836a270937e3336452f41706ab3850d7",
+      "first_rollout": "a076da43299c797a270307b42d72d81e22d8104b68c1dc60a190efff4f1a8365",
+      "first_rng": "8277b1422ef3e804ef3441d15fc20394b7730022fa3e9ce81579a3055b5f6c7c",
+      "seeds": {
+        "environment": 140300763,
+        "policy": 2878342544,
+        "eval_env": 908204730,
+        "eval_policy": 2321936308
+      },
+      "initial": {
+        "model": "8ca684b09b57e3f970612c8909b1bac24d2f512f22088fee29d72d6c120f8979",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "2030307449df8b1ab0c7c43867f594812a326661e64b8dfd1895ceeb29fecf98",
+        "rng": "24b151426c7d921e324ba5197b22edbc9bb089e26cb436198d30d202042b22c4",
+        "body": "4e0438ead4c7751897f8916ab25d67a4acfc1deb2fb4c74f91b5709cd5088fac"
+      },
+      "auc": 0.00103759765625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 6,
+          "mean": 0.0003662109375
+        },
+        {
+          "n": 16384,
+          "total": 15,
+          "mean": 0.00091552734375
+        },
+        {
+          "n": 16384,
+          "total": 10,
+          "mean": 0.0006103515625
+        },
+        {
+          "n": 16384,
+          "total": 37,
+          "mean": 0.00225830078125
+        }
+      ],
+      "seconds": 13.175713300000098,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 10,
+          "rate": 0.001220703125,
+          "episodes": 111,
+          "mean_episode_length": 70.48648648648648,
+          "mean_episode_reward": 0.07207207207207207
+        },
+        "after": {
+          "n": 8192,
+          "total": 55,
+          "rate": 0.0067138671875,
+          "episodes": 128,
+          "mean_episode_length": 62.328125,
+          "mean_episode_reward": 0.4296875
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "arm": "actor",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "result_sha256": "037d88140ea9b900b690f7a4ebd35b93f873f2d6a614d25970c2e25963e0d90e",
+      "initial_adam_slots": 6,
+      "raw_sha256": "a9a8652fa40046eecdc2b6ad8e91cea8db7ce636ced8b210b5dd85abc311b6a2",
+      "final_sha256": "80dae0fcd864280f8de74eb621181035a3735d2bcd289d8a0a5fd7a6b95aae53",
+      "first_rollout": "e9315fa24145df51bfc1d090adaf6aed03490d426d0127414ae090a5bf00f912",
+      "first_rng": "f70402fe6d52b19a6981fc6a589abcc0c644eef06fbb773a738df4747803e3ac",
+      "seeds": {
+        "environment": 2017767417,
+        "policy": 2391466294,
+        "eval_env": 2276500827,
+        "eval_policy": 3959027047
+      },
+      "initial": {
+        "model": "89e0c1bc6da609c714c1e7b11bb7edfd8a3ce90af0886dddcf73c6823a70adc1",
+        "optimizer": "2b3c371e7272f61249898f6444e79338b2c827ef5c4f31ede414c0b178e134fe",
+        "obs": "e32f1ee7f13afb4624e82e6e17124a9e9a4cfffc3709c0f6219c80b4cd95c867",
+        "rng": "070a5683f88dbd94891a3c92a13e8a8fb0df700fdeb8f847f132d3147a64d256",
+        "body": "0beaf0ece6d0c0d5299f4c3e0f54ccee5f300cfb22cdaa95a81c5c8f7a6d0346"
+      },
+      "auc": 0.001495361328125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 28,
+          "mean": 0.001708984375
+        },
+        {
+          "n": 16384,
+          "total": 16,
+          "mean": 0.0009765625
+        },
+        {
+          "n": 16384,
+          "total": 25,
+          "mean": 0.00152587890625
+        },
+        {
+          "n": 16384,
+          "total": 29,
+          "mean": 0.00177001953125
+        }
+      ],
+      "seconds": 12.786855800000012,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 9,
+          "rate": 0.0010986328125,
+          "episodes": 134,
+          "mean_episode_length": 58.83582089552239,
+          "mean_episode_reward": 0.06716417910447761
+        },
+        "after": {
+          "n": 8192,
+          "total": 21,
+          "rate": 0.0025634765625,
+          "episodes": 146,
+          "mean_episode_length": 54.80821917808219,
+          "mean_episode_reward": 0.14383561643835616
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "repeat": 0,
+      "arm": "actor",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "result_sha256": "471c3b201e09acfbcf393e5656d03fe8433b29eca9df9631a4f447816beffa21",
+      "initial_adam_slots": 6,
+      "raw_sha256": "dd6fe859928d9a9b79469bbf31900ed5280f11156e3edad9ef65eaca8bb3f99d",
+      "final_sha256": "e77005e98a6899dbe682b57200b2ff2788468735a9e7a1422286e9cd061e4d79",
+      "first_rollout": "fbe418f63cf24e4aba944aa2bbc071bbad338c164b916f77ed213691d4cfb626",
+      "first_rng": "75dd38963826d86d018221f8107346ac8149fa6164eaa8a159ea2d2960f68299",
+      "seeds": {
+        "environment": 1002831513,
+        "policy": 4027725520,
+        "eval_env": 3344363988,
+        "eval_policy": 2793445110
+      },
+      "initial": {
+        "model": "89cfa274d7aea08562030815f1f5523fb972d58cc3092aca9f3ce5aa610b56c6",
+        "optimizer": "8f399f5b25f8f11ccfb33383f75acea9452c5cdb5c17d18831aca11f4743c140",
+        "obs": "8d020ba33f681eeb5c37c466dbfb0b8ba382f26b4fe1d4307fc48677ffa698ef",
+        "rng": "e8dda46b51f9cb26a3eeae0379ae843b138f89788b707f7910f853227df8c04a",
+        "body": "1954e96cc95d75dea164a64a2bb4740c0dcbbc51c63e7fca239a69ab3618c657"
+      },
+      "auc": 0.0009918212890625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 13,
+          "mean": 0.00079345703125
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        },
+        {
+          "n": 16384,
+          "total": 11,
+          "mean": 0.00067138671875
+        },
+        {
+          "n": 16384,
+          "total": 18,
+          "mean": 0.0010986328125
+        }
+      ],
+      "seconds": 13.909116399999903,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 3,
+          "rate": 0.0003662109375,
+          "episodes": 126,
+          "mean_episode_length": 62.857142857142854,
+          "mean_episode_reward": 0.023809523809523808
+        },
+        "after": {
+          "n": 8192,
+          "total": 9,
+          "rate": 0.0010986328125,
+          "episodes": 139,
+          "mean_episode_length": 56.589928057553955,
+          "mean_episode_reward": 0.06474820143884892
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "arm": "keep",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "result_sha256": "f7972260a8fb5a046632b9d11650ec230dea5d9cd064d9dbbf88f1ad6f74bfae",
+      "initial_adam_slots": 8,
+      "raw_sha256": "682a211d0424ed8fb801d25855b6f1236c9177850623a367c4ff8d53c16a7308",
+      "final_sha256": "6abb96e28d058469f490cc7eaca58aaa728ca76ab693384d3f9e622c87994604",
+      "first_rollout": "ca5d8173cacd83f66202922dc9c2ddea9f48217f213201fa823fd263eef30fc2",
+      "first_rng": "996d9190f8d8cddce10b61a8a58d9a17a14bef1184118e32bb30290c02947e24",
+      "seeds": {
+        "environment": 2552566394,
+        "policy": 3925020795,
+        "eval_env": 966630892,
+        "eval_policy": 2084828989
+      },
+      "initial": {
+        "model": "8a23745e9eacc449ad52ebcb6983aa6a79f2008727168b603066abf4a49cb66b",
+        "optimizer": "433cb407c7a4f5086624dff39a288c385a4b3892ec5e08003c13c36ffa1bc6fe",
+        "obs": "e718049d08a322bdb7d0e6194e8fb6630e5542694a08a4eb712bd2d05c7c6413",
+        "rng": "7944c1648a2d8be18fdcb0d143b6db884819929aeb1c623a304903406cf26d9d",
+        "body": "0a03f1c3b03b09e6309bea05fcbfb91ba1b3921b613cdce52d8180ec2ebcfba8"
+      },
+      "auc": 0.00164794921875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 24,
+          "mean": 0.00146484375
+        },
+        {
+          "n": 16384,
+          "total": 40,
+          "mean": 0.00244140625
+        },
+        {
+          "n": 16384,
+          "total": 22,
+          "mean": 0.0013427734375
+        },
+        {
+          "n": 16384,
+          "total": 22,
+          "mean": 0.0013427734375
+        }
+      ],
+      "seconds": 13.070319099999779,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 2,
+          "rate": 0.000244140625,
+          "episodes": 121,
+          "mean_episode_length": 65.38842975206612,
+          "mean_episode_reward": 0.01652892561983471
+        },
+        "after": {
+          "n": 8192,
+          "total": 14,
+          "rate": 0.001708984375,
+          "episodes": 123,
+          "mean_episode_length": 63.52845528455285,
+          "mean_episode_reward": 0.11382113821138211
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "repeat": 0,
+      "arm": "all",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "result_sha256": "ba0c51370046411df16bee1f425ca755e3d59b8d5a3ea57b32c8529eb840b20e",
+      "initial_adam_slots": 0,
+      "raw_sha256": "a5e383ec65ba354da6bbd5a92dd3d24dc06ca93974fcb6329deea0acb3d4ae52",
+      "final_sha256": "20ed4560874302c51a366d7bec7c808fe1b907f33c1ec14bc6e1ceda11f0186e",
+      "first_rollout": "ca5d8173cacd83f66202922dc9c2ddea9f48217f213201fa823fd263eef30fc2",
+      "first_rng": "996d9190f8d8cddce10b61a8a58d9a17a14bef1184118e32bb30290c02947e24",
+      "seeds": {
+        "environment": 2552566394,
+        "policy": 3925020795,
+        "eval_env": 966630892,
+        "eval_policy": 2084828989
+      },
+      "initial": {
+        "model": "8a23745e9eacc449ad52ebcb6983aa6a79f2008727168b603066abf4a49cb66b",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "e718049d08a322bdb7d0e6194e8fb6630e5542694a08a4eb712bd2d05c7c6413",
+        "rng": "7944c1648a2d8be18fdcb0d143b6db884819929aeb1c623a304903406cf26d9d",
+        "body": "0a03f1c3b03b09e6309bea05fcbfb91ba1b3921b613cdce52d8180ec2ebcfba8"
+      },
+      "auc": 0.0012969970703125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 28,
+          "mean": 0.001708984375
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        },
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        },
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        }
+      ],
+      "seconds": 12.560051899999962,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 2,
+          "rate": 0.000244140625,
+          "episodes": 121,
+          "mean_episode_length": 65.38842975206612,
+          "mean_episode_reward": 0.01652892561983471
+        },
+        "after": {
+          "n": 8192,
+          "total": 13,
+          "rate": 0.0015869140625,
+          "episodes": 124,
+          "mean_episode_length": 63.70967741935484,
+          "mean_episode_reward": 0.10483870967741936
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "repeat": 0,
+      "arm": "actor",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "result_sha256": "518e2b3564f16240fe6f521213c67957235689dcc2f07da2c1b07b9d7425aafd",
+      "initial_adam_slots": 6,
+      "raw_sha256": "027912a07b9e74aa0ea4285059f9986e9b2201bdc32cf3005ad2735e7534d39f",
+      "final_sha256": "2a3ef3297b0648b5d21e8ea9be9cf5a6c7592eda2eb76598687865cfffbdb10a",
+      "first_rollout": "579ecfc198990aa0e7a7afec8cebb06cbac958011857ef01801127ec17cdb941",
+      "first_rng": "3f16c6b6d9b2d659759f115be8456facada6fe1c7cd4e9fdf2386892e71ad305",
+      "seeds": {
+        "environment": 1421048656,
+        "policy": 1751377686,
+        "eval_env": 3368253204,
+        "eval_policy": 1674500362
+      },
+      "initial": {
+        "model": "272543a3c84949c4906ee3b5128d50895632882fa2298b3f09ed87082ec0c7ad",
+        "optimizer": "2bcffe77ab046e395c48f733389e52831a53be495e3a2ffd181887138189b823",
+        "obs": "7aaf38e4a3ab18c9c4a0e9aa40d2bec5c6f3080a6056386d98aff467c68e414a",
+        "rng": "5346be45b7f530670bf2732c85491ce48484d743ec9921f76a9f54e05b3c1737",
+        "body": "01d7bece160548e9daee12f69e9ccdb1c5d657371434fa61e858163c08a368e6"
+      },
+      "auc": 0.003173828125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 49,
+          "mean": 0.00299072265625
+        },
+        {
+          "n": 16384,
+          "total": 35,
+          "mean": 0.00213623046875
+        },
+        {
+          "n": 16384,
+          "total": 65,
+          "mean": 0.00396728515625
+        },
+        {
+          "n": 16384,
+          "total": 59,
+          "mean": 0.00360107421875
+        }
+      ],
+      "seconds": 12.881711799999948,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 19,
+          "rate": 0.0023193359375,
+          "episodes": 129,
+          "mean_episode_length": 62.21705426356589,
+          "mean_episode_reward": 0.14728682170542637
+        },
+        "after": {
+          "n": 8192,
+          "total": 33,
+          "rate": 0.0040283203125,
+          "episodes": 135,
+          "mean_episode_length": 58.148148148148145,
+          "mean_episode_reward": 0.2222222222222222
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "arm": "keep",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "result_sha256": "9680c2bc80b5c7f2e9d9dc2ee173fdbcc93f65f1a89ddbb2ec1264bc75511bd5",
+      "initial_adam_slots": 8,
+      "raw_sha256": "170230e02ba55c105a041d7d379371af6e7a92c4d1400b9c46b2690fb4ceef81",
+      "final_sha256": "0411eada4b953482e3e0872c9433a79da459f61a60114c4bcf70fd5dbc4e0c37",
+      "first_rollout": "cc8b5cae08f089f85802201b55681aed7151df233f6d6fb82e2e5b18d3241ff5",
+      "first_rng": "242a927461261ad6314e18b77d8960a655828eefb10feb2766104f72a5502725",
+      "seeds": {
+        "environment": 2108590816,
+        "policy": 1729220130,
+        "eval_env": 1630888705,
+        "eval_policy": 1613488262
+      },
+      "initial": {
+        "model": "fac8939829f4c9399422babe9ef2876cdb1afca368414bb69d4a04fc5fa4cf01",
+        "optimizer": "2c81b8d7b5dff938a5d82f61ea292e85feb4c714fe77995028e095019347eddc",
+        "obs": "e2e3c30023b31c92296207794b3bed03cee0a0e0bc04af386a2e931f7eb129c9",
+        "rng": "71065027ee06be299dd8129b85adca50bc6a55b949af607cc9122a6022809ee8",
+        "body": "92a3a6926f0aee7752547bb566b335683ee96d75b539c73ac2b3d02735c8488d"
+      },
+      "auc": 0.0014190673828125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 24,
+          "mean": 0.00146484375
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        },
+        {
+          "n": 16384,
+          "total": 21,
+          "mean": 0.00128173828125
+        },
+        {
+          "n": 16384,
+          "total": 25,
+          "mean": 0.00152587890625
+        }
+      ],
+      "seconds": 12.72468589999994,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 15,
+          "rate": 0.0018310546875,
+          "episodes": 121,
+          "mean_episode_length": 65.35537190082644,
+          "mean_episode_reward": 0.12396694214876033
+        },
+        "after": {
+          "n": 8192,
+          "total": 16,
+          "rate": 0.001953125,
+          "episodes": 127,
+          "mean_episode_length": 62.15748031496063,
+          "mean_episode_reward": 0.12598425196850394
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "repeat": 0,
+      "arm": "all",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "result_sha256": "3ac6f41654bd2046d14f8430bcaec46281afb32e249715efd619239279ca47d8",
+      "initial_adam_slots": 0,
+      "raw_sha256": "9530c9b937e33994dd30bbfeb078ac68c3561c0c61c87389caeac4fea3ae8819",
+      "final_sha256": "a60c961b34cab888e1f78621393a40d8fba84389c1ffef3647ec0067beb6177f",
+      "first_rollout": "cc8b5cae08f089f85802201b55681aed7151df233f6d6fb82e2e5b18d3241ff5",
+      "first_rng": "242a927461261ad6314e18b77d8960a655828eefb10feb2766104f72a5502725",
+      "seeds": {
+        "environment": 2108590816,
+        "policy": 1729220130,
+        "eval_env": 1630888705,
+        "eval_policy": 1613488262
+      },
+      "initial": {
+        "model": "fac8939829f4c9399422babe9ef2876cdb1afca368414bb69d4a04fc5fa4cf01",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "e2e3c30023b31c92296207794b3bed03cee0a0e0bc04af386a2e931f7eb129c9",
+        "rng": "71065027ee06be299dd8129b85adca50bc6a55b949af607cc9122a6022809ee8",
+        "body": "92a3a6926f0aee7752547bb566b335683ee96d75b539c73ac2b3d02735c8488d"
+      },
+      "auc": 0.001556396484375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        },
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        },
+        {
+          "n": 16384,
+          "total": 31,
+          "mean": 0.00189208984375
+        },
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        }
+      ],
+      "seconds": 12.839547299999822,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 15,
+          "rate": 0.0018310546875,
+          "episodes": 121,
+          "mean_episode_length": 65.35537190082644,
+          "mean_episode_reward": 0.12396694214876033
+        },
+        "after": {
+          "n": 8192,
+          "total": 20,
+          "rate": 0.00244140625,
+          "episodes": 129,
+          "mean_episode_length": 62.17054263565891,
+          "mean_episode_reward": 0.15503875968992248
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "repeat": 0,
+      "arm": "actor",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "result_sha256": "eaf6d7069f74e5ac9da16e4860cd82cc20385848a8b638694870b37ef8af4aeb",
+      "initial_adam_slots": 6,
+      "raw_sha256": "c55d933e39fcb3f78214a64f85a585d72f28c39e320c4ca4ebe72162143fce7d",
+      "final_sha256": "202b8174556082b9811b5f3f4a3a02c9ba767c31ee7ad77d0f6237bb0b0a786a",
+      "first_rollout": "2ccc8d51f53576a6468aaa4ea274734400b3ef2fd7cbd6d4cca51ea5448482be",
+      "first_rng": "e52d968f85b80a31563f6cfdcefdde16a054eac561920abd1373fa2825169c2d",
+      "seeds": {
+        "environment": 2008700460,
+        "policy": 788177677,
+        "eval_env": 4174965275,
+        "eval_policy": 609820814
+      },
+      "initial": {
+        "model": "8ca684b09b57e3f970612c8909b1bac24d2f512f22088fee29d72d6c120f8979",
+        "optimizer": "bee5a3aa7d90fee9cf61410e3c7947eb6dd6b2c87b9d2ec0e5e3db466c9abc93",
+        "obs": "3479f2aeb77acc9709b79674fb8617dbcf460713e83be8f8dbce8d9b81d1f449",
+        "rng": "cf8a1e2bea3e48ecf3904519b9ab9a2b3d17cd9e62c2858821972c23e8dea90a",
+        "body": "4e0438ead4c7751897f8916ab25d67a4acfc1deb2fb4c74f91b5709cd5088fac"
+      },
+      "auc": 0.00067138671875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 10,
+          "mean": 0.0006103515625
+        },
+        {
+          "n": 16384,
+          "total": 3,
+          "mean": 0.00018310546875
+        },
+        {
+          "n": 16384,
+          "total": 8,
+          "mean": 0.00048828125
+        },
+        {
+          "n": 16384,
+          "total": 23,
+          "mean": 0.00140380859375
+        }
+      ],
+      "seconds": 12.412392800000362,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 5,
+          "rate": 0.0006103515625,
+          "episodes": 118,
+          "mean_episode_length": 67.59322033898304,
+          "mean_episode_reward": 0.0423728813559322
+        },
+        "after": {
+          "n": 8192,
+          "total": 13,
+          "rate": 0.0015869140625,
+          "episodes": 136,
+          "mean_episode_length": 57.9264705882353,
+          "mean_episode_reward": 0.08823529411764706
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "arm": "keep",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "result_sha256": "63f75f1a159aea52a9babdf15b188a440659c864ed3aa65966a644af5f35731f",
+      "initial_adam_slots": 8,
+      "raw_sha256": "0bcf5ef1062c0b20bc8d365a9f8b015792d7efd2b1cd78e42f23d14e164c7907",
+      "final_sha256": "1a4fbd11be97ee964028458674bb57d718e74f3917e6217e78afca9e14bcefb2",
+      "first_rollout": "8c8f614d58c9e52470b54e092e7b123576042288728cccdc95083aa6b3e3dfec",
+      "first_rng": "b7f9889b83fdbcf0e66fa4b11c4bf514afcb29078e75bd5ae67861386e267afd",
+      "seeds": {
+        "environment": 51268377,
+        "policy": 630682587,
+        "eval_env": 3240371239,
+        "eval_policy": 1808693571
+      },
+      "initial": {
+        "model": "89e0c1bc6da609c714c1e7b11bb7edfd8a3ce90af0886dddcf73c6823a70adc1",
+        "optimizer": "fcfd83543d83acb9965ab662183ad16b59e3a849ba0356a4e705e48c75a0e705",
+        "obs": "9ddd6089e26b77c18762cda5de6bfd765a1dcdae0d4d5be9b2d5efee726cd907",
+        "rng": "f6957ec3cd2c45fd243248bac8ef01908215bda98dc4c69b0045f16c5f8bc034",
+        "body": "0beaf0ece6d0c0d5299f4c3e0f54ccee5f300cfb22cdaa95a81c5c8f7a6d0346"
+      },
+      "auc": 0.001068115234375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        },
+        {
+          "n": 16384,
+          "total": 9,
+          "mean": 0.00054931640625
+        },
+        {
+          "n": 16384,
+          "total": 17,
+          "mean": 0.00103759765625
+        },
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        }
+      ],
+      "seconds": 12.423933399999896,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 13,
+          "rate": 0.0015869140625,
+          "episodes": 134,
+          "mean_episode_length": 59.32835820895522,
+          "mean_episode_reward": 0.09701492537313433
+        },
+        "after": {
+          "n": 8192,
+          "total": 28,
+          "rate": 0.00341796875,
+          "episodes": 140,
+          "mean_episode_length": 55.457142857142856,
+          "mean_episode_reward": 0.2
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "repeat": 0,
+      "arm": "all",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "result_sha256": "ce7bef2a804240273649367fb1ee1eb2f67a10ee54c67ad03b31f19e4980b21b",
+      "initial_adam_slots": 0,
+      "raw_sha256": "5fa03e32e75c5682ff019be00ccdb4842e1414345a7bf1425258fa23e0a1793f",
+      "final_sha256": "3a1b9c56eca6e4441e39f50b4123d6506ea1eb58d4a7728a01ba936488023e1b",
+      "first_rollout": "8c8f614d58c9e52470b54e092e7b123576042288728cccdc95083aa6b3e3dfec",
+      "first_rng": "b7f9889b83fdbcf0e66fa4b11c4bf514afcb29078e75bd5ae67861386e267afd",
+      "seeds": {
+        "environment": 51268377,
+        "policy": 630682587,
+        "eval_env": 3240371239,
+        "eval_policy": 1808693571
+      },
+      "initial": {
+        "model": "89e0c1bc6da609c714c1e7b11bb7edfd8a3ce90af0886dddcf73c6823a70adc1",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "9ddd6089e26b77c18762cda5de6bfd765a1dcdae0d4d5be9b2d5efee726cd907",
+        "rng": "f6957ec3cd2c45fd243248bac8ef01908215bda98dc4c69b0045f16c5f8bc034",
+        "body": "0beaf0ece6d0c0d5299f4c3e0f54ccee5f300cfb22cdaa95a81c5c8f7a6d0346"
+      },
+      "auc": 0.0015869140625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 26,
+          "mean": 0.0015869140625
+        },
+        {
+          "n": 16384,
+          "total": 18,
+          "mean": 0.0010986328125
+        },
+        {
+          "n": 16384,
+          "total": 24,
+          "mean": 0.00146484375
+        },
+        {
+          "n": 16384,
+          "total": 36,
+          "mean": 0.002197265625
+        }
+      ],
+      "seconds": 13.132873700000346,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 13,
+          "rate": 0.0015869140625,
+          "episodes": 134,
+          "mean_episode_length": 59.32835820895522,
+          "mean_episode_reward": 0.09701492537313433
+        },
+        "after": {
+          "n": 8192,
+          "total": 47,
+          "rate": 0.0057373046875,
+          "episodes": 140,
+          "mean_episode_length": 56.34285714285714,
+          "mean_episode_reward": 0.3357142857142857
+        }
+      }
+    },
+    {
+      "seed": 200,
+      "repeat": 1,
+      "arm": "actor",
+      "source_sha256": "56dd95fbac967d853f52d76b69a460e59b1c61a376e6952e0ce3705a755fb5a3",
+      "result_sha256": "2b328dbbf4c1a1a22359d3c541ba3a6153b141d22022b575c8ae2fd5ebea65e0",
+      "initial_adam_slots": 6,
+      "raw_sha256": "3165960a26b7d4b895a698d1784679c1baa76f4cb834e0d74efaa2a5a205bf56",
+      "final_sha256": "c61481e89bcb298b3b773adc9a32fcf5ab263df39ca3319d8c357acaf0f112d6",
+      "first_rollout": "11d1ab994b1fa2b30c4a98a441f042c1291b33f499ffabc80c48fb0e0be4c4d7",
+      "first_rng": "2549a90f68661411922e25983d7d1fcc5b6a34f4a0b00ea508ff8eccc754dcd7",
+      "seeds": {
+        "environment": 494380530,
+        "policy": 2901895113,
+        "eval_env": 936820451,
+        "eval_policy": 3210586047
+      },
+      "initial": {
+        "model": "89cfa274d7aea08562030815f1f5523fb972d58cc3092aca9f3ce5aa610b56c6",
+        "optimizer": "8f399f5b25f8f11ccfb33383f75acea9452c5cdb5c17d18831aca11f4743c140",
+        "obs": "f8b1def742c64e44e4639c9e156b3ca0d98fac0843e9ef46dfc3ec7ea43d8dd7",
+        "rng": "b4d916e02f8d7dd1164b6c81b1106cf7c0599cfdd58260fff10192d28d04bba0",
+        "body": "1954e96cc95d75dea164a64a2bb4740c0dcbbc51c63e7fca239a69ab3618c657"
+      },
+      "auc": 0.0016021728515625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 12,
+          "mean": 0.000732421875
+        },
+        {
+          "n": 16384,
+          "total": 11,
+          "mean": 0.00067138671875
+        },
+        {
+          "n": 16384,
+          "total": 36,
+          "mean": 0.002197265625
+        },
+        {
+          "n": 16384,
+          "total": 46,
+          "mean": 0.0028076171875
+        }
+      ],
+      "seconds": 12.988869899999827,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 8,
+          "rate": 0.0009765625,
+          "episodes": 134,
+          "mean_episode_length": 59.73134328358209,
+          "mean_episode_reward": 0.05970149253731343
+        },
+        "after": {
+          "n": 8192,
+          "total": 30,
+          "rate": 0.003662109375,
+          "episodes": 138,
+          "mean_episode_length": 57.072463768115945,
+          "mean_episode_reward": 0.21739130434782608
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "arm": "keep",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "result_sha256": "d9364a3fa3e9e269ac521d45c9ccec39a58e1c3da625372f74c17535699a83d0",
+      "initial_adam_slots": 8,
+      "raw_sha256": "85dfe276512c6f24920713ec693cbcfba16a500cd50550c1237549667971d71a",
+      "final_sha256": "4f5d11f7efc5801bb99123b80f482b24f6c298cd0856cabd24f0e5e09a12c1ab",
+      "first_rollout": "cf0255a4048f5d07b3efc899deb4beeb7d5fb86222882ddbe6ed2795c514c654",
+      "first_rng": "aa6b089a3b2052e90a66dedcc0f80d5b3c5ef348196a458d50f5ffecaaae1a16",
+      "seeds": {
+        "environment": 3114244681,
+        "policy": 1491483499,
+        "eval_env": 4280904277,
+        "eval_policy": 3612386136
+      },
+      "initial": {
+        "model": "8a23745e9eacc449ad52ebcb6983aa6a79f2008727168b603066abf4a49cb66b",
+        "optimizer": "433cb407c7a4f5086624dff39a288c385a4b3892ec5e08003c13c36ffa1bc6fe",
+        "obs": "a6b50915d7a7ff57bddc6edb5435be8fa09dc70ec0ebda5f9811a43af5be7d27",
+        "rng": "e965edc15ebf58dea6182735b4755ea1b8dfde6c42e92f4e78e9cd1094892f98",
+        "body": "0a03f1c3b03b09e6309bea05fcbfb91ba1b3921b613cdce52d8180ec2ebcfba8"
+      },
+      "auc": 0.0012664794921875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 8,
+          "mean": 0.00048828125
+        },
+        {
+          "n": 16384,
+          "total": 16,
+          "mean": 0.0009765625
+        },
+        {
+          "n": 16384,
+          "total": 37,
+          "mean": 0.00225830078125
+        },
+        {
+          "n": 16384,
+          "total": 22,
+          "mean": 0.0013427734375
+        }
+      ],
+      "seconds": 12.928741499999887,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 4,
+          "rate": 0.00048828125,
+          "episodes": 126,
+          "mean_episode_length": 62.95238095238095,
+          "mean_episode_reward": 0.023809523809523808
+        },
+        "after": {
+          "n": 8192,
+          "total": 5,
+          "rate": 0.0006103515625,
+          "episodes": 128,
+          "mean_episode_length": 62.21875,
+          "mean_episode_reward": 0.0390625
+        }
+      }
+    },
+    {
+      "seed": 201,
+      "repeat": 1,
+      "arm": "all",
+      "source_sha256": "fa92234e2ad17c1da8ef3dd9abd29929573bf0909dac1e2a948b4d01dc9e34d2",
+      "result_sha256": "9390f3a04b3c83e0873d33d13dc24b4a5a52c6c68471a5f71016c093b721ab35",
+      "initial_adam_slots": 0,
+      "raw_sha256": "c7547a20cb9e305238108ede3f86e2038f38a4050d5577749baf932fa27704bf",
+      "final_sha256": "31e5b081a7940c9a31cb796b6d9d040bc7a1e16d46abbd048e77b3883be229c6",
+      "first_rollout": "cf0255a4048f5d07b3efc899deb4beeb7d5fb86222882ddbe6ed2795c514c654",
+      "first_rng": "aa6b089a3b2052e90a66dedcc0f80d5b3c5ef348196a458d50f5ffecaaae1a16",
+      "seeds": {
+        "environment": 3114244681,
+        "policy": 1491483499,
+        "eval_env": 4280904277,
+        "eval_policy": 3612386136
+      },
+      "initial": {
+        "model": "8a23745e9eacc449ad52ebcb6983aa6a79f2008727168b603066abf4a49cb66b",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "a6b50915d7a7ff57bddc6edb5435be8fa09dc70ec0ebda5f9811a43af5be7d27",
+        "rng": "e965edc15ebf58dea6182735b4755ea1b8dfde6c42e92f4e78e9cd1094892f98",
+        "body": "0a03f1c3b03b09e6309bea05fcbfb91ba1b3921b613cdce52d8180ec2ebcfba8"
+      },
+      "auc": 0.000701904296875,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 10,
+          "mean": 0.0006103515625
+        },
+        {
+          "n": 16384,
+          "total": 10,
+          "mean": 0.0006103515625
+        },
+        {
+          "n": 16384,
+          "total": 14,
+          "mean": 0.0008544921875
+        },
+        {
+          "n": 16384,
+          "total": 12,
+          "mean": 0.000732421875
+        }
+      ],
+      "seconds": 12.988174399999934,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 4,
+          "rate": 0.00048828125,
+          "episodes": 126,
+          "mean_episode_length": 62.95238095238095,
+          "mean_episode_reward": 0.023809523809523808
+        },
+        "after": {
+          "n": 8192,
+          "total": 11,
+          "rate": 0.0013427734375,
+          "episodes": 132,
+          "mean_episode_length": 60.06060606060606,
+          "mean_episode_reward": 0.07575757575757576
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "repeat": 1,
+      "arm": "actor",
+      "source_sha256": "a6dcbfc5214299e7745edc4a668fd042d7ca0a6ca1013f85dba1dabfaed49fdf",
+      "result_sha256": "6f3141fd871b07f2e23ea2b7fd2df615547557401469a22803881289cc9ff639",
+      "initial_adam_slots": 6,
+      "raw_sha256": "c883b027473158391812e6b514a32423cff71e9c1d5f640bb11d3f9b50e64494",
+      "final_sha256": "3e8fccd1a46c9d0bc589650404b7d330b77d59edfb1e45476e8d7e2176f59ecf",
+      "first_rollout": "088efcae56428a589ed402263cb0e55f34232c8a8deefaf279c8a08b8a97bcae",
+      "first_rng": "041e86958891579dbd9197ee563015f5cab2825276b6fd3147f823d4b7581d1b",
+      "seeds": {
+        "environment": 2753713347,
+        "policy": 2065027809,
+        "eval_env": 2154167875,
+        "eval_policy": 1365802025
+      },
+      "initial": {
+        "model": "272543a3c84949c4906ee3b5128d50895632882fa2298b3f09ed87082ec0c7ad",
+        "optimizer": "2bcffe77ab046e395c48f733389e52831a53be495e3a2ffd181887138189b823",
+        "obs": "c04ccfacd0e14116ec49db505a46b64e85e2b77fe102d6a3b3132a81d1327ad7",
+        "rng": "675421883a8d0888d710a42e0c69e319306efda69c59f77008282dce84337617",
+        "body": "01d7bece160548e9daee12f69e9ccdb1c5d657371434fa61e858163c08a368e6"
+      },
+      "auc": 0.0038909912109375,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 42,
+          "mean": 0.0025634765625
+        },
+        {
+          "n": 16384,
+          "total": 73,
+          "mean": 0.00445556640625
+        },
+        {
+          "n": 16384,
+          "total": 60,
+          "mean": 0.003662109375
+        },
+        {
+          "n": 16384,
+          "total": 80,
+          "mean": 0.0048828125
+        }
+      ],
+      "seconds": 12.920553500000096,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 30,
+          "rate": 0.003662109375,
+          "episodes": 124,
+          "mean_episode_length": 64.12903225806451,
+          "mean_episode_reward": 0.23387096774193547
+        },
+        "after": {
+          "n": 8192,
+          "total": 24,
+          "rate": 0.0029296875,
+          "episodes": 134,
+          "mean_episode_length": 59.47761194029851,
+          "mean_episode_reward": 0.1791044776119403
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "arm": "keep",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "result_sha256": "a5d21d58940de6b0008042d809de11501dab275ab5d77a103b411b492c667172",
+      "initial_adam_slots": 8,
+      "raw_sha256": "110f24c8f4b4810c8b9107782c5cca922147375ade3dbbc12beb2d9d170c55d3",
+      "final_sha256": "f3acf45919c55957c2ea695c372fefa880f23a947b0c86115abf2b3b3b884c24",
+      "first_rollout": "c1630168bcee2e901de84eaec387e57d685f6f388b33a58357e02c14191cfc5b",
+      "first_rng": "062ef7b7ca8b52c377f24c508d8744a41eb9aa4bb5a2976c629aeb09f1ef3bfa",
+      "seeds": {
+        "environment": 3124180350,
+        "policy": 4233602023,
+        "eval_env": 781761449,
+        "eval_policy": 3257562217
+      },
+      "initial": {
+        "model": "fac8939829f4c9399422babe9ef2876cdb1afca368414bb69d4a04fc5fa4cf01",
+        "optimizer": "2c81b8d7b5dff938a5d82f61ea292e85feb4c714fe77995028e095019347eddc",
+        "obs": "00e7abec7cf0501834c3399c8e0b9efb25ac29474b185d86a1484f34199cd7fd",
+        "rng": "f6e3b3a3c7a35fe3a82b9939916f9c961394b292cc77404a4ade71092c31d2eb",
+        "body": "92a3a6926f0aee7752547bb566b335683ee96d75b539c73ac2b3d02735c8488d"
+      },
+      "auc": 0.001617431640625,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 27,
+          "mean": 0.00164794921875
+        },
+        {
+          "n": 16384,
+          "total": 19,
+          "mean": 0.00115966796875
+        },
+        {
+          "n": 16384,
+          "total": 28,
+          "mean": 0.001708984375
+        },
+        {
+          "n": 16384,
+          "total": 32,
+          "mean": 0.001953125
+        }
+      ],
+      "seconds": 13.023314999999911,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 15,
+          "rate": 0.0018310546875,
+          "episodes": 129,
+          "mean_episode_length": 61.70542635658915,
+          "mean_episode_reward": 0.11627906976744186
+        },
+        "after": {
+          "n": 8192,
+          "total": 22,
+          "rate": 0.002685546875,
+          "episodes": 128,
+          "mean_episode_length": 62.21875,
+          "mean_episode_reward": 0.171875
+        }
+      }
+    },
+    {
+      "seed": 203,
+      "repeat": 1,
+      "arm": "all",
+      "source_sha256": "d315cd47ab00e46cddbfb0b7be75884f07ea36903260dfc3169324fd159d510a",
+      "result_sha256": "9ca3cc5e92301e0398982f0398bf5d179ea09c91f338ecd87a527e46a896f85c",
+      "initial_adam_slots": 0,
+      "raw_sha256": "af97bbf6636a955013c8d95fdd0bc1afd919aa498c9c3c401ed659b64617e0aa",
+      "final_sha256": "a99910c1850dfc743a6eb51a946ff42073afa5aeab19acd2fe3b58c4a4ec197f",
+      "first_rollout": "c1630168bcee2e901de84eaec387e57d685f6f388b33a58357e02c14191cfc5b",
+      "first_rng": "062ef7b7ca8b52c377f24c508d8744a41eb9aa4bb5a2976c629aeb09f1ef3bfa",
+      "seeds": {
+        "environment": 3124180350,
+        "policy": 4233602023,
+        "eval_env": 781761449,
+        "eval_policy": 3257562217
+      },
+      "initial": {
+        "model": "fac8939829f4c9399422babe9ef2876cdb1afca368414bb69d4a04fc5fa4cf01",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "00e7abec7cf0501834c3399c8e0b9efb25ac29474b185d86a1484f34199cd7fd",
+        "rng": "f6e3b3a3c7a35fe3a82b9939916f9c961394b292cc77404a4ade71092c31d2eb",
+        "body": "92a3a6926f0aee7752547bb566b335683ee96d75b539c73ac2b3d02735c8488d"
+      },
+      "auc": 0.0016632080078125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 24,
+          "mean": 0.00146484375
+        },
+        {
+          "n": 16384,
+          "total": 33,
+          "mean": 0.00201416015625
+        },
+        {
+          "n": 16384,
+          "total": 26,
+          "mean": 0.0015869140625
+        },
+        {
+          "n": 16384,
+          "total": 26,
+          "mean": 0.0015869140625
+        }
+      ],
+      "seconds": 13.025160499999856,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 15,
+          "rate": 0.0018310546875,
+          "episodes": 129,
+          "mean_episode_length": 61.70542635658915,
+          "mean_episode_reward": 0.11627906976744186
+        },
+        "after": {
+          "n": 8192,
+          "total": 8,
+          "rate": 0.0009765625,
+          "episodes": 133,
+          "mean_episode_length": 59.92481203007519,
+          "mean_episode_reward": 0.06015037593984962
+        }
+      }
+    },
+    {
+      "seed": 204,
+      "repeat": 1,
+      "arm": "actor",
+      "source_sha256": "646d426ce73cd0d8db66e6b5e1a5ef4daee284bbf704f7ce00d2faab81d410d9",
+      "result_sha256": "221157e1b9d00bf54ab927454ebda87f0816a049e0afb32fed7a8af4432e835b",
+      "initial_adam_slots": 6,
+      "raw_sha256": "6fe8bd8bc9b4e694d5fa00e2ab8a82125c15ffdc279bc6279a80398dc94f2581",
+      "final_sha256": "362c768d9147aae35279c150a788d917a963c25d3277841a1d77ad1b02e470e9",
+      "first_rollout": "a076da43299c797a270307b42d72d81e22d8104b68c1dc60a190efff4f1a8365",
+      "first_rng": "8277b1422ef3e804ef3441d15fc20394b7730022fa3e9ce81579a3055b5f6c7c",
+      "seeds": {
+        "environment": 140300763,
+        "policy": 2878342544,
+        "eval_env": 908204730,
+        "eval_policy": 2321936308
+      },
+      "initial": {
+        "model": "8ca684b09b57e3f970612c8909b1bac24d2f512f22088fee29d72d6c120f8979",
+        "optimizer": "bee5a3aa7d90fee9cf61410e3c7947eb6dd6b2c87b9d2ec0e5e3db466c9abc93",
+        "obs": "2030307449df8b1ab0c7c43867f594812a326661e64b8dfd1895ceeb29fecf98",
+        "rng": "24b151426c7d921e324ba5197b22edbc9bb089e26cb436198d30d202042b22c4",
+        "body": "4e0438ead4c7751897f8916ab25d67a4acfc1deb2fb4c74f91b5709cd5088fac"
+      },
+      "auc": 0.0053253173828125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 9,
+          "mean": 0.00054931640625
+        },
+        {
+          "n": 16384,
+          "total": 40,
+          "mean": 0.00244140625
+        },
+        {
+          "n": 16384,
+          "total": 125,
+          "mean": 0.00762939453125
+        },
+        {
+          "n": 16384,
+          "total": 175,
+          "mean": 0.01068115234375
+        }
+      ],
+      "seconds": 13.161535400000048,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 10,
+          "rate": 0.001220703125,
+          "episodes": 111,
+          "mean_episode_length": 70.48648648648648,
+          "mean_episode_reward": 0.07207207207207207
+        },
+        "after": {
+          "n": 8192,
+          "total": 142,
+          "rate": 0.017333984375,
+          "episodes": 141,
+          "mean_episode_length": 56.90780141843972,
+          "mean_episode_reward": 0.9858156028368794
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "arm": "keep",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "result_sha256": "b0d603bc52299b173374bdfb77039c091baed46c3a7474848b0420e5358e2eef",
+      "initial_adam_slots": 8,
+      "raw_sha256": "5ba3884287bf4de2e8d13cdb1575a5d55696c2cee1e5fe123257437a282364c5",
+      "final_sha256": "0286949e6b3fbebb567dfd079b34894635b554bb924513bf098b62ba847aba26",
+      "first_rollout": "e9315fa24145df51bfc1d090adaf6aed03490d426d0127414ae090a5bf00f912",
+      "first_rng": "f70402fe6d52b19a6981fc6a589abcc0c644eef06fbb773a738df4747803e3ac",
+      "seeds": {
+        "environment": 2017767417,
+        "policy": 2391466294,
+        "eval_env": 2276500827,
+        "eval_policy": 3959027047
+      },
+      "initial": {
+        "model": "89e0c1bc6da609c714c1e7b11bb7edfd8a3ce90af0886dddcf73c6823a70adc1",
+        "optimizer": "fcfd83543d83acb9965ab662183ad16b59e3a849ba0356a4e705e48c75a0e705",
+        "obs": "e32f1ee7f13afb4624e82e6e17124a9e9a4cfffc3709c0f6219c80b4cd95c867",
+        "rng": "070a5683f88dbd94891a3c92a13e8a8fb0df700fdeb8f847f132d3147a64d256",
+        "body": "0beaf0ece6d0c0d5299f4c3e0f54ccee5f300cfb22cdaa95a81c5c8f7a6d0346"
+      },
+      "auc": 0.002227783203125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 28,
+          "mean": 0.001708984375
+        },
+        {
+          "n": 16384,
+          "total": 40,
+          "mean": 0.00244140625
+        },
+        {
+          "n": 16384,
+          "total": 31,
+          "mean": 0.00189208984375
+        },
+        {
+          "n": 16384,
+          "total": 47,
+          "mean": 0.00286865234375
+        }
+      ],
+      "seconds": 12.641282500000216,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 9,
+          "rate": 0.0010986328125,
+          "episodes": 134,
+          "mean_episode_length": 58.83582089552239,
+          "mean_episode_reward": 0.06716417910447761
+        },
+        "after": {
+          "n": 8192,
+          "total": 27,
+          "rate": 0.0032958984375,
+          "episodes": 140,
+          "mean_episode_length": 56.92857142857143,
+          "mean_episode_reward": 0.19285714285714287
+        }
+      }
+    },
+    {
+      "seed": 205,
+      "repeat": 1,
+      "arm": "all",
+      "source_sha256": "de0311868a00280a582989ce29c34a96f698a4aaea31a20f01f57b0fe33167c0",
+      "result_sha256": "f7b5fbdac52986ec015aa0b440f495ba9928c8cae788dbbcacadd56136055072",
+      "initial_adam_slots": 0,
+      "raw_sha256": "b4fdf41d3d6dccdd0931ce9388325381ad2b44ab9b48dcea9a99bb0528291a01",
+      "final_sha256": "d07d0c16dfc4b90ebc3d16e96ede8b4eb224963af2ad3c11b6111a37499a1ccb",
+      "first_rollout": "e9315fa24145df51bfc1d090adaf6aed03490d426d0127414ae090a5bf00f912",
+      "first_rng": "f70402fe6d52b19a6981fc6a589abcc0c644eef06fbb773a738df4747803e3ac",
+      "seeds": {
+        "environment": 2017767417,
+        "policy": 2391466294,
+        "eval_env": 2276500827,
+        "eval_policy": 3959027047
+      },
+      "initial": {
+        "model": "89e0c1bc6da609c714c1e7b11bb7edfd8a3ce90af0886dddcf73c6823a70adc1",
+        "optimizer": "e94fcc31ce75d155d27117e44f22081bc679d785ba64d24bf6388c3e4fbdeec9",
+        "obs": "e32f1ee7f13afb4624e82e6e17124a9e9a4cfffc3709c0f6219c80b4cd95c867",
+        "rng": "070a5683f88dbd94891a3c92a13e8a8fb0df700fdeb8f847f132d3147a64d256",
+        "body": "0beaf0ece6d0c0d5299f4c3e0f54ccee5f300cfb22cdaa95a81c5c8f7a6d0346"
+      },
+      "auc": 0.001739501953125,
+      "windows": [
+        {
+          "n": 16384,
+          "total": 28,
+          "mean": 0.001708984375
+        },
+        {
+          "n": 16384,
+          "total": 36,
+          "mean": 0.002197265625
+        },
+        {
+          "n": 16384,
+          "total": 21,
+          "mean": 0.00128173828125
+        },
+        {
+          "n": 16384,
+          "total": 29,
+          "mean": 0.00177001953125
+        }
+      ],
+      "seconds": 13.479410300000382,
+      "replay_equal": true,
+      "evaluation": {
+        "before": {
+          "n": 8192,
+          "total": 9,
+          "rate": 0.0010986328125,
+          "episodes": 134,
+          "mean_episode_length": 58.83582089552239,
+          "mean_episode_reward": 0.06716417910447761
+        },
+        "after": {
+          "n": 8192,
+          "total": 22,
+          "rate": 0.002685546875,
+          "episodes": 141,
+          "mean_episode_length": 56.198581560283685,
+          "mean_episode_reward": 0.15602836879432624
+        }
+      }
+    }
+  ],
+  "averages": {
+    "keep": {
+      "auc": 0.0029322306315104165,
+      "early": 0.0012919108072916667,
+      "before": 0.0013529459635416667,
+      "after": 0.009735107421875
+    },
+    "actor": {
+      "auc": 0.0019747416178385415,
+      "early": 0.00128173828125,
+      "before": 0.0013529459635416667,
+      "after": 0.0035603841145833335
+    },
+    "all": {
+      "auc": 0.004016876220703125,
+      "early": 0.0013020833333333333,
+      "before": 0.0013529459635416667,
+      "after": 0.018086751302083332
+    }
+  }
+}
