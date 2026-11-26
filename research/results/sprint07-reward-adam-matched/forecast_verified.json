@@ -1,0 +1,113 @@
+{
+  "replayed": 18,
+  "records": [
+    {
+      "seed": 200,
+      "repeat": 10,
+      "cosine": -0.05519341903495634,
+      "sha256": "fbfb3b958457b278482987fe63373df797e3fadd5db86b66e5af5ab7df40f589"
+    },
+    {
+      "seed": 200,
+      "repeat": 11,
+      "cosine": 0.05683837190090493,
+      "sha256": "91ebe6116bf688a601df88679c4b36500a8a86570a658b869fac30a9ccb694cb"
+    },
+    {
+      "seed": 200,
+      "repeat": 12,
+      "cosine": 0.17182469995031444,
+      "sha256": "d09f564022a79eec31621b9cece61b8fc534e431331dbad19b3c1a31565feff0"
+    },
+    {
+      "seed": 201,
+      "repeat": 10,
+      "cosine": -0.1926866551151366,
+      "sha256": "f9826a2ba67e12a7a80c2b5b41871be3c93d44061eb41dd3b95113e6c44d958b"
+    },
+    {
+      "seed": 201,
+      "repeat": 11,
+      "cosine": 0.22925492069972572,
+      "sha256": "d9b5ac88ce5f0a48276682d03620f6154afd61dcec3595280b2ce880b48092df"
+    },
+    {
+      "seed": 201,
+      "repeat": 12,
+      "cosine": 0.0026857826880957183,
+      "sha256": "de21f782aecb8b5ea45599aac87923ab45fd54e7fa3b5aec77ff5e7d5de9606a"
+    },
+    {
+      "seed": 202,
+      "repeat": 10,
+      "cosine": -0.23158453125962014,
+      "sha256": "49454461f960c81bd7081ff7f2b9ca2f3ee184f3cc9adcb047e7b8fc2378552f"
+    },
+    {
+      "seed": 202,
+      "repeat": 11,
+      "cosine": -0.017614153637821282,
+      "sha256": "ec2e3aced2ff9bf56848bd89dbad4a065890d547d2c2b89efe0e384da83330b4"
+    },
+    {
+      "seed": 202,
+      "repeat": 12,
+      "cosine": -0.06193486354098199,
+      "sha256": "ccf3baf18be2b0f3e9bc8296c472eab7f0fd7446fe1f5f7008943f97333e1701"
+    },
+    {
+      "seed": 203,
+      "repeat": 10,
+      "cosine": -0.3573116649536724,
+      "sha256": "41d0cf3a03e4733256003244725afb061443fed0273e0c249e5e4046e1eeb94a"
+    },
+    {
+      "seed": 203,
+      "repeat": 11,
+      "cosine": 0.2022947215837914,
+      "sha256": "c5b8025934b2b20be25974cc698c95af7544ef92b73b66377b0c7dc1eeb41110"
+    },
+    {
+      "seed": 203,
+      "repeat": 12,
+      "cosine": -0.016328186215232306,
+      "sha256": "6837cad1e3ded2a126a05595857cf0456ff13130598f925092b08fdcfd0cd529"
+    },
+    {
+      "seed": 204,
+      "repeat": 10,
+      "cosine": 0.06928140229543811,
+      "sha256": "8dbf7b839c170a387824aa6a83216e723b23abf60d2746e5fd2ed6dea6cd2e75"
+    },
+    {
+      "seed": 204,
+      "repeat": 11,
+      "cosine": 0.15979590728430057,
+      "sha256": "ff4643884faf261c6b348b48e1bb35f6da9fd9c35c39f9477a468a1998a2d137"
+    },
+    {
+      "seed": 204,
+      "repeat": 12,
+      "cosine": 0.14470631098172046,
+      "sha256": "31409f567151d90d855d248d1462a3b41f3262da8d4c7d675c017e03a35cf8c8"
+    },
+    {
+      "seed": 205,
+      "repeat": 10,
+      "cosine": 0.2869242235367666,
+      "sha256": "a8adf6a42861e64d14b19ae84235959c0debefe95feae65ed6370ad2b1380eaa"
+    },
+    {
+      "seed": 205,
+      "repeat": 11,
+      "cosine": 0.052211425873934375,
+      "sha256": "666f4eddd8e57e8a67a6351e4ae7163d16dc5b699dcd543aa708d40ba46196ae"
+    },
+    {
+      "seed": 205,
+      "repeat": 12,
+      "cosine": -0.2252675691550007,
+      "sha256": "b8b5c5b2d08683d6181f76c48db8228a6258fd081f92e1313d662c26e29f7594"
+    }
+  ]
+}

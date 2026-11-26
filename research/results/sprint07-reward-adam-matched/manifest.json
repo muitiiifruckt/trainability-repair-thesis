@@ -1,0 +1,25 @@
+{
+  "files": {
+    "calibration.json": "13ddbe0212ca7ba787b74409e6b1e021d1e1b21d6ec352a73c75807ac39c6a71",
+    "dependency_manifest.json": "46172d341d2e6c73e854a0c4431f86ab940c33a2fe782695cd2bc1bae6d298aa",
+    "forecast.json": "54820be196ecaecd942662e08be1b1abd70dc2d587c4cb5c4f5ec20120cc1b6a",
+    "forecast_verified.json": "d3909df967e3789fd864bb3b94bd994b808520ea11dad842337dbe7b54ff868d",
+    "probe.json": "b1f44ea9ccbb4c15d8eaf8121c4daf017fc5c5691a740159208a0c2397ccc720",
+    "summary.json": "6f0229d829a5fc5b487d90527ce2551077dcc5e352c31aa3d5df932f30354845"
+  },
+  "git_lf_files": {
+    "calibration.json": "7fb8d74e0ff4d81e87d6aad35584bde58f911cfc018163390c1156734a10dd35",
+    "dependency_manifest.json": "4df41bd2d82a503e4edf518362a1eb88e4c3936a5c2b593e40203f53579deaa6",
+    "forecast.json": "49f8f8691d1acf2718cbcb941bb71416a728b675385cc3707bc809ee4bc160cb",
+    "forecast_verified.json": "8ca4430f9b23e17a1448701bc96f8b7d62b0ca38ace15335d057b0a78d0b49cb",
+    "probe.json": "29db76841803e47b6053fe5d4abaad8b3098759bd5d737c9bd79aefe8e7a94c2",
+    "summary.json": "94dcdadebab156817a0334cc3de7520b683d7959a2ec1b0e02b2713ee5c56030"
+  },
+  "run_root": "runs/causal-trainability/sprint07_reward_adam_matched_v3",
+  "raw_summary_sha256": "cade7216dad7bdb435f837b667967ca00c02f715405a09549a5f3fb1090118d9",
+  "matched_rollout_triplets": 12,
+  "raw_branches_recomputed": 36,
+  "archived_branches_recomputed": 36,
+  "final_update_replays": 36,
+  "forecast_checkpoints_recomputed": 18
+}

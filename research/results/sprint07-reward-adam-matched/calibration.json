@@ -1,0 +1,247 @@
+{
+  "identity": {
+    "files": {
+      "script": "bc8a9cb7435574768efa8e4f3538604507317cadbe088a256ae6fce48d8536e3",
+      "protocol": "818d1c0041c092292ce9e46b87ceaea9e369b9e8122e296ad341f26c299c40e0",
+      "adam": "cc28218255f066bfd3730a98724644f0407010753a2d5a7af084d65d40a760d2",
+      "live": "3d3cd7901e62cca572965bc74c89ff843013d18806871ac69649b488c9d0fa55",
+      "runner": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+      "matched_verifier": "9ba4f0b8059c722add3fac77f7712bdf6d217bbcbee87c0e7c384d47978641f9",
+      "prior": "aa650d3e151c7a778ac6556c5102be21853e8d58e535c0d3baa9b68b6fd152d0",
+      "prior_forecast": "faf1eea8a7c58197d8277b905f78bd03004e26628d943c1eba48977708050151"
+    },
+    "revision": {
+      "git_head": "57e9583d1a3680355b9ea9bc284c6f1998d65843",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205
+    ],
+    "arms": [
+      "keep",
+      "actor",
+      "all"
+    ],
+    "repeats": [
+      0,
+      1
+    ],
+    "calibration_repeats": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sticky": 0.1,
+    "steps": 65536,
+    "margin": 0.01
+  },
+  "samples": {
+    "keep": [
+      {
+        "seed": 100,
+        "repeat": 0,
+        "on": 17.65697739999996,
+        "off": 17.932420699999966,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 0,
+        "on": 17.896121799999946,
+        "off": 17.33219059999965,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 1,
+        "on": 17.595188000000235,
+        "off": 17.755234599999767,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 1,
+        "on": 17.456432199999654,
+        "off": 17.276613800000177,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 2,
+        "on": 18.767883299999994,
+        "off": 18.233372300000156,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 2,
+        "on": 17.87025870000025,
+        "off": 18.2123088000003,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 3,
+        "on": 18.29914430000008,
+        "off": 17.927899100000104,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 3,
+        "on": 17.61617720000004,
+        "off": 17.66843179999978,
+        "bit_equal": true
+      }
+    ],
+    "actor": [
+      {
+        "seed": 100,
+        "repeat": 0,
+        "on": 17.320793200000026,
+        "off": 18.749429299999974,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 0,
+        "on": 18.2655807000001,
+        "off": 17.596811699999762,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 1,
+        "on": 17.615490200000295,
+        "off": 17.98362470000029,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 1,
+        "on": 17.868179699999928,
+        "off": 17.319211300000006,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 2,
+        "on": 17.828292000000147,
+        "off": 17.968722699999944,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 2,
+        "on": 17.82246209999994,
+        "off": 17.459272100000362,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 3,
+        "on": 18.255970700000034,
+        "off": 17.70772289999968,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 3,
+        "on": 17.400267299999996,
+        "off": 17.186361300000044,
+        "bit_equal": true
+      }
+    ],
+    "all": [
+      {
+        "seed": 100,
+        "repeat": 0,
+        "on": 17.63334289999966,
+        "off": 17.858510399999886,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 0,
+        "on": 17.744295599999987,
+        "off": 17.35500830000001,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 1,
+        "on": 17.720230599999923,
+        "off": 17.570729199999732,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 1,
+        "on": 17.63043319999997,
+        "off": 17.413350900000296,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 2,
+        "on": 17.597896700000092,
+        "off": 17.46527389999983,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 2,
+        "on": 17.436022800000046,
+        "off": 17.305433600000015,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "repeat": 3,
+        "on": 17.790217400000074,
+        "off": 17.680488200000127,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "repeat": 3,
+        "on": 17.499584199999845,
+        "off": 17.35962389999986,
+        "bit_equal": true
+      }
+    ]
+  },
+  "attempt": "attempt_000",
+  "probe_sha256": "b1f44ea9ccbb4c15d8eaf8121c4daf017fc5c5691a740159208a0c2397ccc720",
+  "passed": true
+}
