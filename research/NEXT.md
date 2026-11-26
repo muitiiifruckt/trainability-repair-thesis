@@ -1,5 +1,9 @@
 # NEXT — читать первым в каждой сессии
 
+## Дополнение к спринту 07 — Adam при смене награды
+
+Корень `runs/causal-trainability/sprint07_reward_adam_v1`. Breakout, цель с платформой слева, sticky 0,10. Сравниваем сохранённый Adam, очистку слотов actor и очистку всего Adam на тех же весах. Команды `.venv/Scripts/python.exe -m scripts.sprint07_reward_adam forecast`, `calibrate`, `science` в этом порядке. При возобновлении проверить процессы и запечатанные ветки при том же SHA. [Протокол](../notes/sprint07_reward_adam.md)
+
 ## Дополнение к спринту 07 — сравнение с CNN и LayerNorm
 
 Завершены шесть новых источников `cnn_ln`, 12 продолжений и 12 блоков диагностики. Корни `runs/causal-trainability/sprint07_layernorm_sources_v1`, `sprint07_layernorm_schedule_v1` и `sprint07_layernorm_probe_v3`, заморозки `cab5572`, `620c88d` и `f9853c6`. На правой цели `blocked−alternating` +0,000033 [−0,000026; +0,000092]. Разность этого контраста `cnn_ln−cnn` +0,000163 [0,000028; 0,000297]. Верхние границы дефицита обоих тел относительно θ⁰ ниже 0,001. Диагностика не изменила ни одного стартового решения. Очередей нет. [Итоги](../sprints/sprint-07/review.md#layernorm-schedule)
