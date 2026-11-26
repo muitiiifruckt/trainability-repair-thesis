@@ -1,0 +1,17 @@
+{
+  "files": {
+    "calibration.json": "76499834d51bc84d7e1b4103027083ee5fcf951e7553f5349eed94f6fd0005ce",
+    "dependency_manifest.json": "10045d29304789d6de51427129a9dde9106ecbc825e7d745d37f9c57152f7777",
+    "physics.json": "5758739069a6fac7ee9e70d547b0ece1481775f4769b57bd5b23da59b764db08",
+    "summary.json": "4806149d7bfec0d72e9657353960b43850257d0eb3f905f14781039ab42832dc"
+  },
+  "git_lf_files": {
+    "calibration.json": "ee7a74294508ca3276445fb9285ef66465f5c27a48e363afe297e4d4fba53aa6",
+    "dependency_manifest.json": "27c32915cfdce322d540edc73bf8d71806418ed43e5e1db5e63b80ef072a74a0",
+    "physics.json": "2c88d49a317bc9a3356df3652a63abd9e22d09864bb191ccbccffcbb77522ae2",
+    "summary.json": "993dfaf89b4a00854b7c2e6ec3ed528dde09b6169dd165cd67952c743fc576c5"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_pilot_v1",
+  "heldout_points_recomputed": 48,
+  "reward_labels_recomputed": 65536
+}
