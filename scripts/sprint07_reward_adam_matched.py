@@ -15,7 +15,7 @@ from scripts import sprint07_reward_adam as adam
 
 
 live, runner, paired, read = adam.live, adam.runner, adam.paired, adam.read
-OUT = live.ROOT / "runs/causal-trainability/sprint07_reward_adam_matched_v1"
+OUT = live.ROOT / "runs/causal-trainability/sprint07_reward_adam_matched_v2"
 PROTOCOL = live.ROOT / "notes/sprint07_reward_adam_matched.md"
 ARMS, SEEDS, TECH, REPEATS, STEPS, STICKY = adam.ARMS, adam.SEEDS, adam.TECH, adam.REPEATS, adam.STEPS, adam.STICKY
 

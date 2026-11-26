@@ -126,7 +126,7 @@ class Telemetry:
     With `store`, rows go to the store's shared file and snapshots into its bundle.
     """
 
-    def __init__(self, root, run_id, layers, optimizer, meta, every=10, enabled=True, store=None):
+    def __init__(self, root, run_id, layers, optimizer, meta, every=10, enabled=True, store=None, *, revision=None):
         self.enabled, self.every, self.run_id = enabled, every, run_id
         self.layers, self.optimizer = layers, optimizer
         self.root, self.store = Path(root), store
@@ -141,10 +141,14 @@ class Telemetry:
             location = f"telemetry/{run_id}.jsonl"
         else:
             self.writer, location = store.writer, store.path
+        if store is not None:
+            revision = "revision.json"
+        elif revision is None:
+            revision = code_revision()
         index = dict(run_id=run_id, started_at=time.time(), telemetry=location,
                      every=every, layers={name: sum(p.numel() for p in params)
                                           for name, params in layers.items()},
-                     revision="revision.json" if store is not None else code_revision(), **meta)
+                     revision=revision, **meta)
         with (self.root / "runs_index.jsonl").open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(index, ensure_ascii=False) + "\n")
 

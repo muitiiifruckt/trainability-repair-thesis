@@ -168,12 +168,14 @@ def run(folder, seed, repeat, sticky, source, arm, logging, calibration, steps, 
     torch.save({"theta0": agent.theta0}, folder / "theta0.pt")
     record_artifact(folder, folder / "theta0.pt", "theta0")
     ev = {} if calibration else {"before": evaluation(agent.model, cfg, seeds)}
+    revision = contract.get("revision") if contract is not None else None
     started = perf_counter()
     telemetry = Telemetry(folder, "initial", agent.model.layers(), agent.optimizer, every=32,
-                          meta=dict(kind="s07_live_reward_initial", config_hash=config_hash(cfg)), enabled=logging)
+                          meta=dict(kind="s07_live_reward_initial", config_hash=config_hash(cfg)),
+                          enabled=logging, revision=revision)
     telemetry.step(0, force=True)
     telemetry.close()
-    agent.train(telemetry_enabled=logging)
+    agent.train(telemetry_enabled=logging, telemetry_revision=revision)
     if logging:
         record_artifact(folder, folder / "runs_index.jsonl", "runs_index")
     seconds = perf_counter() - started
