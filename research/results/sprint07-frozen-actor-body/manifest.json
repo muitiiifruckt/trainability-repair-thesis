@@ -1,0 +1,16 @@
+{
+  "files": {
+    "calibration.json": "b5600d3aea4bb6d6d067b2c30dc7d8c707a5f4e666ade2a8bcd1776dc778d395",
+    "dependency_manifest.json": "f669676eefe790ae08f54e2a9fd45464334b222e6eb1a656aefe20e8cc2cddd6",
+    "summary.json": "f2a9f54b04b2f9525b52be8bf6f89ebdb3dc672bfb6d119ffadb27ebfef521ad"
+  },
+  "git_lf_files": {
+    "calibration.json": "95e4fa46950009d6feeeae0cb5139b6b763f1ff77f2754893c2c65c1ebe2458d",
+    "dependency_manifest.json": "997ed9b475dfdc883edc4bc77d0ef5282bf39da391ad797d7b9b1e7e6e70b1f4",
+    "summary.json": "fc102040344f3e8aae7181a53b0a684a69e3dfcb2a664d90a90f75f2dd5560db"
+  },
+  "run_root": "runs/causal-trainability/sprint07_frozen_actor_body_v1",
+  "raw_summary_sha256": "71dc44491bda92c59b9462a9e886beec2e494889fd31e0e9731f01b1902c2f96",
+  "score_points_recomputed": 384,
+  "matched_cells": 96
+}
