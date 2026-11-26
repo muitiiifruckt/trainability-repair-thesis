@@ -1,0 +1,16 @@
+{
+  "files": {
+    "calibration.json": "0149c9ab55ff01e370ace2d4203e76a7313bc8dca44e7e7103c7ad0097094801",
+    "dependency_manifest.json": "4a59b9da3dd630e60612b15315b3db07d640d8ad6d3ca89faa20db13414c6bd2",
+    "summary.json": "316b3613e187382bd752f14419c32b001a617ccc2264b32c66d27bf7505f7ce8"
+  },
+  "git_lf_files": {
+    "calibration.json": "f61d85804f97095499959a7af1e11521520db6f54d8413af22e79d4d7d2f6b33",
+    "dependency_manifest.json": "80e625fdd6f0b2fa823689630818ab2aa5a8b0d7fc218ccc313faf7e0cdedf99",
+    "summary.json": "cc5e6c102ce25e3c93a54852c029fa3d6f83923cc5dacf62a48b81f3287ef787"
+  },
+  "run_root": "runs/causal-trainability/sprint07_reward_adam_components_v1",
+  "raw_summary_sha256": "bf6c18e31cb9806eabb3be6f64b9aa629051903830f95a0b1546db6e2d2c740e",
+  "score_points_recomputed": 192,
+  "initial_slots_recomputed": 48
+}
