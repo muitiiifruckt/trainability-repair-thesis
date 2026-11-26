@@ -1,0 +1,1592 @@
+{
+  "identity": {
+    "files": {
+      "script": "2e086ced339a4955fbd2625452ce15534489cd3546c5f0358b3325432f0cb970",
+      "protocol": "ccd027340b7d41bf78b87c550d12dbf2c9e50b4a728df2b9d7bc66a1f29134c3",
+      "original": "1ff260971abf2f8473024ad63874096aa9822297f6906f5887795df75c0035c6",
+      "source_script": "5d53ffee1e6a913ed07a8747f2074dcd2b47aef2791adb11d5e635afc7f250f5",
+      "source_summary": "18f8cc7c4356990d0677b87b004b891832d1fd485c5f5fc5cabecd2a2c6370e4",
+      "cnn_summary": "84326c717105eb1a27197dc5c44693af96b55a3571b8f59ebc66d21c6d228eb7"
+    },
+    "revision": {
+      "git_head": "620c88d755ec4bc019c6b95954ff3c1e09716cfd",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "schedules": {
+      "blocked": "AAAABBBB",
+      "alternating": "ABABABAB"
+    },
+    "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305
+    ],
+    "block": 16384,
+    "technical": 8192
+  },
+  "rows": [
+    {
+      "seed": 300,
+      "arm": "blocked",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 300,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "blocked",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "AAAABBBB"
+      },
+      "config_sha256": "d95db51cb705e9a8f7346069bf4c895c267051109ac493f52476bdf5f38c5892",
+      "seeds": {
+        "environment": 1766732447,
+        "policy": 3954742773
+      },
+      "seconds": 35.7288750000007,
+      "logging": true,
+      "initial": "a3f542d1832225b5dbe08e92143c39da491149124113ac1d7a35e09dcf80bd47",
+      "source_sha256": "604ad6e1f3e4e91fb4e7e865d604e18111f8e2e3a9d1774aac1c83db2d999420",
+      "first_rollout": "31be45c96f1dc55a32be8676d3510fbf71224ec74e9132c763ffce20088ee95c",
+      "last_rollout": "129a4003e895902e481ccd4a51f0f0f43eec22a3934e5fc3642110af3edb92ab",
+      "raw_sha256": "cf05faed6fc370e125040e805d109eb8cda40e419ab1197826a3e27c7911f8c6",
+      "first_block": "9cc025e0c1725138f96ea8c1e4a3b437ef08b2427885d0c66f9b3b90c827c1ff",
+      "learner": "e63405cfb94890a7120f75fdb0ec6db1946624d5fab8bf6925452be474004daa",
+      "final_sha256": "312d4490190210a3bbac9984178395c47cb3a3c5449dad4f4a7d95c819a3632a",
+      "artifacts_sha256": "b76ff4862652735b828891a99e4e9d1eb5db56cfddcf4371d87b19715b281f65",
+      "checkpoints_sha256": "290e52a45f3c4c04a002c9316b62ad3430cb0d81781b1c7ed62301f6619a938b",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1368,
+          "left": 928,
+          "collected": 1368
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1376,
+          "left": 911,
+          "collected": 1376
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1370,
+          "left": 996,
+          "collected": 1370
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1375,
+          "left": 981,
+          "collected": 1375
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1377,
+          "left": 1571,
+          "collected": 1571
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1350,
+          "left": 3301,
+          "collected": 3301
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1331,
+          "left": 4624,
+          "collected": 4624
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1322,
+          "left": 4865,
+          "collected": 4865
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "6d633e5d36ba858de481dcdd95f9a83f66225924556ed491c42973d1286198b1"
+    },
+    {
+      "seed": 300,
+      "arm": "alternating",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 300,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "alternating",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "ABABABAB"
+      },
+      "config_sha256": "5bf8bc7ed81518cb0efc2e3e2b3b87bd7bc4f5abca2928dde947bcde6db40ccb",
+      "seeds": {
+        "environment": 1766732447,
+        "policy": 3954742773
+      },
+      "seconds": 34.89775340000051,
+      "logging": true,
+      "initial": "a3f542d1832225b5dbe08e92143c39da491149124113ac1d7a35e09dcf80bd47",
+      "source_sha256": "604ad6e1f3e4e91fb4e7e865d604e18111f8e2e3a9d1774aac1c83db2d999420",
+      "first_rollout": "31be45c96f1dc55a32be8676d3510fbf71224ec74e9132c763ffce20088ee95c",
+      "last_rollout": "2c1c49a414b96650b59ae595ce375578ca5cbf339bac87a08bdc35b023f3d939",
+      "raw_sha256": "1b71a90a7789b6b9c11d09fc02e4cb88e2ee89f4f9a8aa57b44655ef4953ac99",
+      "first_block": "9cc025e0c1725138f96ea8c1e4a3b437ef08b2427885d0c66f9b3b90c827c1ff",
+      "learner": "1dc0aac4e37bafa0fe2a1d641f0775ce3a2790175978d0460205f7319da2923c",
+      "final_sha256": "cc2d0db2bf79e0ba9b77cf27259210447fa59829aa43febd20c24f6a8712b4f5",
+      "artifacts_sha256": "29bc47f5ac88e0e226a2c1b0d364a32db5ea420e9fd612a5dc720d429057fb26",
+      "checkpoints_sha256": "9667832a3dcb453d498cbbeca3e877841b1ba1cfb32018d9ff776761f4821c5b",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1368,
+          "left": 928,
+          "collected": 1368
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1359,
+          "left": 1709,
+          "collected": 1709
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1356,
+          "left": 2209,
+          "collected": 1356
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1348,
+          "left": 2793,
+          "collected": 2793
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1359,
+          "left": 3288,
+          "collected": 1359
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1351,
+          "left": 3537,
+          "collected": 3537
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1358,
+          "left": 3811,
+          "collected": 1358
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1356,
+          "left": 3734,
+          "collected": 3734
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "a8e92c2739a60cdf99d665600fe9b71c464678fffb05f6cf55d1665629a521c0"
+    },
+    {
+      "seed": 301,
+      "arm": "blocked",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 301,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "blocked",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "AAAABBBB"
+      },
+      "config_sha256": "1847cde7ac60bea2c3d728b1c1811a101cf4827d22eee0cf36d7b37f1df8b9b2",
+      "seeds": {
+        "environment": 1498204285,
+        "policy": 1761142267
+      },
+      "seconds": 34.2176369000008,
+      "logging": true,
+      "initial": "a48598ff3e6ab134cb11c3414e5fd535ebb6ac01646d817a6b40836dd1ea5180",
+      "source_sha256": "67a20977415fdcb20ce721180fdd3a240cd00737c80ef8947c03b3aa5eb4885c",
+      "first_rollout": "17184364bb92bb8c839e28e18a337305ff29fb039bc9bf86c064d17946d5598b",
+      "last_rollout": "9e88e814f23a18e3ff35188b9817ddcfc1089a42216c977e76c8c54cb85782fa",
+      "raw_sha256": "c9a43fab54f6af46335c1c758ca7f78730ebd0c20750b66f8b68564de5ac7130",
+      "first_block": "614d33d1fce74dd0d5ea4465c68400adaaa63ce32ad9b59fcafedf76aa6a34d4",
+      "learner": "af04c6c2c55c84243eec0baf618ba24e8e48a555cdae175a9c0ce2ec4641d6d3",
+      "final_sha256": "d23dceaa424d91dd5bf3214d3d2e7f7c36e690107eb9a15064eb8e21b054934b",
+      "artifacts_sha256": "c2d4dccd320d133f495211853cc00dae5f602641f2562233fe9bffea9c89f35f",
+      "checkpoints_sha256": "16065fe33c82b1bad8ed9427b2a289f47eba37fa081eb18515dab4b16b597614",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1478,
+          "left": 488,
+          "collected": 1478
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1421,
+          "left": 636,
+          "collected": 1421
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1467,
+          "left": 626,
+          "collected": 1467
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1459,
+          "left": 754,
+          "collected": 1459
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1386,
+          "left": 1201,
+          "collected": 1201
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1369,
+          "left": 1864,
+          "collected": 1864
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1370,
+          "left": 2212,
+          "collected": 2212
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1362,
+          "left": 2831,
+          "collected": 2831
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "15c703084fd31bcb5bf0c5f179de2ecc6f860a06a8fec6df2bd2200eff04c348"
+    },
+    {
+      "seed": 301,
+      "arm": "alternating",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 301,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "alternating",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "ABABABAB"
+      },
+      "config_sha256": "4c4c3163babd428d07359dc3bdc7c1d9f027149b090fb5d8e2b3f4b99d660785",
+      "seeds": {
+        "environment": 1498204285,
+        "policy": 1761142267
+      },
+      "seconds": 35.60743509999884,
+      "logging": true,
+      "initial": "a48598ff3e6ab134cb11c3414e5fd535ebb6ac01646d817a6b40836dd1ea5180",
+      "source_sha256": "67a20977415fdcb20ce721180fdd3a240cd00737c80ef8947c03b3aa5eb4885c",
+      "first_rollout": "17184364bb92bb8c839e28e18a337305ff29fb039bc9bf86c064d17946d5598b",
+      "last_rollout": "86b98acfd7173dc27715477b7beca25b2facecc3bdb3b5aafc40aa9028b05ba8",
+      "raw_sha256": "2a7c1b9c534061cf27ee9150d5d0bfe072a9d2791209487a35a1c90a2eca9b80",
+      "first_block": "614d33d1fce74dd0d5ea4465c68400adaaa63ce32ad9b59fcafedf76aa6a34d4",
+      "learner": "082c3902d7deecdb407aa8e3e70768c830a7de0deacfb2dd2e2dce39f453295d",
+      "final_sha256": "72e8ddabd1a231d0dcff5ce24d90d004f642017eb1bf50459734ec4d5cc7fde4",
+      "artifacts_sha256": "c4dfd36c24aa5b79132663d8a1867b059f993944226ac51d9fd397af85bc8b88",
+      "checkpoints_sha256": "faa8dd370c2ed1c165a3861f17b6d958796a866517ae7e36c7dbc3088e37ecd8",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1478,
+          "left": 488,
+          "collected": 1478
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1365,
+          "left": 1413,
+          "collected": 1413
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1347,
+          "left": 1747,
+          "collected": 1347
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1378,
+          "left": 1748,
+          "collected": 1748
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1360,
+          "left": 1911,
+          "collected": 1360
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1366,
+          "left": 1968,
+          "collected": 1968
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1366,
+          "left": 2202,
+          "collected": 1366
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1385,
+          "left": 2308,
+          "collected": 2308
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "a73155beef26c123d2ffed89d980b77235abbb2db9ca1e831fc9f7616eb35850"
+    },
+    {
+      "seed": 302,
+      "arm": "blocked",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 302,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "blocked",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "AAAABBBB"
+      },
+      "config_sha256": "57794f525b29993a07576684275b3c10251e41af0acd697715826e51bdc28497",
+      "seeds": {
+        "environment": 1561722405,
+        "policy": 3953461242
+      },
+      "seconds": 34.61724880000111,
+      "logging": true,
+      "initial": "81a3586f92f7708a67eac3b550f4e0ce19fbe38b911cf731e60c67bc52468cba",
+      "source_sha256": "dc72d821ead4e1ff48790d4214950c4326e18215ac6787e6cacbe8e79492e1aa",
+      "first_rollout": "fec6b261e8d0bf4129bcb5dec6f71c40aed6a9b43d31f88455a2dd6f95be2ac9",
+      "last_rollout": "4684ab69c44da2e0f706409e576d8272e2943433a6864fc97240b5e20f7c6c1d",
+      "raw_sha256": "2da1303d7f5ffa42ecd477ca4518dd0872137e26d1c5d022c984abd65f0de5b8",
+      "first_block": "61d44654ec8f2bfd266869d4b3c9d8f719fbf3a1cbb6b529e65f232001aa71a4",
+      "learner": "982f8f4d4e87f880fe1074d17421e74d5bf4866657d6e742a3a40ae81a090c7d",
+      "final_sha256": "3d99c3b52f268cd719e8af6898d8182303c6fcc6d1ee735be3cf4172f85b7591",
+      "artifacts_sha256": "af944d647a54146e3d3d6f825895627c558ac3c7dda51774d7b21cdd4f36046c",
+      "checkpoints_sha256": "2dbe9fec2ed0f9e7b1559dc20ffbe5d962b1aa18205f1c1957f4164e26d87c21",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1383,
+          "left": 502,
+          "collected": 1383
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1424,
+          "left": 548,
+          "collected": 1424
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1411,
+          "left": 529,
+          "collected": 1411
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1444,
+          "left": 525,
+          "collected": 1444
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1434,
+          "left": 771,
+          "collected": 771
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1430,
+          "left": 1182,
+          "collected": 1182
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1435,
+          "left": 1815,
+          "collected": 1815
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1397,
+          "left": 2508,
+          "collected": 2508
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "d66076e5d46abbe6635a0188577ce60676e19a8a3cb5559ddf2f49c3a290944b"
+    },
+    {
+      "seed": 302,
+      "arm": "alternating",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 302,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "alternating",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "ABABABAB"
+      },
+      "config_sha256": "5d128d94c1013b7d49ccb6966714a800be312ab2d454f7d0f978bcb9b4e88238",
+      "seeds": {
+        "environment": 1561722405,
+        "policy": 3953461242
+      },
+      "seconds": 33.96008169999914,
+      "logging": true,
+      "initial": "81a3586f92f7708a67eac3b550f4e0ce19fbe38b911cf731e60c67bc52468cba",
+      "source_sha256": "dc72d821ead4e1ff48790d4214950c4326e18215ac6787e6cacbe8e79492e1aa",
+      "first_rollout": "fec6b261e8d0bf4129bcb5dec6f71c40aed6a9b43d31f88455a2dd6f95be2ac9",
+      "last_rollout": "f2b389fd86e6d9eace9e5423d6d43ddc782c49997a6c4e5e1fd8399518261708",
+      "raw_sha256": "709f66ea68f6fbb6cb84c8f5e27b9f843ac3df8b0b841bdaac4419f5df859011",
+      "first_block": "61d44654ec8f2bfd266869d4b3c9d8f719fbf3a1cbb6b529e65f232001aa71a4",
+      "learner": "dcbfef1dd02bb0f0ebea8b5af41b4e4351334e09103b22adaf6ef05d592d2be2",
+      "final_sha256": "7fa625891eb363d88c0c4d53b6f71f4147952f0e71b2b04022d4c37f1a3116f0",
+      "artifacts_sha256": "42e6053796a8b697bbd72a540612892861b8586735d30e00e281b6325cb876c5",
+      "checkpoints_sha256": "4b56b6fb9d531dda8dbdad827c3130c76ee60bcb781a4e5dbbd350aabe58c709",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1383,
+          "left": 502,
+          "collected": 1383
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1400,
+          "left": 760,
+          "collected": 760
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1402,
+          "left": 860,
+          "collected": 1402
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1434,
+          "left": 1057,
+          "collected": 1057
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1395,
+          "left": 1135,
+          "collected": 1395
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1413,
+          "left": 1605,
+          "collected": 1605
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1411,
+          "left": 1886,
+          "collected": 1411
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1405,
+          "left": 2213,
+          "collected": 2213
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "1b9a9b12d3dadd378541d4920a708e072d25dfe1039fd0599e92536201516b02"
+    },
+    {
+      "seed": 303,
+      "arm": "blocked",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 303,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "blocked",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "AAAABBBB"
+      },
+      "config_sha256": "b3c959b0505eda9f9fef1e5b4d725b30f0a229bd2fa12c8e9c72a0e0d88a021a",
+      "seeds": {
+        "environment": 181692975,
+        "policy": 2893234462
+      },
+      "seconds": 36.84753880000062,
+      "logging": true,
+      "initial": "fcecedc9b418acc6728904fc0b21e097c6f1345034fb8c74a1302de1349d4743",
+      "source_sha256": "a7f18273209f6d1d013e548d894e1857316b9dfd82c28102acecbd9305fe303b",
+      "first_rollout": "d876618c49fc80ab839633ac2ddf9e0f8c76488f044f9519ec99f7adab585191",
+      "last_rollout": "9d62f723f458faddb16cccf6c822c4d287a7da2ef2044bec3d9976c76c81282e",
+      "raw_sha256": "521b8700fbbf08456f852991b632047470c3fa8b0db0785723cac9a496b26b9f",
+      "first_block": "d8a6b190a04e96984abd9367cafce2bf645e23a8db9380d729bbd87b1de369d3",
+      "learner": "27e56001fefa20f696449ec8a5a47dcefbafdbaf2d54adff0afdf78cfdd5ef1a",
+      "final_sha256": "0d29b7507f4c28700597b5f319f1f6eb3e94f368ea6dd39e96dfdd39ad25563e",
+      "artifacts_sha256": "ca4aa7eac5f650170a70a1a94277902ef916b28c36f8eabd094f4d043c0ee15d",
+      "checkpoints_sha256": "d274e09b4208ac8781e600dc8f7be7b558298ebd0a06fc2e7e2856948e3cc09a",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1441,
+          "left": 658,
+          "collected": 1441
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1423,
+          "left": 733,
+          "collected": 1423
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1434,
+          "left": 649,
+          "collected": 1434
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1437,
+          "left": 877,
+          "collected": 1437
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1405,
+          "left": 1363,
+          "collected": 1363
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1386,
+          "left": 1819,
+          "collected": 1819
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1389,
+          "left": 2252,
+          "collected": 2252
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1389,
+          "left": 2307,
+          "collected": 2307
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "93e46c008af474eca809550972fc94319719ce80f4cab17ed20d3a3542111ffd"
+    },
+    {
+      "seed": 303,
+      "arm": "alternating",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 303,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "alternating",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "ABABABAB"
+      },
+      "config_sha256": "883892eb0f0357fe98beb00fda7227f03ac0423f28745ed001fa5760cf888c84",
+      "seeds": {
+        "environment": 181692975,
+        "policy": 2893234462
+      },
+      "seconds": 37.60013289999915,
+      "logging": true,
+      "initial": "fcecedc9b418acc6728904fc0b21e097c6f1345034fb8c74a1302de1349d4743",
+      "source_sha256": "a7f18273209f6d1d013e548d894e1857316b9dfd82c28102acecbd9305fe303b",
+      "first_rollout": "d876618c49fc80ab839633ac2ddf9e0f8c76488f044f9519ec99f7adab585191",
+      "last_rollout": "aaed67112c8a7a85ee5480640c06316f8ad02cb637c18549743fb9ecc323968c",
+      "raw_sha256": "75f9be2974b3dec9ebbf4da0a6551a94fab8f1198360cbe7697c69cbffed56e4",
+      "first_block": "d8a6b190a04e96984abd9367cafce2bf645e23a8db9380d729bbd87b1de369d3",
+      "learner": "e8465b80276f5ce0b19a3eba4956ebdbf9f1803c88849e56fdb9c78bdb1cf257",
+      "final_sha256": "abe462d1622fb30428868b527ccecff69ad1dab276c74352b2e60b0ac88b81d0",
+      "artifacts_sha256": "abaa022c0aaf62c56b106ff7f3fe0a564992a2b3c7a22e2c69376530e8717df4",
+      "checkpoints_sha256": "c812b09732b8e8d55e9385a38407b17ccc7098869dd2e6fab1fddd8106126743",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1441,
+          "left": 658,
+          "collected": 1441
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1375,
+          "left": 1225,
+          "collected": 1225
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1393,
+          "left": 1629,
+          "collected": 1393
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1379,
+          "left": 2069,
+          "collected": 2069
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1366,
+          "left": 1925,
+          "collected": 1366
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1373,
+          "left": 2225,
+          "collected": 2225
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1373,
+          "left": 2626,
+          "collected": 1373
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1380,
+          "left": 3250,
+          "collected": 3250
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "85e69988233aede9d7c5b905c4164e79ccc8ab52db40e32d46c90b344f75419c"
+    },
+    {
+      "seed": 304,
+      "arm": "blocked",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 304,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "blocked",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "AAAABBBB"
+      },
+      "config_sha256": "89a9f39d2c3279a016de249f87a2bb938439453abc31eca729614593b06b631b",
+      "seeds": {
+        "environment": 1953509562,
+        "policy": 1839109242
+      },
+      "seconds": 32.85969199999818,
+      "logging": true,
+      "initial": "df29c47b599608226b45bf9fbcc7fa9d3ef36a482649eb528429d7ea6ffc73b5",
+      "source_sha256": "f572da8334e4fd719ce825befb799562ad994453b0059d98964edfd689dbe4e8",
+      "first_rollout": "34903d627b4fe210792343d6b61e78007cfe25f54c8755f663e71890c06fdaee",
+      "last_rollout": "98debbcc3e4a9b451d42657b15e7cd160553229d4a3159b5d7fbda8eeaaef3e5",
+      "raw_sha256": "db0228110a32925a3129307b78a92fadb52436ae27e53bb7edf2093d70ff132c",
+      "first_block": "7b639666ad3106ec5e788c74c6de28bb0f6a70437c2f7aa2214ded4600a720d5",
+      "learner": "96bdc3d2ecb98074d1ca370229caa89881676ee10c1cbf195943db7553384947",
+      "final_sha256": "a69987ed9e203b1632a59b063245f6f95b51e404f42046494ed55964d5a37155",
+      "artifacts_sha256": "41db54efc4a1460d6a7a1291876aaeb00e339c129ac4b6223e8e67a902307188",
+      "checkpoints_sha256": "1037f323e1b59e6b0239a175f6643e6892d38c54370fada22a58a26fd0df15c6",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1386,
+          "left": 469,
+          "collected": 1386
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1398,
+          "left": 410,
+          "collected": 1398
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1387,
+          "left": 431,
+          "collected": 1387
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1393,
+          "left": 468,
+          "collected": 1393
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1375,
+          "left": 855,
+          "collected": 855
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1364,
+          "left": 1718,
+          "collected": 1718
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1356,
+          "left": 2604,
+          "collected": 2604
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1335,
+          "left": 3408,
+          "collected": 3408
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "a451393e54bbb34797cc7ce1d5fc2127d215cb3aab887373800631e587fe276f"
+    },
+    {
+      "seed": 304,
+      "arm": "alternating",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 304,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "alternating",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "ABABABAB"
+      },
+      "config_sha256": "33bf27a702ed78985ca737c6c1ac95c398e7635e65ee76859eabe27e066f0614",
+      "seeds": {
+        "environment": 1953509562,
+        "policy": 1839109242
+      },
+      "seconds": 33.987531599999784,
+      "logging": true,
+      "initial": "df29c47b599608226b45bf9fbcc7fa9d3ef36a482649eb528429d7ea6ffc73b5",
+      "source_sha256": "f572da8334e4fd719ce825befb799562ad994453b0059d98964edfd689dbe4e8",
+      "first_rollout": "34903d627b4fe210792343d6b61e78007cfe25f54c8755f663e71890c06fdaee",
+      "last_rollout": "4c9755e87baab2811ea3d9003f951508cc18caa198acd3ac1e2334d50d3c79ee",
+      "raw_sha256": "d35a0afe7d8bcd426da3b13119cea563fdd6930df5f435183d8e6eab90a29ce7",
+      "first_block": "7b639666ad3106ec5e788c74c6de28bb0f6a70437c2f7aa2214ded4600a720d5",
+      "learner": "ff79705d095730a5aeb530ad45cdfd46c455abca52212484477a0123e83747ab",
+      "final_sha256": "fd67fa5328f43e7cd0d7b03143d9143bbc8cd667a68a29b9e06e7e68c4bbf351",
+      "artifacts_sha256": "c0c3ff0360f4d915d7505ba289e7c0e184dc63d17b3e7511201c2e71febd50c7",
+      "checkpoints_sha256": "b0832d871a3764c1ca80e5325ae3f3d2be95022c5efb6a3807ec6f4c20a49196",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1386,
+          "left": 469,
+          "collected": 1386
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1384,
+          "left": 644,
+          "collected": 644
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1384,
+          "left": 878,
+          "collected": 1384
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1368,
+          "left": 957,
+          "collected": 957
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1384,
+          "left": 1049,
+          "collected": 1384
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1378,
+          "left": 1352,
+          "collected": 1352
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1377,
+          "left": 2071,
+          "collected": 1377
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1372,
+          "left": 2541,
+          "collected": 2541
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "d55839bbaf3fd6a3e8bbec5d502cec4ec630cf37bfdbc785e2198416194cc2f5"
+    },
+    {
+      "seed": 305,
+      "arm": "blocked",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 305,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "blocked",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "AAAABBBB"
+      },
+      "config_sha256": "1d62480e931b3c3e8516d236539dc1a93bb262d97e5ede3e72668e742d9ad7ad",
+      "seeds": {
+        "environment": 822446801,
+        "policy": 2191455003
+      },
+      "seconds": 32.12833440000031,
+      "logging": true,
+      "initial": "34615336f9e421644899ce889e9662a49385c739671df4535643eca09c71bf14",
+      "source_sha256": "99a379680c0318f32ce080049b9533710952205cdb50e94ec819c1be79e6cbb0",
+      "first_rollout": "79f6e7ea2585b05953d93679d2fb118d8e922859eed363a087c6c0843c4b65e6",
+      "last_rollout": "a02f2f6a98fd7a4caf296f578cb188a4d0be4cb54d423bdcd4b718e2dfd5336a",
+      "raw_sha256": "5ee6d4aedc4202098813daddb596f6db1d7339e8cec8b275cf105cafa953e134",
+      "first_block": "15a4c721a46dc1eba52e0b9163b5090db7dbaaacdb18fb5c3f98c8dc03465488",
+      "learner": "fa261535da57cb417cfdf56625950cb766df6b38bcd3f2a4e8bba4770a105bdd",
+      "final_sha256": "dc4dddaede5e6f325cd50a4a4c788cfe6689b41ea0c2f821b1750d2f34f67c45",
+      "artifacts_sha256": "d6c7dbfb7acd068e0d17c00c35b3c95f345d91797610a0e930d91f3ed628c054",
+      "checkpoints_sha256": "bfbb2d49fffb356299f9a8bfa900cbc2bf53e77e741edfad9f05b199600e77ee",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1476,
+          "left": 1392,
+          "collected": 1476
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1451,
+          "left": 1074,
+          "collected": 1451
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1509,
+          "left": 1094,
+          "collected": 1509
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1489,
+          "left": 992,
+          "collected": 1489
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1490,
+          "left": 1659,
+          "collected": 1659
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1410,
+          "left": 2758,
+          "collected": 2758
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1408,
+          "left": 4105,
+          "collected": 4105
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1420,
+          "left": 4366,
+          "collected": 4366
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "93cb9edb825c16cc986d18a32f485fce58e6afd3955f2492a716ff06f2a91d3b"
+    },
+    {
+      "seed": 305,
+      "arm": "alternating",
+      "config": {
+        "game": "breakout",
+        "arch": "cnn_ln",
+        "seed": 305,
+        "total_steps": 131072,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.25,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 4,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 32,
+        "snapshot_fractions": [
+          0.0,
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          1.0
+        ],
+        "run_name": "alternating",
+        "run_kind": "s07_goal_schedule",
+        "block_steps": 16384,
+        "schedule": "ABABABAB"
+      },
+      "config_sha256": "f1f14f8016c3622beb3cc3a6b4134b758b822d86e7752915edc6adefd25f290f",
+      "seeds": {
+        "environment": 822446801,
+        "policy": 2191455003
+      },
+      "seconds": 32.803983900001185,
+      "logging": true,
+      "initial": "34615336f9e421644899ce889e9662a49385c739671df4535643eca09c71bf14",
+      "source_sha256": "99a379680c0318f32ce080049b9533710952205cdb50e94ec819c1be79e6cbb0",
+      "first_rollout": "79f6e7ea2585b05953d93679d2fb118d8e922859eed363a087c6c0843c4b65e6",
+      "last_rollout": "ad60183b8493cdbd06fffa837f26ab0dd9ea5c218d58c9477625756c2aac4536",
+      "raw_sha256": "a2d8271bfc6d123706f2b542777ec9eb673541f1676cecf6df3470d24e29ae64",
+      "first_block": "15a4c721a46dc1eba52e0b9163b5090db7dbaaacdb18fb5c3f98c8dc03465488",
+      "learner": "32ead2c922e9f18c6ddbaf53bea94fa815ba59ac40022a6ca3bdfe2f577f0c17",
+      "final_sha256": "f6b6f3c8134c5f76e93325c6c934b6d9c4b11520f1e610db9a3a63a2886cd545",
+      "artifacts_sha256": "059e6e73d515cd2662b312bb80ef3c91e0ec5b93c3526f84ad43c06bc469e3b7",
+      "checkpoints_sha256": "a8bcd51191093365836360dfa50846733f2bd2580b3e8464b3c3c1c948b5dd68",
+      "blocks": [
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1476,
+          "left": 1392,
+          "collected": 1476
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1458,
+          "left": 2228,
+          "collected": 2228
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1433,
+          "left": 2762,
+          "collected": 1433
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1417,
+          "left": 3152,
+          "collected": 3152
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1374,
+          "left": 1939,
+          "collected": 1374
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1440,
+          "left": 2535,
+          "collected": 2535
+        },
+        {
+          "goal": "A",
+          "steps": 16384,
+          "native": 1445,
+          "left": 3040,
+          "collected": 1445
+        },
+        {
+          "goal": "B",
+          "steps": 16384,
+          "native": 1456,
+          "left": 2914,
+          "collected": 2914
+        }
+      ],
+      "replay_equal": true,
+      "result_sha256": "52c058d999b523c4d09c603209cce0de102ad89bd0f639398588f657bc4236f7"
+    }
+  ]
+}

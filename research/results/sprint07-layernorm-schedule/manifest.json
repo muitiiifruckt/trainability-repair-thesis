@@ -1,0 +1,33 @@
+{
+  "files": {
+    "summary.json": "ef3acd6754fc3f50e9d5142c373502d932ec07fffa683414a58ee99e28d28631",
+    "sources.json": "59a8385af2b963bb5b63d68be157ac38582e351508b3b90d8ba4a5abdce0f9a5",
+    "schedules.json": "25bc3258e773df1d491e4d9c7ad48e4318b253e7001c3b2415b4fc5c8d8b62d7",
+    "dependency_manifest.json": "ce887b27da85fc8e363024c40d259268e1a9db2294eb93ebde9c4c3d062b3458",
+    "calibration_sources.json": "b3d40b686fb306c349e4b7b0bc318f054978edc7519f39a4a01a201a9b08c9b7",
+    "calibration_schedule.json": "35b399751602b8f2faef84b4b6db31203f5db0a6fb703d4bb37796437e98891d",
+    "calibration_probe.json": "414071087c0301c67f877e367964b63996e24dc27680915cd06633c6c6ead059"
+  },
+  "git_lf_files": {
+    "summary.json": "baa1017e10abfc5374879a89dcf6f031ed1d15b7b1288a20cfbc97b1d274ede8",
+    "sources.json": "2295ca6cf65d34507617659cc938edd771478c045dda8fb6582fb8c80dde479c",
+    "schedules.json": "6004816252cb2e2255fdc08c04f5b9cea94b3c66af810d481e95daf9788084c6",
+    "dependency_manifest.json": "990970d566dd53bd13eb25783e288bef641536200026140a3281dfca0d4a0096",
+    "calibration_sources.json": "fd0a6d37fe21a24c1219ddc492142ecc0b83d32c5e17bbde5e70487ff8eaa545",
+    "calibration_schedule.json": "6593bc379b9173c2afad1716ec24f2ffab17e77afd303918cc1eaa6a3b5d4b9a",
+    "calibration_probe.json": "cd35f8b1efa72957985f511e889965144d30886b30822879c9c33a0fd7977726"
+  },
+  "roots": {
+    "sources": "runs/causal-trainability/sprint07_layernorm_sources_v1",
+    "schedule": "runs/causal-trainability/sprint07_layernorm_schedule_v1",
+    "probe": "runs/causal-trainability/sprint07_layernorm_probe_v3"
+  },
+  "source_replays": 6,
+  "schedule_replays": 12,
+  "matched_first_blocks": 6,
+  "paired_common_streams": 12,
+  "endpoints_recomputed": 144,
+  "start_evaluations_recomputed": 36,
+  "raw_probe_sha256": "7b7407f3186df934eb47918b86194ff469cc4ee653ab59fc69bdd24bece86c5a",
+  "common_support_sha256": "1a10821aab74289e984a0fc650e9d18d71d5a51fef6594f1a390ef2a3cbf7e7b"
+}

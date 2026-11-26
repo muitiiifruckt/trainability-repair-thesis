@@ -1,0 +1,118 @@
+{
+  "identity": {
+    "files": {
+      "script": "2e086ced339a4955fbd2625452ce15534489cd3546c5f0358b3325432f0cb970",
+      "protocol": "ccd027340b7d41bf78b87c550d12dbf2c9e50b4a728df2b9d7bc66a1f29134c3",
+      "original": "1ff260971abf2f8473024ad63874096aa9822297f6906f5887795df75c0035c6",
+      "source_script": "5d53ffee1e6a913ed07a8747f2074dcd2b47aef2791adb11d5e635afc7f250f5",
+      "source_summary": "18f8cc7c4356990d0677b87b004b891832d1fd485c5f5fc5cabecd2a2c6370e4",
+      "cnn_summary": "84326c717105eb1a27197dc5c44693af96b55a3571b8f59ebc66d21c6d228eb7"
+    },
+    "revision": {
+      "git_head": "620c88d755ec4bc019c6b95954ff3c1e09716cfd",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "schedules": {
+      "blocked": "AAAABBBB",
+      "alternating": "ABABABAB"
+    },
+    "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305
+    ],
+    "block": 16384,
+    "technical": 8192
+  },
+  "samples": {
+    "blocked": [
+      {
+        "seed": 0,
+        "repeat": 0,
+        "on": 15.314709599999333,
+        "off": 14.957777999999962,
+        "bit_equal": true
+      },
+      {
+        "seed": 1,
+        "repeat": 0,
+        "on": 14.848906100000022,
+        "off": 14.88840970000092,
+        "bit_equal": true
+      },
+      {
+        "seed": 0,
+        "repeat": 1,
+        "on": 15.302896500001225,
+        "off": 15.1463760000006,
+        "bit_equal": true
+      },
+      {
+        "seed": 1,
+        "repeat": 1,
+        "on": 15.294153899998491,
+        "off": 15.167460800003028,
+        "bit_equal": true
+      }
+    ],
+    "alternating": [
+      {
+        "seed": 0,
+        "repeat": 0,
+        "on": 15.385873399998673,
+        "off": 15.128526200001943,
+        "bit_equal": true
+      },
+      {
+        "seed": 1,
+        "repeat": 0,
+        "on": 14.882788300001266,
+        "off": 13.88530879999962,
+        "bit_equal": true
+      },
+      {
+        "seed": 0,
+        "repeat": 1,
+        "on": 15.088303599997744,
+        "off": 15.500109499997052,
+        "bit_equal": true
+      },
+      {
+        "seed": 1,
+        "repeat": 1,
+        "on": 15.468586700000742,
+        "off": 14.800513000001956,
+        "bit_equal": true
+      }
+    ]
+  },
+  "attempt": "attempt_000",
+  "passed": true
+}
