@@ -1,0 +1,8 @@
+{
+  "transitions": 4096,
+  "timeouts": 12,
+  "terminals": 368,
+  "seed": 2813574577,
+  "cue_seed": 855512009,
+  "action_seed": 237324619
+}

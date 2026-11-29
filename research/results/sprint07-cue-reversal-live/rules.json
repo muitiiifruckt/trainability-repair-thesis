@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "seed": 600,
+      "shift": "novel",
+      "deficit": 0.014182768762111664,
+      "startup": -0.01951882615685463,
+      "diagnostic": "adapter",
+      "context_start": "full",
+      "pooled_start": "adapter",
+      "short_gain": 0.07801850140094757,
+      "short": "adapter"
+    },
+    {
+      "seed": 600,
+      "shift": "reversed",
+      "deficit": 0.008130501955747604,
+      "startup": -0.7412988315336406,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.11580897867679596,
+      "short": "adapter"
+    },
+    {
+      "seed": 601,
+      "shift": "novel",
+      "deficit": 0.02196687087416649,
+      "startup": -0.005801275372505188,
+      "diagnostic": "full",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.060193128883838654,
+      "short": "full"
+    },
+    {
+      "seed": 601,
+      "shift": "reversed",
+      "deficit": 0.011187087744474411,
+      "startup": -0.5515334717929363,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.08931431546807289,
+      "short": "adapter"
+    },
+    {
+      "seed": 602,
+      "shift": "novel",
+      "deficit": 0.029350645840168,
+      "startup": -0.01523415744304657,
+      "diagnostic": "full",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.07524320855736732,
+      "short": "adapter"
+    },
+    {
+      "seed": 602,
+      "shift": "reversed",
+      "deficit": 0.003154989331960678,
+      "startup": -0.7161768698624655,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.104255311191082,
+      "short": "adapter"
+    },
+    {
+      "seed": 603,
+      "shift": "novel",
+      "deficit": 0.019876014441251755,
+      "startup": -0.004492547363042831,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.0501035675406456,
+      "short": "full"
+    },
+    {
+      "seed": 603,
+      "shift": "reversed",
+      "deficit": 0.018790919333696365,
+      "startup": -0.762370175041724,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "full",
+      "short_gain": 0.08398138359189034,
+      "short": "adapter"
+    },
+    {
+      "seed": 604,
+      "shift": "novel",
+      "deficit": 0.016490265727043152,
+      "startup": 0.017640218138694763,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.07767980918288231,
+      "short": "adapter"
+    },
+    {
+      "seed": 604,
+      "shift": "reversed",
+      "deficit": 0.009785618633031845,
+      "startup": -0.765415867761476,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "full",
+      "short_gain": 0.09334168955683708,
+      "short": "adapter"
+    },
+    {
+      "seed": 605,
+      "shift": "novel",
+      "deficit": 0.010930977761745453,
+      "startup": -0.024991583079099655,
+      "diagnostic": "adapter",
+      "context_start": "full",
+      "pooled_start": "adapter",
+      "short_gain": 0.08270186558365822,
+      "short": "adapter"
+    },
+    {
+      "seed": 605,
+      "shift": "reversed",
+      "deficit": 0.0033926181495189667,
+      "startup": -0.7370897790387971,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter",
+      "short_gain": 0.10756002739071846,
+      "short": "adapter"
+    }
+  ],
+  "quotas": {
+    "novel": 2,
+    "reversed": 0
+  },
+  "source_sha256": "4831798df1c81185b5aff6f2497ac3c25f621dbf3fe447354feb1836d7beee78"
+}

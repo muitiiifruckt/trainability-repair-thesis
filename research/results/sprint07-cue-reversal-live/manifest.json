@@ -1,0 +1,82 @@
+{
+  "files": {
+    "summary.json": "55aa99e45cafeb07fc8fee99c07da3b7939c7e265a03da38b68ccce2ae1b735d",
+    "calibration.json": "96bd924217c0e9a65d79cae99bfdbb59b9e4b2ef4198f69aa126c143d1ef7e9c",
+    "physics.json": "818597f573d11de7b4b9d87a33db6bfe9298c7087346c1f884d79aae4ff9cad3",
+    "rules.json": "bc4cc24851366bd453f8f988a87b1882ba7e87f151193b152811cfed2fcdd6ad",
+    "dependency_manifest.json": "f71cbcf01007935001176d32bbc61051598a240774a26cbba493d32b2852cfa6"
+  },
+  "git_lf_files": {
+    "summary.json": "ed7b3c0da4c0de66b4d71b6dfb6a819a87d56b10f510aa7bd1a4a8d6fb2834ea",
+    "calibration.json": "f85e0b7e5869699f4b6fbe1d49529c402cf9c9d9967bb4a83428625327413270",
+    "physics.json": "00d3f142b44855f06e049c6e9dae66741379ab1b526b3b5b1e071d02fd31cae3",
+    "rules.json": "ca0865604d2ca4814d905c6edb9597d293c368e1ef9d0fb00ed00d548a433db3",
+    "dependency_manifest.json": "dd9960f75534f7c06eb8de07c2da8a91b1f8259bbbb94ffcbb8133262df230e3"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_reversal_live_v1",
+  "branches": 48,
+  "replayed_updates": 48,
+  "replayed_initial_rollouts": 48,
+  "heldout_evaluations": 96,
+  "compared_pairs": 24,
+  "calibration_overhead": {
+    "adapter": {
+      "mean": -0.006518698468307993,
+      "median": -0.00796634672783808
+    },
+    "full": {
+      "mean": 0.008037974812398457,
+      "median": 0.001365663351506119
+    }
+  },
+  "retrospective_same_quota": {
+    "oracle_full": {
+      "novel": [
+        602,
+        600
+      ],
+      "reversed": []
+    },
+    "oracle_headroom": {
+      "diagnostic": 4.9591064453125e-05,
+      "context_start": 0.002560933430989584,
+      "short": 0.006038665771484377
+    },
+    "full_minus_adapter": {
+      "novel": {
+        "600": 0.087677001953125,
+        "601": 0.0870819091796875,
+        "602": 0.101593017578125,
+        "603": 0.02972412109375,
+        "604": 0.0777740478515625,
+        "605": 0.07086181640625
+      },
+      "reversed": {
+        "600": 0.124176025390625,
+        "601": 0.10675048828125,
+        "602": 0.097137451171875,
+        "603": 0.1790771484375,
+        "604": 0.1087799072265625,
+        "605": 0.0982666015625
+      }
+    }
+  },
+  "retrospective_pooled_quota": {
+    "oracle_full": [
+      [
+        "reversed",
+        603
+      ],
+      [
+        "reversed",
+        600
+      ]
+    ],
+    "oracle_headroom": {
+      "diagnostic": 0.009548187255859375,
+      "context_start": 0.012059529622395834,
+      "short": 0.015537261962890627,
+      "pooled_start": 0.0012830098470052106
+    }
+  }
+}
