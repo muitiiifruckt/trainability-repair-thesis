@@ -1,0 +1,128 @@
+{
+  "choices": [
+    {
+      "seed": 600,
+      "shift": "novel",
+      "deficit": 0.014182768762111664,
+      "startup": -0.01951882615685463,
+      "diagnostic": "adapter",
+      "context_start": "full",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 600,
+      "shift": "reversed",
+      "deficit": 0.008130501955747604,
+      "startup": -0.7412988315336406,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 601,
+      "shift": "novel",
+      "deficit": 0.02196687087416649,
+      "startup": -0.005801275372505188,
+      "diagnostic": "full",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 601,
+      "shift": "reversed",
+      "deficit": 0.011187087744474411,
+      "startup": -0.5515334717929363,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 602,
+      "shift": "novel",
+      "deficit": 0.029350645840168,
+      "startup": -0.01523415744304657,
+      "diagnostic": "full",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 602,
+      "shift": "reversed",
+      "deficit": 0.003154989331960678,
+      "startup": -0.7161768698624655,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 603,
+      "shift": "novel",
+      "deficit": 0.019876014441251755,
+      "startup": -0.004492547363042831,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 603,
+      "shift": "reversed",
+      "deficit": 0.018790919333696365,
+      "startup": -0.762370175041724,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "full"
+    },
+    {
+      "seed": 604,
+      "shift": "novel",
+      "deficit": 0.016490265727043152,
+      "startup": 0.017640218138694763,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 604,
+      "shift": "reversed",
+      "deficit": 0.009785618633031845,
+      "startup": -0.765415867761476,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "full"
+    },
+    {
+      "seed": 605,
+      "shift": "novel",
+      "deficit": 0.010930977761745453,
+      "startup": -0.024991583079099655,
+      "diagnostic": "adapter",
+      "context_start": "full",
+      "pooled_start": "adapter"
+    },
+    {
+      "seed": 605,
+      "shift": "reversed",
+      "deficit": 0.0033926181495189667,
+      "startup": -0.7370897790387971,
+      "diagnostic": "adapter",
+      "context_start": "adapter",
+      "pooled_start": "adapter"
+    }
+  ],
+  "disagreements": {
+    "context_start": [
+      600,
+      601,
+      602,
+      605
+    ],
+    "pooled_start": [
+      601,
+      602,
+      603,
+      604
+    ]
+  },
+  "eligible": true,
+  "diagnosis_summary_sha256": "e0841960d16e79df6b0ca02cc8eebeddcfed13475579cba8488132477a21b409"
+}

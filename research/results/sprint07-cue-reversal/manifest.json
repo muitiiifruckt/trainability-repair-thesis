@@ -1,0 +1,23 @@
+{
+  "files": {
+    "calibration.json": "7fe7307040ebb4da4fd86484e54fef30f31b4825179f3f3715bd160cb2709325",
+    "decisions_before_live.json": "4831798df1c81185b5aff6f2497ac3c25f621dbf3fe447354feb1836d7beee78",
+    "dependency_manifest.json": "48c7fd4f12ad1107a50ecfc00efb9e3042cbb6932c78475fa8bdf4c8d1dbe46f",
+    "sources.json": "03ff8b6389c170ee766b563d2d95ef3be614d38928f63b4bf59b2de59f514e31",
+    "summary.json": "e0841960d16e79df6b0ca02cc8eebeddcfed13475579cba8488132477a21b409"
+  },
+  "git_lf_files": {
+    "calibration.json": "aa8244ab1e9980298d05bd9e9bc4547f0e61537d1e4757a10aefcb6e2c17ad22",
+    "decisions_before_live.json": "6bae240763b8ce8ffa75e33c4fafa74825267c8b6cb613e84540a8645cecde3b",
+    "dependency_manifest.json": "f9332a23c61a8112014b25dd6b5f3eb058b65c830cedbdadbd8ef49f448f98cd",
+    "sources.json": "56e04763e11c8e7322ab6bb5af15e477ade430758ea08d96eddc977637c585b0",
+    "summary.json": "a828f8fe723ab18cf8761995730a6bc02de1cc2ed64cca2ae6fba9019697d27e"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_reversal_v1",
+  "raw_summary_sha256": "e0841960d16e79df6b0ca02cc8eebeddcfed13475579cba8488132477a21b409",
+  "source_replays": 12,
+  "evaluations_recomputed": 192,
+  "reward_labels_recomputed": 393216,
+  "target_builder_sha256": "bc723f693a9fcbbd795d4f8e7238e558630c52f4bd123137a4f0718d6c4f3787",
+  "target_builder_git_lf_sha256": "bc723f693a9fcbbd795d4f8e7238e558630c52f4bd123137a4f0718d6c4f3787"
+}
