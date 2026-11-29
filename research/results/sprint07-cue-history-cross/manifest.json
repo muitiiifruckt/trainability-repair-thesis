@@ -1,0 +1,21 @@
+{
+  "files": {
+    "summary.json": "70cf4afeaedfb2aff905de1b878c691fc4deb73344b469fe12c626ba7358f8d6",
+    "calibration.json": "a76188c3064519063fc78253c9895c107ffcf3a3ae83ebf4a9b521fa54954c12",
+    "dependency_manifest.json": "2c0c83066a130a02d9827ffa2e127fba66779f7c8e6b50b342b30c6cdf94f036"
+  },
+  "git_lf_files": {
+    "summary.json": "a7c41354a9fc6b125865722885ab29c3d4fcc67de9124ff889a0ec603704b9f2",
+    "calibration.json": "91e6210aa92c6413bdc36a4d1986c21c41de1e2333dede6f84a9c69b71567cd4",
+    "dependency_manifest.json": "9198c29520609f4b47c3246a47d3da9c76516428baa6ab6e5b1775dcc48c3fa4"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_history_cross_v1",
+  "prior_manifest_sha256": "adf81e64cbdb900eff5ca1571bc7014c664e9dd0aff173197fa4db1001e83b04",
+  "matched_archive_cells": 24,
+  "new_cross_cells": 24,
+  "snapshot_evaluations": 192,
+  "calibration_overhead": {
+    "mean": 0.038180272117435216,
+    "median": 0.040214415926204006
+  }
+}
