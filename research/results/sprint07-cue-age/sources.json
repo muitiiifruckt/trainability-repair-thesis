@@ -1,0 +1,1633 @@
+{
+  "identity": {
+    "files": {
+      "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+      "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+      "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+      "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+      "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+      "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+      "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+    },
+    "revision": {
+      "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "seeds": [
+      500,
+      501,
+      502,
+      503,
+      504,
+      505
+    ],
+    "tech": [
+      100,
+      101
+    ],
+    "horizon": 524288,
+    "calibration_horizon": 65536,
+    "source_goals": [
+      "native",
+      "useful"
+    ],
+    "arms": [
+      "fresh",
+      "native",
+      "useful",
+      "masked"
+    ],
+    "repeats": [
+      0,
+      1
+    ],
+    "margin": 0.02
+  },
+  "rows": [
+    {
+      "seed": 500,
+      "goal": "native",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 500,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "native",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "01626effb4bbebc69658b33c93254dea8bd7146f5b1734a56576eed57b83014b",
+      "seeds": {
+        "environment": 3101984104,
+        "cue": 1637935474,
+        "policy": 844122874,
+        "init": 1573547049
+      },
+      "first_exogenous": "e5edf2abd5d83ee8f71d9eb6a6b6dc2647bdef80cd496b037136d36a3c424e97",
+      "initial": "cf36220684fd189af755df30493d7fefe06d5ea505086beeffadb7ba411aa53d",
+      "final_fingerprint": "88b310ff9b9aa0fb99f3d8ef2c5732bdcd83e80e0aad59868017cac67ecd4567",
+      "final_sha256": "c7c20c639d20893947cade0f237a470a9bd8e32f8ee9c7239a7184c839e4d3fb",
+      "successor": "338472a787cd2d828d4c799ce78a10b5196aa464f8fdb5bab37bda4dff418ab0",
+      "rollout": "f75f1b6b9e77b3e37cd43f947aec49b2dbae1df43844f88918318a4f2eb7c51e",
+      "artifacts_sha256": "a169e8e95740e5ad36e39988d75ff18b09c3d39bcb10f9158dbd2f5f56e0a812",
+      "checkpoints_sha256": "4fc913810d478423d6da3bfb474abf6167a51f837d2da550428035b47df1c20a",
+      "seconds": 100.01783389999946
+    },
+    {
+      "seed": 500,
+      "goal": "useful",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 500,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "useful",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "f8afc1c514899ad167b8463bc12977269d0847aa041b4eda4a8fe240f8dd4d6e",
+      "seeds": {
+        "environment": 3101984104,
+        "cue": 1637935474,
+        "policy": 844122874,
+        "init": 1573547049
+      },
+      "first_exogenous": "e5edf2abd5d83ee8f71d9eb6a6b6dc2647bdef80cd496b037136d36a3c424e97",
+      "initial": "cf36220684fd189af755df30493d7fefe06d5ea505086beeffadb7ba411aa53d",
+      "final_fingerprint": "0f5dd9c361b0f835640fc455ff32dd59ea1596b93bc1cef4bad3483679653418",
+      "final_sha256": "2bb512ee621601ac4bc0474a9cf278092a2e78a91653a140201755771cdd011c",
+      "successor": "1d82c1d697e720938cfef4417ccb3f7cdbc08d2dd867747b46f1a3893349a2da",
+      "rollout": "5bb8ddf335e81a7f22a25735b87cba00d1515dbdeed59790f620e6adf1fdc22b",
+      "artifacts_sha256": "4cd0329bd9c06eae48714bea1e6409fd0b74c719dd83f625bef95815148d4c49",
+      "checkpoints_sha256": "b317296e254fc826fb8634d5b546cc69f31f42b76d90f735a366c2b5054c7d1a",
+      "seconds": 101.14530360000026
+    },
+    {
+      "seed": 501,
+      "goal": "native",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 501,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "native",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "f0b870549bd8fbeb432ab2bcb186274c96ad48be720a81e5379f9590587aa679",
+      "seeds": {
+        "environment": 3701758927,
+        "cue": 3617767951,
+        "policy": 812791897,
+        "init": 950171878
+      },
+      "first_exogenous": "c4effb6bf391a41e9631b995d7f9f8cdb429e3e3bab3dd2844e78efd98bcc844",
+      "initial": "d1b9083f862e704a0babb67760046cb4cea01396b3f508a8827b255c2fb532d5",
+      "final_fingerprint": "1865b4a409e506b83f75a13276c9f3af7ea0e8402b1708e09ed4325c38e8c988",
+      "final_sha256": "5db06b3646ebf182838980cece7279dc5f39dd9637d4390d371efbc9ed30c962",
+      "successor": "1baae9279e2561092c1c82bbe0720963055bbe06581b3b9560f268f06ce8e64d",
+      "rollout": "d26013cc501c053175abaa8b80ca01e9038bc38aa46ab3ff5d991369017969ab",
+      "artifacts_sha256": "d8b1b426445db842f064e690e13d5d0002cdeeb2e0313c813ac70729394f0d0e",
+      "checkpoints_sha256": "e2bc64be3db642182f5fc60d1fb57525046168fee6aff040e0bb13eca2820ef0",
+      "seconds": 96.85075599999982
+    },
+    {
+      "seed": 501,
+      "goal": "useful",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 501,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "useful",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "b36b747b1f7b0a076c153ca9f33d540d437a58ffd4f7a418374304246970a9e5",
+      "seeds": {
+        "environment": 3701758927,
+        "cue": 3617767951,
+        "policy": 812791897,
+        "init": 950171878
+      },
+      "first_exogenous": "c4effb6bf391a41e9631b995d7f9f8cdb429e3e3bab3dd2844e78efd98bcc844",
+      "initial": "d1b9083f862e704a0babb67760046cb4cea01396b3f508a8827b255c2fb532d5",
+      "final_fingerprint": "4c57d43d1d1eb9b55dfcb3cc419e7f4a86e000b839b912ae5255b9679fa809cf",
+      "final_sha256": "d2e5d58301b80400cc0f6e24c3dd77be335c1448928641510c8fa93a36280bc2",
+      "successor": "77ba2adbfed46e0d87760ab69ec4532851170ee46337ca6a9e82a586dfe9bbbd",
+      "rollout": "fbe907a018f94749bcc0c3b3698f5a6ede0bc03a92a648cd6e3a456d1eee045e",
+      "artifacts_sha256": "41fdf945ca5b717ba1159068440a1b07787c1d576766692d2f61b45b00c52ab4",
+      "checkpoints_sha256": "46fe23ffadeb6ce45d4bed5f1925ccf82b9a928be3d1f4d94ee88f60d5bc985e",
+      "seconds": 98.33105400000022
+    },
+    {
+      "seed": 502,
+      "goal": "native",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 502,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "native",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "de8b7d09b367035dc9c777372a35f14750cbecf97501d1d6dd1e35f2dab263dd",
+      "seeds": {
+        "environment": 2882793691,
+        "cue": 2869419115,
+        "policy": 3712993568,
+        "init": 349817996
+      },
+      "first_exogenous": "6229041344344109d09b2cb2383c13c89ea09f5dd0611e4ef7551af9e3e30bf6",
+      "initial": "61b226a94ced13bd798321c623cff627de96d90117bece91acce11b864bb2dfb",
+      "final_fingerprint": "7dc34629398b01bb911acc7bb46035492ada842144fc7fae8daa2f6bec207ed7",
+      "final_sha256": "974c2dd63791324392be1bd534fa6288219b45173f5038b19e84a53ad31d01c7",
+      "successor": "f81a0a4de221cfa8b0df77209617aebfe49e6ad935b269df403e412ee1c72553",
+      "rollout": "d38693dc2e3fb553173ae7cb921ddfceb2692772af7ab6bd6646667e51aba309",
+      "artifacts_sha256": "90249d90f7f070884c1775783f812ca1c6b1bc7a0d8bca135b6f4c219db72dfb",
+      "checkpoints_sha256": "9329a5a5e69ff5ce3b4aa6d73ab9e0f8ca0fe4308d12a3f1f93c9cea04746209",
+      "seconds": 97.24315190000016
+    },
+    {
+      "seed": 502,
+      "goal": "useful",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 502,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "useful",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "0f27a583f61d0b12991da16debadf9f0ddd5ef4d08b4942d97b308bd5bba122a",
+      "seeds": {
+        "environment": 2882793691,
+        "cue": 2869419115,
+        "policy": 3712993568,
+        "init": 349817996
+      },
+      "first_exogenous": "6229041344344109d09b2cb2383c13c89ea09f5dd0611e4ef7551af9e3e30bf6",
+      "initial": "61b226a94ced13bd798321c623cff627de96d90117bece91acce11b864bb2dfb",
+      "final_fingerprint": "63d617392f585fb66f409b87a0a8b97fea262463c01bd62db3368c711b42b3e8",
+      "final_sha256": "e4285920a74e0108f2b4a741784c11f5b50fce23370da2747c0fe19a38b66add",
+      "successor": "be73c699ec787cabd75031d5b49c645cd0fc8eb1023cb611e092a4cc31d25f5b",
+      "rollout": "b8fae30222d9e277bec0d44be6ab1bba7a1744bac7bd5535adfc3ddf92c23b15",
+      "artifacts_sha256": "240cd3b5dfb139c28b19b7e713669b5ddce5d00a6b12f30152fa788bb8674e26",
+      "checkpoints_sha256": "9d896e9e19d6926b687ac679782b0111533f5b41ad9f05ce241087b04560338e",
+      "seconds": 97.95719689999987
+    },
+    {
+      "seed": 503,
+      "goal": "native",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 503,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "native",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "28d68a8702aa19c45e6dfbf8851f2d041109f2fe38f6f50dc2de78808461fbfa",
+      "seeds": {
+        "environment": 111580499,
+        "cue": 3452344902,
+        "policy": 2202622992,
+        "init": 1506735703
+      },
+      "first_exogenous": "89a7f542504d28731f8b8d59443d0c3cc31f8fb15d619e239c74b4779c6c3b48",
+      "initial": "16fa9cd3b88b2c0385025e5d6e30331db8316acd2ac75af2444e0cf4c9d62d26",
+      "final_fingerprint": "d5fbeccc12849a997c45c4b74a24f0954b5b3a8e7e149dc165592fb42850a9c1",
+      "final_sha256": "5d90b5e898fc9a06871de0ab28f22119997bbba48febda86807818cd75c3a8b0",
+      "successor": "eb51f3d78973a2c40589f9e84b6bcae1a8595f48a54b07ed132f64d1909a274c",
+      "rollout": "ee9667ce51509477ae8883e8999cccfce186a0bf06ec4660afd848411dc2198e",
+      "artifacts_sha256": "08c5f31e07a149142b777f5ead478d2af49107ad2741f2ecfb53b972cd232bc2",
+      "checkpoints_sha256": "10a232fd61904f46fa533147be611df94e7692a434a46f5d856d22112aa53b43",
+      "seconds": 96.50753890000033
+    },
+    {
+      "seed": 503,
+      "goal": "useful",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 503,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "useful",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "dd0930903d13edf2f7e56ff92c09cf7af206e3b1414946ee12f2ac3d170556a5",
+      "seeds": {
+        "environment": 111580499,
+        "cue": 3452344902,
+        "policy": 2202622992,
+        "init": 1506735703
+      },
+      "first_exogenous": "89a7f542504d28731f8b8d59443d0c3cc31f8fb15d619e239c74b4779c6c3b48",
+      "initial": "16fa9cd3b88b2c0385025e5d6e30331db8316acd2ac75af2444e0cf4c9d62d26",
+      "final_fingerprint": "524c7f1778e6bdc5cadfa8c0438072ad0c2ea282441e6d430dd5df05fb51ef51",
+      "final_sha256": "1d530e90a0ca3f55bb45f66c87f10cb6988f85f11d8a6a718d93cf086610e1fa",
+      "successor": "b3f6e1f48d6a4faaa0d080760ca04d5df057c941d32d466a80362baa23dcbd4b",
+      "rollout": "3de235a7361b14a511dc964c4a57a468a1bb1ae270a60e282ce356f84a4c481e",
+      "artifacts_sha256": "50a9e3236ed2b7beaae13c6085080bfeb1d1442f676ae274e79ad38fbd7f8ca5",
+      "checkpoints_sha256": "69211285ca74f53a8a0ec727d5f39be0182f976007e899fdad760933add1ccce",
+      "seconds": 97.86596019999979
+    },
+    {
+      "seed": 504,
+      "goal": "native",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 504,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "native",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "d731ef5a17c1ef59da6241cca5989b53a7a52e330042b2049145ef120758166e",
+      "seeds": {
+        "environment": 1963838055,
+        "cue": 3865419751,
+        "policy": 3970855747,
+        "init": 1701803782
+      },
+      "first_exogenous": "ed0102cdbfa71275c0626b6c8db23fbc7450913e7662753163cf5c8bc344e3d3",
+      "initial": "31a3d0fba74698fffba2dd72dd5e102e188811c6719300ba0cdf3a590a8fcbfd",
+      "final_fingerprint": "4b8069bb3b41fd3327ac347c104102b56f6ccc8be534ed0e9063afa4dd746d42",
+      "final_sha256": "60c54698a0e60f6ac2312dd8f164b6ef019a95837a858a6fcf1b3c4b49fb78a8",
+      "successor": "5d27fb4ca3bdb7d0c9e25aaa0869972c558ea121cdfd67367d7ee5afa134f831",
+      "rollout": "3e08398dd3f2edef81921e34ef8f92c9545f87f1ed5e44fceaa8ec5a1b5eb57c",
+      "artifacts_sha256": "40a8b755b7c823ad6d11798e5771a567f4ea8f719049d5150f70c89039b2f99c",
+      "checkpoints_sha256": "c147f5b67a7791060b9927f90a8ca02e49c9aff7c070d154f1d137065cd6aed5",
+      "seconds": 96.86960329999965
+    },
+    {
+      "seed": 504,
+      "goal": "useful",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 504,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "useful",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "15bf83e03f822b34c8dd0eab2f5597d5dd440cf3f91f304c7e03ea8ccdf8e80e",
+      "seeds": {
+        "environment": 1963838055,
+        "cue": 3865419751,
+        "policy": 3970855747,
+        "init": 1701803782
+      },
+      "first_exogenous": "ed0102cdbfa71275c0626b6c8db23fbc7450913e7662753163cf5c8bc344e3d3",
+      "initial": "31a3d0fba74698fffba2dd72dd5e102e188811c6719300ba0cdf3a590a8fcbfd",
+      "final_fingerprint": "035c94628c6be83ada07c2534485010dd489d8fab97d559523faa64cae00e44b",
+      "final_sha256": "6836ca2a1bb0f18aeaaf3caa806c6e863337085b9562a0f4ff88d122af944781",
+      "successor": "026fbde9d8b70436d4324f2f207b5570312a2c34e85fc55db3c0385072d5c0e6",
+      "rollout": "a01ffc7cfc60384b63d0fdb700a5f5fc43dff7434926ef630541aa58a1173bd4",
+      "artifacts_sha256": "bf1ca0d57e944524b015d6b8082b490deed37cfa4f5d53a3d4f8feb035ff1405",
+      "checkpoints_sha256": "53340b4d4ab4e35643e47caf369cf838dad5efb4ca6feaca19a9946469e204eb",
+      "seconds": 97.74351200000001
+    },
+    {
+      "seed": 505,
+      "goal": "native",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 505,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "native",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "3dad9b00361753f7caf744ecdbd551cdef2cad56a784bf740c9ee17d9c986e5b",
+      "seeds": {
+        "environment": 1710932029,
+        "cue": 4010116786,
+        "policy": 952261250,
+        "init": 3635912208
+      },
+      "first_exogenous": "8cdc3e0a1c420117a46b4c7a9f32343911cf9f86d6ef8a3d284afb098f235a09",
+      "initial": "443db807b0e76e3762e60e138d460365cffdaa03b6c2529b4827e5c9ea845c2c",
+      "final_fingerprint": "36c106d21e8a88ff392dbca60467ebdf18b6d0735b0969fafbb9342572b82f0b",
+      "final_sha256": "cff5f5189e9806a891eee9f1a6dc4006356e0e04a6c787ee47da54abfcd32be9",
+      "successor": "49fc05d6b3840295b277225d2a14fde09dcec53d457e74c5d8e340f76ea09ec4",
+      "rollout": "810d862869355d553a49f9e90c0c0ddc735ac5e6b0e4906792c33ac041cc8da6",
+      "artifacts_sha256": "0ac7529fc02223eed87fa6093d520b5c088a583f429632b325af2527ae72ff39",
+      "checkpoints_sha256": "fad949dde13784420b96409bf73b3cefbef2e5694fd7e1153a560fce4a37177a",
+      "seconds": 96.44726569999966
+    },
+    {
+      "seed": 505,
+      "goal": "useful",
+      "steps": 524288,
+      "logging": true,
+      "identity": {
+        "files": {
+          "script": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+          "protocol": "9957721aad2a09c8ae01bc9c3bc045254e090176b1280a9058f25a46eb16bed1",
+          "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+          "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+          "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+          "logger": "1dccf8c6989ecb38af2acd7b22341d7ea8d39fd1150aea9326b3822885a85943",
+          "pilot": "fd360c4173f6c1aec7c6fc2b57ef9edb41fb7a8653858607f14e812cc5c8448e"
+        },
+        "revision": {
+          "git_head": "e91d9f7193a9a71a91a75beb040f5810a807e42e",
+          "dirty_causal_trainability": false,
+          "files": {
+            "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+            "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+            "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+            "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+            "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+            "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+            "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+            "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+            "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+            "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+            "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+            "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+            "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+            "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+            "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+            "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+            "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+            "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+          },
+          "python": "3.13.12",
+          "torch": "2.12.1+cu126",
+          "numpy": "2.4.4",
+          "MinAtar": "1.0.15"
+        },
+        "seeds": [
+          500,
+          501,
+          502,
+          503,
+          504,
+          505
+        ],
+        "tech": [
+          100,
+          101
+        ],
+        "horizon": 524288,
+        "calibration_horizon": 65536,
+        "source_goals": [
+          "native",
+          "useful"
+        ],
+        "arms": [
+          "fresh",
+          "native",
+          "useful",
+          "masked"
+        ],
+        "repeats": [
+          0,
+          1
+        ],
+        "margin": 0.02
+      },
+      "config": {
+        "game": "breakout",
+        "arch": "cnn",
+        "seed": 505,
+        "total_steps": 524288,
+        "num_envs": 8,
+        "num_steps": 128,
+        "lr": 0.00025,
+        "adam_eps": 1e-08,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "update_epochs": 4,
+        "num_minibatches": 4,
+        "clip": 0.1,
+        "ent_coef": 0.01,
+        "vf_coef": 0.5,
+        "max_grad_norm": 0.5,
+        "sticky_action_prob": 0.1,
+        "difficulty_ramping": true,
+        "episode_cap": 10000,
+        "input_channels": 5,
+        "conv_channels": 16,
+        "hidden": 128,
+        "num_actions": 6,
+        "reference_size": 256,
+        "eval_episodes": 30,
+        "telemetry_every": 64,
+        "snapshot_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "checkpoint_fractions": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "run_name": "useful",
+        "run_kind": "s07_cue_age_source"
+      },
+      "config_sha256": "6de0524399cb766eb591cbda910528b9a2589a2c4ddb809bc79fcf184df010f6",
+      "seeds": {
+        "environment": 1710932029,
+        "cue": 4010116786,
+        "policy": 952261250,
+        "init": 3635912208
+      },
+      "first_exogenous": "8cdc3e0a1c420117a46b4c7a9f32343911cf9f86d6ef8a3d284afb098f235a09",
+      "initial": "443db807b0e76e3762e60e138d460365cffdaa03b6c2529b4827e5c9ea845c2c",
+      "final_fingerprint": "e23a54d784166b582c852d65fc64f8958798c9d5af2ad92b1a7dc815a0da9c28",
+      "final_sha256": "10795733a5b505d60a921029c61c102e1a33639e25fe2ea664a7637f2ddb82cd",
+      "successor": "72a785f16a889cb3a4cf93fea791389dd6cc30a5c73625ce3718ce954fb781c2",
+      "rollout": "69debb83fabc7fcb65482547e9c9ae9601432662d6ff6c28b45dd2addb38ce4a",
+      "artifacts_sha256": "bb9d0ff8d5aa738f5852baa555052d598429937972df3648ebda8cedff66e3e7",
+      "checkpoints_sha256": "3a806a178d8d6bd22abdf02255993032ce30c4ec10d9b6bf6133dc496dec4c0c",
+      "seconds": 96.97612170000048
+    }
+  ],
+  "gate_sha256": "cac8e6ba582776f44762a83ac4aab225f75f4d9c073c6a9eed04c486cc698ab8"
+}

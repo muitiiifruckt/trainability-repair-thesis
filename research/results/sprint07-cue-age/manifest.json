@@ -1,0 +1,19 @@
+{
+  "files": {
+    "calibration.json": "cac8e6ba582776f44762a83ac4aab225f75f4d9c073c6a9eed04c486cc698ab8",
+    "sources.json": "be1439a7f2d10df89a0018b8abec867f035fa8f010a1a7cf50bd25707d3af499",
+    "summary.json": "4a68d09460b5803344d093b34f457a630689bd7dec1d68755ab9d839b58daeda",
+    "dependency_manifest.json": "84d33f41e5117057f5054affdcf10254d9b4368999f1a2a1c36c8340be43c212"
+  },
+  "git_lf_files": {
+    "calibration.json": "4a7341f5eaff82efe1276e1eaa7eb13eeec0761aa92b80be4236b622352b7d0d",
+    "sources.json": "f3e3aca8324b35721015e6811c32c6076b967a7406244ab7149c5b4b3e4ca404",
+    "summary.json": "61a0074cf0335911b472754d93a9b740cc4d1dabb11dd561657dbe0cbb2db66e",
+    "dependency_manifest.json": "c32165b33d93cb5b095341643562d4fb7597d2bd02e5202b61298ccde5e43f5c"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_age_v1",
+  "source_replays": 12,
+  "successor_rollouts_recomputed": 12,
+  "evaluations_recomputed": 192,
+  "reward_labels_recomputed": 196608
+}
