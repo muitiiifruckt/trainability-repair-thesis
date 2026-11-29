@@ -1,0 +1,25 @@
+{
+  "files": {
+    "calibration.json": "bf40865e1e5f452511667c1921f7e5a603683da6f7b52588c592fa57e38e8bd5",
+    "dependency_manifest.json": "626983e9d0394bb9cfca556e0fc2a2d2e838577d6677b71a78d4581018db2684",
+    "head_swap_exploratory.json": "00129557a3b18748fbc9491f9e996b403a0cff6c37f242a1c024eda34cb71e20",
+    "original_skill_checks.json": "afb801db777d8fd5e0e4a878d6fdbd3b45fe7bc20491c161e12b26f0b991d2f4",
+    "rule.json": "4bc449d3328a5a9ed399ef529810d0e2e6149f6d9e3c48f6bf54e1b59655d4cc",
+    "summary.json": "2d3b7949f6266dffb37da3bc5f5a9d3fddfd3d76b90f645a6b8439d0741a206f"
+  },
+  "git_lf_files": {
+    "calibration.json": "6cd8438dead6278672b7a9c480f3104bc4db7e0515c8c6fca9314a672cf9e61e",
+    "dependency_manifest.json": "cf62df4b3fcde0a956daa805d840bcd0cb9f675ade05a352d9fb60e362dc4023",
+    "head_swap_exploratory.json": "6c2bff3f0822b2782917429af4b53d3c3350f3ebc8e4d291188f0cf73a9f86fc",
+    "original_skill_checks.json": "c352e22bdc6b7c1e8b00b22f461e24ace0d7c516dce0183d8bedfe01ea2cbbbe",
+    "rule.json": "953197edcbfd820af3f34d0dcbfe09e2dbdfdad78ec52911289fe8fbe2ac1fa9",
+    "summary.json": "77775da75f42a014b9589a1baa65345dcf41dfef8adfdf22a3ddfb506551df42"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_live_v1",
+  "raw_summary_sha256": "2d3b7949f6266dffb37da3bc5f5a9d3fddfd3d76b90f645a6b8439d0741a206f",
+  "last_updates_replayed": 60,
+  "successor_rollouts_verified": 60,
+  "raw_curves_recomputed": 60,
+  "pre_and_post_evaluations_recomputed": 120,
+  "equal_start_triplets": 12
+}
