@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "seed": 600,
+      "history": "native",
+      "deficits": {
+        "8": 0.019150778651237488,
+        "32": 0.038537390530109406
+      },
+      "startup": 0.01951882615685463,
+      "diagnostic": true,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 601,
+      "history": "native",
+      "deficits": {
+        "8": 0.019898608326911926,
+        "32": 0.008223310112953186
+      },
+      "startup": 0.005801275372505188,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 602,
+      "history": "native",
+      "deficits": {
+        "8": 0.025260861963033676,
+        "32": 0.005170900374650955
+      },
+      "startup": 0.01523415744304657,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 603,
+      "history": "native",
+      "deficits": {
+        "8": 0.034669965505599976,
+        "32": 0.02329161763191223
+      },
+      "startup": 0.004492547363042831,
+      "diagnostic": true,
+      "short": true,
+      "start": true
+    },
+    {
+      "seed": 604,
+      "history": "native",
+      "deficits": {
+        "8": 0.010422743856906891,
+        "32": 0.016748175024986267
+      },
+      "startup": -0.017640218138694763,
+      "diagnostic": false,
+      "short": false,
+      "start": true
+    },
+    {
+      "seed": 605,
+      "history": "native",
+      "deficits": {
+        "8": 0.025869954377412796,
+        "32": 0.010665811598300934
+      },
+      "startup": 0.024991583079099655,
+      "diagnostic": false,
+      "short": true,
+      "start": false
+    },
+    {
+      "seed": 600,
+      "history": "useful",
+      "deficits": {
+        "8": -0.00544188916683197,
+        "32": 0.008130501955747604
+      },
+      "startup": -0.7412988315336406,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 601,
+      "history": "useful",
+      "deficits": {
+        "8": -0.008876018226146698,
+        "32": 0.011187087744474411
+      },
+      "startup": -0.5515334717929363,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 602,
+      "history": "useful",
+      "deficits": {
+        "8": -0.003620695322751999,
+        "32": 0.003154989331960678
+      },
+      "startup": -0.7161768698624655,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 603,
+      "history": "useful",
+      "deficits": {
+        "8": 0.00131901353597641,
+        "32": 0.018790919333696365
+      },
+      "startup": -0.762370175041724,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 604,
+      "history": "useful",
+      "deficits": {
+        "8": -0.00203043594956398,
+        "32": 0.009785618633031845
+      },
+      "startup": -0.765415867761476,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    },
+    {
+      "seed": 605,
+      "history": "useful",
+      "deficits": {
+        "8": 0.0008225031197071075,
+        "32": 0.0033926181495189667
+      },
+      "startup": -0.7370897790387971,
+      "diagnostic": false,
+      "short": false,
+      "start": false
+    }
+  ],
+  "quotas": {
+    "native": 2,
+    "useful": 0
+  },
+  "prior_sha256": "70cf4afeaedfb2aff905de1b878c691fc4deb73344b469fe12c626ba7358f8d6"
+}

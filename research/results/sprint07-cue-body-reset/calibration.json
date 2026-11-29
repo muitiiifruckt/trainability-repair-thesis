@@ -1,0 +1,151 @@
+{
+  "identity": {
+    "files": {
+      "script": "b7b46a9294bcbbb6ba00ba859c7b5a0e30e5fb68cde7aa48ef5765a37e188134",
+      "protocol": "13f0aa1ff26af46c68dd460cd4a7ccf5761c3aee420f91b60b39667a67539e07",
+      "cross": "272b83186f34db84a633c1a1482b6f6f3fd8f962da783dbee92879b8307dfe81",
+      "live": "a5168582978ed2da7b0ec9e724298820cc82a003801ae36f087c64b726299d73",
+      "raw_metrics": "7d7e41eef237c06dc3f34052736ef41234c24cf5eb9e31391916a477cb6b0489",
+      "reversal": "823e5a75c65441c01b2d6bb18e4cabadbb181ba6866437728d0243ad2ae96420",
+      "source": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+      "cue": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+      "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+      "prior": "a83f543477fd8ff43899238f7e38cfc551db831e04ecf21cbab1e90eacfb16ff",
+      "source_archive": "adf81e64cbdb900eff5ca1571bc7014c664e9dd0aff173197fa4db1001e83b04"
+    },
+    "revision": {
+      "git_head": "e60500f09fa8a25946c6dc8e2c1f3c660a71724d",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "arms": [
+      "native",
+      "useful",
+      "reset"
+    ],
+    "seeds": [
+      600,
+      601,
+      602,
+      603,
+      604,
+      605
+    ],
+    "repeats": [
+      0,
+      1
+    ],
+    "tech": [
+      100,
+      101
+    ],
+    "steps": 32768,
+    "cal_steps": 16384,
+    "goal": "reversed",
+    "margin": 0.02
+  },
+  "passed": true,
+  "groups": {
+    "native": [
+      {
+        "seed": 100,
+        "on": 5.036407500010682,
+        "off": 4.812019900011364,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "on": 4.908284200006165,
+        "off": 4.892309299990302,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "on": 5.0064712000021245,
+        "off": 4.84101269999519,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "on": 4.732873200002359,
+        "off": 4.853091099997982,
+        "bit_equal": true
+      }
+    ],
+    "useful": [
+      {
+        "seed": 100,
+        "on": 5.295452899998054,
+        "off": 5.006999100005487,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "on": 5.0895619000075385,
+        "off": 4.996887499990407,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "on": 5.1676687999861315,
+        "off": 5.040527999983169,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "on": 5.043154700018931,
+        "off": 4.880533199990168,
+        "bit_equal": true
+      }
+    ],
+    "reset": [
+      {
+        "seed": 100,
+        "on": 5.033287699974608,
+        "off": 4.871915199997602,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "on": 4.987529699981678,
+        "off": 4.8592445999966,
+        "bit_equal": true
+      },
+      {
+        "seed": 100,
+        "on": 4.960444500000449,
+        "off": 4.960783100017579,
+        "bit_equal": true
+      },
+      {
+        "seed": 101,
+        "on": 5.0501619999995455,
+        "off": 4.76324209998711,
+        "bit_equal": true
+      }
+    ]
+  }
+}

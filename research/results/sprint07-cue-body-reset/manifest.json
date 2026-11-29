@@ -1,0 +1,60 @@
+{
+  "files": {
+    "summary.json": "1c24ce39a38475e38c0644b03f093daccd9312f37c06ee7d9bba9488447e3297",
+    "rules.json": "771da87f52e546c277ebf4b15199c1f0dce1bae5feafc5a718304bb1b47b3410",
+    "calibration.json": "7a1dca6cb6094601fcdda228030e8f2f80804d3f3fdfa0c3e1f4268ae7ee8ee7",
+    "calibration_first.json": "aa19691e76d3b0a36f01f0825bf914e096182210248a61929d4dfa22cce9773c",
+    "dependency_manifest.json": "193b606cddb570ee4882d0b015fb08f18d8ce637b9d2872a87b3e7eb26238db4"
+  },
+  "git_lf_files": {
+    "summary.json": "9cf4d793c9efca5e394db6feb4a638c70a68a01f88259a9cecfaab31a47e0dd6",
+    "rules.json": "902004222b964bf515c2a8b54e066d7beeb7f78e98fc63427c38274f92b62fb5",
+    "calibration.json": "ece1d2cd709dbfdb6c9716be8901a1b4546602d88fef0beee50a4b13d49d63de",
+    "calibration_first.json": "d7fa3d9900143a61a64980cea0e6b0a484c2f31f718b6dac942d2e4c2e0a81fc",
+    "dependency_manifest.json": "4bd727dda1f5337964d9de1434e287e9f0fc4c636eca35088c2947425b890a2b"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_body_reset_v1",
+  "branches": 36,
+  "matched_triples": 12,
+  "independently_replayed": 36,
+  "heldout_recomputed": 36,
+  "initial_correct_fraction": {
+    "mean": 0.16682942708333334,
+    "range": [
+      0.140625,
+      0.1953125
+    ]
+  },
+  "calibration_overhead": {
+    "native": {
+      "mean": 0.014825759121768395,
+      "median": 0.018721898910720514,
+      "pooled_mean": 0.024240281622268017,
+      "pooled_median": 0.022404361048693033
+    },
+    "useful": {
+      "mean": 0.03367517132238346,
+      "median": 0.02927207196541548,
+      "pooled_mean": 0.024664310889185165,
+      "pooled_median": 0.027864939795131938
+    },
+    "reset": {
+      "mean": 0.029922808055630412,
+      "median": 0.029761612693988915,
+      "pooled_mean": 0.018555128823871614,
+      "pooled_median": 0.029761612693988915
+    }
+  },
+  "retrospective_by_history": {
+    "native": {
+      "best_constant": "reset",
+      "diagnostic_minus_best": -0.088623046875,
+      "oracle_minus_best": 0.0
+    },
+    "useful": {
+      "best_constant": "reset",
+      "diagnostic_minus_best": -0.021166483561197918,
+      "oracle_minus_best": 0.0
+    }
+  }
+}
