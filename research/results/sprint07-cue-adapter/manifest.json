@@ -1,0 +1,23 @@
+{
+  "files": {
+    "calibration.json": "d88e2297c407c85ecb35859f7c306c1ae770847845905b1bd26eb7399e655ed1",
+    "dependency_manifest.json": "33e830e3bc306ba3769c0cb2f620f65593fb4d429b9286d56ac1e5eac22e81a0",
+    "rule.json": "4ed9e01cd3f4178b19b74c64ee9811b87f51db9791a1699ceb54b421ebbeb675",
+    "summary.json": "cf108a6c914823405a19ea01d6f43690f0f6b52c87531d9633af2cf7234b6414"
+  },
+  "git_lf_files": {
+    "calibration.json": "fed995b6d66355c7272f5a294e746b66091eb6a6267fc5ab7340756d115305cb",
+    "dependency_manifest.json": "0cabf481a168da757f7cfd53b0317e9e91ff99622a8611c17e9e5215baaa14f0",
+    "rule.json": "58c5d8f66642e72631e428f55161d81246311431087c4e1e6c3be4541e1d447d",
+    "summary.json": "a39f5eebfb28e9128c23c040e609bffcb9491b6366a8c200cb0691fadd1c6c33"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_adapter_v1",
+  "raw_summary_sha256": "cf108a6c914823405a19ea01d6f43690f0f6b52c87531d9633af2cf7234b6414",
+  "first_rollouts_matched": 12,
+  "final_updates_replayed": 12,
+  "successor_rollouts_verified": 12,
+  "old_rollouts_recomputed": 12,
+  "new_evaluations_recomputed": 12,
+  "frozen_snapshots_checked": 36,
+  "raw_curves_recomputed": 12
+}

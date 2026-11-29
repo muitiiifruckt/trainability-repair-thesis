@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "seed": 500,
+      "deficit": 0.019008148461580276,
+      "initial": 0.006209511309862137,
+      "diagnostic": "adapter",
+      "startup": "adapter"
+    },
+    {
+      "seed": 501,
+      "deficit": 0.010206814855337143,
+      "initial": 0.027110621333122253,
+      "diagnostic": "adapter",
+      "startup": "adapter"
+    },
+    {
+      "seed": 502,
+      "deficit": 0.0207134447991848,
+      "initial": -0.039751648902893066,
+      "diagnostic": "full",
+      "startup": "full"
+    },
+    {
+      "seed": 503,
+      "deficit": 0.042755696922540665,
+      "initial": -0.0016355868428945541,
+      "diagnostic": "full",
+      "startup": "full"
+    },
+    {
+      "seed": 504,
+      "deficit": 0.017751742154359818,
+      "initial": 0.015399323776364326,
+      "diagnostic": "adapter",
+      "startup": "adapter"
+    },
+    {
+      "seed": 505,
+      "deficit": 0.016242731362581253,
+      "initial": 0.011885568499565125,
+      "diagnostic": "adapter",
+      "startup": "adapter"
+    }
+  ],
+  "full_count": 2,
+  "archive_sha256": "4a68d09460b5803344d093b34f457a630689bd7dec1d68755ab9d839b58daeda"
+}
