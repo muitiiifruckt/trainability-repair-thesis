@@ -1,0 +1,101 @@
+{
+  "effect_scope": "exploratory",
+  "rows": [
+    {
+      "seed": 500,
+      "repeat": 0,
+      "first_update_mean_preclip_norm": {
+        "frozen": 7.645133435726166,
+        "trainable": 4.064921110868454
+      }
+    },
+    {
+      "seed": 501,
+      "repeat": 0,
+      "first_update_mean_preclip_norm": {
+        "frozen": 3.814846970140934,
+        "trainable": 3.091592825949192
+      }
+    },
+    {
+      "seed": 502,
+      "repeat": 0,
+      "first_update_mean_preclip_norm": {
+        "frozen": 5.016800433397293,
+        "trainable": 3.786917559802532
+      }
+    },
+    {
+      "seed": 503,
+      "repeat": 0,
+      "first_update_mean_preclip_norm": {
+        "frozen": 8.241007715463638,
+        "trainable": 4.048478677868843
+      }
+    },
+    {
+      "seed": 504,
+      "repeat": 0,
+      "first_update_mean_preclip_norm": {
+        "frozen": 8.139028072357178,
+        "trainable": 3.9600303135812283
+      }
+    },
+    {
+      "seed": 505,
+      "repeat": 0,
+      "first_update_mean_preclip_norm": {
+        "frozen": 6.026776820421219,
+        "trainable": 3.054447367787361
+      }
+    },
+    {
+      "seed": 500,
+      "repeat": 1,
+      "first_update_mean_preclip_norm": {
+        "frozen": 7.711116641759872,
+        "trainable": 4.63067040592432
+      }
+    },
+    {
+      "seed": 501,
+      "repeat": 1,
+      "first_update_mean_preclip_norm": {
+        "frozen": 5.809605285525322,
+        "trainable": 3.5818555429577827
+      }
+    },
+    {
+      "seed": 502,
+      "repeat": 1,
+      "first_update_mean_preclip_norm": {
+        "frozen": 5.168604865670204,
+        "trainable": 3.6646883115172386
+      }
+    },
+    {
+      "seed": 503,
+      "repeat": 1,
+      "first_update_mean_preclip_norm": {
+        "frozen": 10.156900107860565,
+        "trainable": 6.068409353494644
+      }
+    },
+    {
+      "seed": 504,
+      "repeat": 1,
+      "first_update_mean_preclip_norm": {
+        "frozen": 7.961823359131813,
+        "trainable": 3.898846797645092
+      }
+    },
+    {
+      "seed": 505,
+      "repeat": 1,
+      "first_update_mean_preclip_norm": {
+        "frozen": 6.427437663078308,
+        "trainable": 3.0796147733926773
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "files": {
+    "calibration.json": "4007574b533272fc0f9b22de85d79bfb523a2bec1a9ad1098ff34c0a383ec8e3",
+    "dependency_manifest.json": "d2038cf1a8724e2cd21f87502e4c33cfa04831768dc446d6b5cea130e9a2a164",
+    "first_update_diagnostics.json": "4363b5409dabc12fbb378203b07ec66f5b31ff721e16d4580c3402d04ff07d97",
+    "summary.json": "052e9c9d12031b9254b39d72f818b68020ea95bdc1fd03788f99ac2f986acc18"
+  },
+  "git_lf_files": {
+    "calibration.json": "8a2c5b84b1f082f0d24269fc657d376e63f27880fd0c65d62cc4b3437f7427c0",
+    "dependency_manifest.json": "8bd1ebc06eedd33708127f7e48f7e6909b679b6a503828be38eddf7ce0b0afcf",
+    "first_update_diagnostics.json": "3192106740b093ebd34af0a6d9ab0aee91b34070114cc46b38b3de4530af0283",
+    "summary.json": "5c2cefffcda43fc55e2e0dac883ee9e4156768af5fd3354dd60636f448fb4d9c"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_retention_v1",
+  "raw_summary_sha256": "052e9c9d12031b9254b39d72f818b68020ea95bdc1fd03788f99ac2f986acc18",
+  "first_rollouts_matched": 12,
+  "frozen_snapshots_checked": 36,
+  "final_updates_replayed": 12,
+  "successor_rollouts_verified": 12,
+  "evaluations_recomputed": 36,
+  "raw_curves_recomputed": 12
+}
