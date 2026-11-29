@@ -1,0 +1,694 @@
+{
+  "identity": {
+    "files": {
+      "script": "680a9a27cfb29bcfab18c014a00edc21295af31ec2af96c276ce3224aa615aeb",
+      "source": "c45b6209109f2cd7e48caaf652ea36dc8f22c150f8c22af2aefd0d68e78f2f9d",
+      "protocol": "cee670250645b702464e98182eb5d6f09d871c0329d84b70fea2b55eecc5b054",
+      "controls": "70646c471bfc05aad78409ecac1e99b96f377993a436cdc5d63b06d22f5360a3",
+      "pilot": "b7b46a9294bcbbb6ba00ba859c7b5a0e30e5fb68cde7aa48ef5765a37e188134",
+      "reversal": "823e5a75c65441c01b2d6bb18e4cabadbb181ba6866437728d0243ad2ae96420",
+      "age": "a72cedba824c5246bca83252d8d65cdd8717d9e32b24fafef3baa6b897a56673",
+      "environment": "0b9213f9c83f721923689e5ac0da55cc9dc389881fddd703da9109a3987aa2c9",
+      "targets": "bc723f693a9fcbbd795d4f8e7238e558630c52f4bd123137a4f0718d6c4f3787",
+      "fixed": "c2dc8193cc2343fa77e6756cf9a41d1b5271081e8418dda085210c1f2fbaca39",
+      "stream": "3f090d9d37164c2a312ad984f891ee3127c8feb54d9dc19f88e7547148daba63",
+      "sources": "93b95693b289fa09a49421ddfc778812e7dc7bcd28349b94038349f79457fcf3",
+      "source_manifest": "0894e9a8b4c2f2f14ab6f61b609f7f9988e0fa7ad62c0531b4677b464f68010b",
+      "pilot_manifest": "fa14226338ea16b455e403aa47edfe587f52a063db50d2569355a4e11673d1c3",
+      "pilot_retention": "ca2003edcb74275c2f4ea1192cd2850bb19fca53301e60f3cb9391f5ac4fe01a",
+      "pilot_cross": "a83f543477fd8ff43899238f7e38cfc551db831e04ecf21cbab1e90eacfb16ff"
+    },
+    "revision": {
+      "git_head": "e451bf362af2427bebc64967f72d392e29721406",
+      "dirty_causal_trainability": false,
+      "files": {
+        "causal_trainability/__init__.py": "6e0a3fb77552ecb4e4b2d0311c6a2d586d34ebf20ff88d6e7c3346d926e77a9b",
+        "causal_trainability/behavior_match.py": "7af5fcdca5f648e11cc09598456daadd915a95985001d43a32955848d40e162b",
+        "causal_trainability/common_batch.py": "cd3a2031aab4de5e14a52655864b37577da5483f6b5d64dd58a610f754b0ff35",
+        "causal_trainability/common_batch_v2.py": "97b9a9acbbb6b8272e6840d171f98a78b698a453f30a65ea0da3b68247d10a18",
+        "causal_trainability/deficit.py": "7c0e20eb930632d24e130e4e07378ff5405a66eba2b6f425f3aae5309dd2fc9c",
+        "causal_trainability/head_reset_factorial.py": "750d8bab88afef14d72a8355cb9bdeebf514da8bf1251c1d3e071c9c4213f239",
+        "causal_trainability/hybrids.py": "007618da90cccdd881a0327f97baced0424533ef5eb93e15de60643d656dd649",
+        "causal_trainability/lab.py": "a56db9fd4aa99c0af04a974921b048cea9a7c1af41afa117676a96c7443862dc",
+        "causal_trainability/pilot.py": "0784a855f462f999ef3f06be7a1a6cd0a4ef8a4b14b39f4ae502e44e171c8dc8",
+        "causal_trainability/ppo_minatar.py": "8ecf727dedb8454a3528509e73c7782bd71b988bc5a694420d2e0f770a3f85f4",
+        "causal_trainability/probe.py": "c3bb94866a9702694741d9ddf3a7fe32ffe288b6b9708e32ba90dfca722ee647",
+        "causal_trainability/probe_v3.py": "5673ab878406193b88f4a6c20f5e32ef0c48be2c9f3742a86e34bed662141b45",
+        "causal_trainability/sprint03_live.py": "28610c35ffd88cfef1fc1cbc50da5f7e326c7294e79b614390a3c4c9a7866e7f",
+        "causal_trainability/sprint04_calibration_v2.py": "0a03f50c1a3a49995a1e6b3045f6af9136ea29c4ddfb1eb04e261a6f27f4a78d",
+        "causal_trainability/sprint04_pilot.py": "13b2bc5e5cedf25c8c0e57e3ca3358265066163215cb68dd51eeeb0b0ab9da9a",
+        "causal_trainability/telemetry.py": "dbdc3416ef755dd265d3e00f109d2418de10f9b8a413161e6874ef4600e631c8",
+        "causal_trainability/two_state.py": "ed551a2030de479f9732376a7c871a55b42e9af7fe56e47ee78413bbcf784bb1",
+        "causal_trainability/two_state_v2.py": "419929eb57cadab9e70a27bbfb15a1cb5a996a674b933854475d4445e65b2f71"
+      },
+      "python": "3.13.12",
+      "torch": "2.12.1+cu126",
+      "numpy": "2.4.4",
+      "MinAtar": "1.0.15"
+    },
+    "seeds": [
+      700,
+      701,
+      702,
+      703,
+      704,
+      705
+    ],
+    "repeats": [
+      0,
+      1
+    ],
+    "histories": [
+      "native",
+      "useful"
+    ],
+    "floor": 0.85,
+    "ridge": 4.0,
+    "margin": 0.02,
+    "features": [
+      "startup",
+      "adam_body",
+      "gain8",
+      "deficit32",
+      "gain32"
+    ],
+    "goal": "reversed"
+  },
+  "train_cases": [
+    {
+      "seed": 600,
+      "history": "native",
+      "features": {
+        "startup": 0.01951882615685463,
+        "adam_body": 0.09969166753282274,
+        "gain8": 0.0912163108587265,
+        "deficit32": 0.038537390530109406,
+        "gain32": 0.056573621928691864
+      },
+      "score": {
+        "keep": 0.49853515625,
+        "reset": 0.0
+      },
+      "delta": -0.49853515625
+    },
+    {
+      "seed": 600,
+      "history": "useful",
+      "features": {
+        "startup": -0.7412988315336406,
+        "adam_body": 0.20707434091786386,
+        "gain8": 0.11580897867679596,
+        "deficit32": 0.008130501955747604,
+        "gain32": 0.08698051050305367
+      },
+      "score": {
+        "keep": 0.0,
+        "reset": 0.0
+      },
+      "delta": 0.0
+    },
+    {
+      "seed": 601,
+      "history": "native",
+      "features": {
+        "startup": 0.005801275372505188,
+        "adam_body": 0.13466059147705955,
+        "gain8": 0.06053968891501427,
+        "deficit32": 0.008223310112953186,
+        "gain32": 0.05372701212763786
+      },
+      "score": {
+        "keep": 0.4715118408203125,
+        "reset": 0.0
+      },
+      "delta": -0.4715118408203125
+    },
+    {
+      "seed": 601,
+      "history": "useful",
+      "features": {
+        "startup": -0.5515334717929363,
+        "adam_body": 0.14736348038837122,
+        "gain8": 0.08931431546807289,
+        "deficit32": 0.011187087744474411,
+        "gain32": 0.05076323449611664
+      },
+      "score": {
+        "keep": 0.0,
+        "reset": 0.0
+      },
+      "delta": 0.0
+    },
+    {
+      "seed": 602,
+      "history": "native",
+      "features": {
+        "startup": 0.01523415744304657,
+        "adam_body": 0.09781428956208267,
+        "gain8": 0.07537375390529633,
+        "deficit32": 0.005170900374650955,
+        "gain32": 0.05723252519965172
+      },
+      "score": {
+        "keep": 0.0,
+        "reset": 0.0
+      },
+      "delta": 0.0
+    },
+    {
+      "seed": 602,
+      "history": "useful",
+      "features": {
+        "startup": -0.7161768698624655,
+        "adam_body": 0.12536821238026014,
+        "gain8": 0.104255311191082,
+        "deficit32": 0.003154989331960678,
+        "gain32": 0.059248436242341995
+      },
+      "score": {
+        "keep": 0.576568603515625,
+        "reset": 0.6271820068359375
+      },
+      "delta": 0.0506134033203125
+    },
+    {
+      "seed": 603,
+      "history": "native",
+      "features": {
+        "startup": 0.004492547363042831,
+        "adam_body": 0.12856626458730985,
+        "gain8": 0.05063043162226677,
+        "deficit32": 0.02329161763191223,
+        "gain32": 0.06624404713511467
+      },
+      "score": {
+        "keep": 0.4926300048828125,
+        "reset": 0.0
+      },
+      "delta": -0.4926300048828125
+    },
+    {
+      "seed": 603,
+      "history": "useful",
+      "features": {
+        "startup": -0.762370175041724,
+        "adam_body": 0.1369595789701507,
+        "gain8": 0.08398138359189034,
+        "deficit32": 0.018790919333696365,
+        "gain32": 0.07074474543333054
+      },
+      "score": {
+        "keep": 0.6024169921875,
+        "reset": 0.6266937255859375
+      },
+      "delta": 0.0242767333984375
+    },
+    {
+      "seed": 604,
+      "history": "native",
+      "features": {
+        "startup": -0.017640218138694763,
+        "adam_body": 0.12090150496629382,
+        "gain8": 0.08088850975036621,
+        "deficit32": 0.016748175024986267,
+        "gain32": 0.06346910819411278
+      },
+      "score": {
+        "keep": 0.4752349853515625,
+        "reset": 0.0
+      },
+      "delta": -0.4752349853515625
+    },
+    {
+      "seed": 604,
+      "history": "useful",
+      "features": {
+        "startup": -0.765415867761476,
+        "adam_body": 0.21462873705765542,
+        "gain8": 0.09334168955683708,
+        "deficit32": 0.009785618633031845,
+        "gain32": 0.0704316645860672
+      },
+      "score": {
+        "keep": 0.60028076171875,
+        "reset": 0.60723876953125
+      },
+      "delta": 0.0069580078125
+    },
+    {
+      "seed": 605,
+      "history": "native",
+      "features": {
+        "startup": 0.024991583079099655,
+        "adam_body": 0.11408641824092658,
+        "gain8": 0.08251257613301277,
+        "deficit32": 0.010665811598300934,
+        "gain32": 0.0562720000743866
+      },
+      "score": {
+        "keep": 0.5170135498046875,
+        "reset": 0.0
+      },
+      "delta": -0.5170135498046875
+    },
+    {
+      "seed": 605,
+      "history": "useful",
+      "features": {
+        "startup": -0.7370897790387971,
+        "adam_body": 0.09594435199049267,
+        "gain8": 0.10756002739071846,
+        "deficit32": 0.0033926181495189667,
+        "gain32": 0.06354519352316856
+      },
+      "score": {
+        "keep": 0.6162567138671875,
+        "reset": 0.0
+      },
+      "delta": -0.6162567138671875
+    }
+  ],
+  "models": {
+    "cheap": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406
+      },
+      "coefficient": {
+        "startup": 0.024899625520059622,
+        "adam_body": 0.053712191109452606,
+        "gain8": -0.0173751145256983
+      }
+    },
+    "diagnostic": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "deficit32": 0.01710620087881883
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "deficit32": 0.009073622524738312
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "deficit32": 0.008794469144084043
+      },
+      "coefficient": {
+        "startup": 0.02515723919928938,
+        "adam_body": 0.0542190127099554,
+        "gain8": -0.0172555290746589,
+        "deficit32": -0.019904659109716432
+      }
+    },
+    "same_horizon": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "gain32": 0.05891971910993258
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "gain32": 0.0669522974640131
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "gain32": 0.008550485896046168
+      },
+      "coefficient": {
+        "startup": 0.02474275775440036,
+        "adam_body": 0.05384300311154291,
+        "gain8": -0.017332146757529553,
+        "gain32": -0.0003570290660383374
+      }
+    },
+    "diagnostic_matched": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "deficit32": 0.01710620087881883,
+          "gain32": 0.05891971910993258
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "deficit32": 0.009073622524738312,
+          "gain32": 0.0669522974640131
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "deficit32": 0.008794469144084043,
+        "gain32": 0.008550485896046168
+      },
+      "coefficient": {
+        "startup": 0.026480431773820284,
+        "adam_body": 0.05312664762266501,
+        "gain8": -0.01761505547994655,
+        "deficit32": -0.02020930491193792,
+        "gain32": 0.0030025958353944457
+      }
+    }
+  },
+  "cases": [
+    {
+      "seed": 700,
+      "history": "native",
+      "features": {
+        "startup": -0.0029900167137384415,
+        "adam_body": 0.118697271469394,
+        "gain8": 0.08328544721007347,
+        "deficit32": 0.011842474341392517,
+        "gain32": 0.06461867317557335
+      },
+      "forecast": {
+        "cheap": -0.4235728710623836,
+        "diagnostic": -0.4115793394169623,
+        "same_horizon": -0.42373138729342325,
+        "diagnostic_matched": -0.41006266216521764
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 700,
+      "history": "useful",
+      "features": {
+        "startup": -0.7218514975393191,
+        "adam_body": 0.14409094842165587,
+        "gain8": 0.10602231696248055,
+        "deficit32": 0.007156074047088623,
+        "gain32": 0.06930507346987724
+      },
+      "forecast": {
+        "cheap": -0.12090229112181192,
+        "diagnostic": -0.11670860243312892,
+        "same_horizon": -0.12099140586218944,
+        "diagnostic_matched": -0.11589496665394641
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 701,
+      "history": "native",
+      "features": {
+        "startup": -0.0049702078104019165,
+        "adam_body": 0.1711726722804967,
+        "gain8": 0.06254229694604874,
+        "deficit32": 0.01428932324051857,
+        "gain32": 0.06985895708203316
+      },
+      "forecast": {
+        "cheap": -0.30710588498893654,
+        "diagnostic": -0.30002223518427085,
+        "same_horizon": -0.30733282178703103,
+        "diagnostic_matched": -0.2980052915035647
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 701,
+      "history": "useful",
+      "features": {
+        "startup": -0.7316337300981104,
+        "adam_body": 0.14556840763231738,
+        "gain8": 0.10060493275523186,
+        "deficit32": 0.013034150004386902,
+        "gain32": 0.07111413031816483
+      },
+      "forecast": {
+        "cheap": -0.11547586761683087,
+        "diagnostic": -0.12466184574630344,
+        "same_horizon": -0.1156241293596984,
+        "diagnostic_matched": -0.12355556591711724
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 702,
+      "history": "native",
+      "features": {
+        "startup": -0.020739108324050903,
+        "adam_body": 0.11296985463121861,
+        "gain8": 0.06943583488464355,
+        "deficit32": 0.01173923909664154,
+        "gain32": 0.06086307391524315
+      },
+      "forecast": {
+        "cheap": -0.42234026105664263,
+        "diagnostic": -0.41042283969214466,
+        "same_horizon": -0.4223605968863542,
+        "diagnostic_matched": -0.41006941729992175
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 702,
+      "history": "useful",
+      "features": {
+        "startup": -0.28609713166952133,
+        "adam_body": 0.16026836564846256,
+        "gain8": 0.09385482221841812,
+        "deficit32": 0.0029638968408107758,
+        "gain32": 0.06963841617107391
+      },
+      "forecast": {
+        "cheap": 0.12777627669092712,
+        "diagnostic": 0.1437150979336157,
+        "same_horizon": 0.12640980819610725,
+        "diagnostic_matched": 0.15545097440700717
+      },
+      "actions": {
+        "cheap": "reset",
+        "diagnostic": "reset",
+        "same_horizon": "reset",
+        "diagnostic_matched": "reset",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 703,
+      "history": "native",
+      "features": {
+        "startup": -0.029641078785061836,
+        "adam_body": 0.13821652060357986,
+        "gain8": 0.0638653114438057,
+        "deficit32": 0.02561159059405327,
+        "gain32": 0.06315866112709045
+      },
+      "forecast": {
+        "cheap": -0.3761588728163411,
+        "diagnostic": -0.3953332218830221,
+        "same_horizon": -0.37616406715596507,
+        "diagnostic_matched": -0.3955830059812977
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 703,
+      "history": "useful",
+      "features": {
+        "startup": -0.7699536533618812,
+        "adam_body": 0.16861490927234085,
+        "gain8": 0.10002822428941727,
+        "deficit32": 0.020507723093032837,
+        "gain32": 0.06826252862811089
+      },
+      "forecast": {
+        "cheap": -0.09374701924539688,
+        "diagnostic": -0.1196724551403705,
+        "same_horizon": -0.09357015034217094,
+        "diagnostic_matched": -0.1215567086989589
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 704,
+      "history": "native",
+      "features": {
+        "startup": -0.03980769030749798,
+        "adam_body": 0.13545538527421577,
+        "gain8": 0.0749695897102356,
+        "deficit32": 0.026864636689424515,
+        "gain32": 0.05734260380268097
+      },
+      "forecast": {
+        "cheap": -0.4010096604036546,
+        "diagnostic": -0.42300727081237616,
+        "same_horizon": -0.40071517187500655,
+        "diagnostic_matched": -0.42582058293524044
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 704,
+      "history": "useful",
+      "features": {
+        "startup": -0.7698144087171386,
+        "adam_body": 0.1956769501771836,
+        "gain8": 0.08880991116166115,
+        "deficit32": 0.015715472400188446,
+        "gain32": 0.06849176809191704
+      },
+      "forecast": {
+        "cheap": -0.032416151304619785,
+        "diagnostic": -0.04717063398789691,
+        "same_horizon": -0.03217651616981566,
+        "diagnostic_matched": -0.04941177404043462
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 705,
+      "history": "native",
+      "features": {
+        "startup": 0.007786314934492111,
+        "adam_body": 0.11488332143953396,
+        "gain8": 0.07295850291848183,
+        "deficit32": 0.03409705311059952,
+        "gain32": 0.05748485401272774
+      },
+      "forecast": {
+        "cheap": -0.4106159753291671,
+        "diagnostic": -0.4490987116547193,
+        "same_horizon": -0.4105596150269212,
+        "diagnostic_matched": -0.45016168679453733
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    },
+    {
+      "seed": 705,
+      "history": "useful",
+      "features": {
+        "startup": -0.763704478593354,
+        "adam_body": 0.17465654641639397,
+        "gain8": 0.09997770562767982,
+        "deficit32": 0.010794311761856079,
+        "gain32": 0.08078759536147118
+      },
+      "forecast": {
+        "cheap": -0.08054451149516503,
+        "diagnostic": -0.0843593305174719,
+        "same_horizon": -0.08088443772044136,
+        "diagnostic_matched": -0.08155895544377205
+      },
+      "actions": {
+        "cheap": "keep",
+        "diagnostic": "keep",
+        "same_horizon": "keep",
+        "diagnostic_matched": "keep",
+        "history_only": "keep"
+      }
+    }
+  ],
+  "disagreements": 0,
+  "same_horizon_disagreements": 0,
+  "probe_sha256": "c135432d5c59fc46ae5b62419897b9bded4587ae5d10caf80edd8d7a351af375"
+}

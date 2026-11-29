@@ -1,0 +1,223 @@
+{
+  "files": {
+    "summary.json": "173b98d724ddd88a8c3de4936b63b4804f2caed8045be9bdfd8d9dcf89f412bc",
+    "decisions_before_live.json": "7a5fd0a71ad238816ff0a95b4f4bdbfdb6a58a79141d4dc4f6eac1edd2a4dbe2",
+    "probes.json": "c135432d5c59fc46ae5b62419897b9bded4587ae5d10caf80edd8d7a351af375",
+    "probe_dependency_manifest.json": "6652c05c1cdc27ff9b1a7500f31d7541d78b5f3c2bf44b77abbe65dad1677e3e",
+    "live_dependency_manifest.json": "797994444a87c38c5053106059ffbfff38a5ed2cd8929005fcdd9eccf1ba77ab",
+    "probe_calibration.json": "02170a49b89e8344d2d40e2ad922ecb8ead379c816702de9c2a3d5fd2dd3c5a5",
+    "live_calibration.json": "ad10107383d0819ce681533c7e2fac1b68626ce379eb3396c68ff305a0834aae",
+    "source_manifest.json": "0894e9a8b4c2f2f14ab6f61b609f7f9988e0fa7ad62c0531b4677b464f68010b",
+    "sources.json": "93b95693b289fa09a49421ddfc778812e7dc7bcd28349b94038349f79457fcf3"
+  },
+  "git_lf_files": {
+    "summary.json": "c5a8eb88a4c612fa450f0c3d85874bf1cb3087675920e9d29172d97734121047",
+    "decisions_before_live.json": "bcbf1c3e97229a0a415151f3b9cc9e1b2e8fe517a511fcf046f99be6a904e38b",
+    "probes.json": "a6c857146f98f5e01f700dfd9f41eea30d71090786bcf83e292b05f8175e2d33",
+    "probe_dependency_manifest.json": "cabb63a8f8a40f87e5cd83ed8959fc04e01813ac45ed2b50d9fcd790569c6144",
+    "live_dependency_manifest.json": "2a680836d3de01c38cabf142e4eae4d39c40fdef57aec7410575f1d41ee1e409",
+    "probe_calibration.json": "15b5de74d88b30f00f3842206e6a76e26206a10b3ed8652bc1c3cf3882919b70",
+    "live_calibration.json": "e6bff47d4ef971e6d029666fa321c65a4d1b8730edbb2c21557c8d5e5a3372eb",
+    "source_manifest.json": "68e5ffa7524da0048a5bc8309974863d5c8d5292a8c8710e1a92ad0635dc4502",
+    "sources.json": "5610ec24a18bffe67b37c2df26e8309a190e339c828ce36fcc800d49cc013a7e"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_retention_holdout_v1",
+  "checked_seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705
+  ],
+  "live_replays": 36,
+  "source_replays": 12,
+  "probe_snapshot_evaluations": 144,
+  "old_evaluations": 72,
+  "overhead": {
+    "probe": {
+      "mean": 0.04660086507498354,
+      "median": 0.03440451439397829
+    },
+    "live": {
+      "native": {
+        "mean": 0.0037053725364954437,
+        "median": -0.010987409380691926
+      },
+      "useful": {
+        "mean": 0.043693242230005536,
+        "median": 0.029085197967698484
+      },
+      "reset": {
+        "mean": 0.033730323152848546,
+        "median": 0.027862707494636374
+      }
+    }
+  },
+  "replication": {
+    "native": {
+      "fixed_data_deficit": {
+        "mean": 0.020740719512104988,
+        "ci95": [
+          0.010879984963188835,
+          0.03060145406102114
+        ],
+        "positive": 6
+      },
+      "live_reset_minus_keep": {
+        "mean": 0.12810262044270834,
+        "ci95": [
+          0.11038061891506037,
+          0.1458246219703563
+        ],
+        "positive": 6
+      },
+      "old_keep_minus_reset": {
+        "mean": 0.028676350911458332,
+        "ci95": [
+          0.023137324449406003,
+          0.03421537737351066
+        ],
+        "positive": 6
+      },
+      "eligibility": {
+        "keep": 6,
+        "reset": 0
+      }
+    },
+    "useful": {
+      "fixed_data_deficit": {
+        "mean": 0.011695271357893944,
+        "ci95": [
+          0.005170737311116398,
+          0.01821980540467149
+        ],
+        "positive": 6
+      },
+      "live_reset_minus_keep": {
+        "mean": 0.0459136962890625,
+        "ci95": [
+          0.02231893693915999,
+          0.06950845563896502
+        ],
+        "positive": 6
+      },
+      "old_keep_minus_reset": {
+        "mean": -0.084564208984375,
+        "ci95": [
+          -0.2598294400484391,
+          0.09070102207968911
+        ],
+        "positive": 2
+      },
+      "eligibility": {
+        "keep": 2,
+        "reset": 4
+      }
+    }
+  },
+  "interaction": {
+    "fixed_data_deficit_native_minus_useful": {
+      "mean": 0.009045448154211044,
+      "ci95": [
+        0.0008760823575837129,
+        0.017214813950838376
+      ],
+      "positive": 6
+    },
+    "reset_gain_native_minus_useful": {
+      "mean": 0.08218892415364583,
+      "ci95": [
+        0.04635272492483766,
+        0.118025123382454
+      ],
+      "positive": 6
+    }
+  },
+  "oracle_gaps": [
+    {
+      "seed": 700,
+      "history": "native",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 701,
+      "history": "native",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 702,
+      "history": "native",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 703,
+      "history": "native",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 704,
+      "history": "native",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 705,
+      "history": "native",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 700,
+      "history": "useful",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    },
+    {
+      "seed": 701,
+      "history": "useful",
+      "assigned": "keep",
+      "best": "reset",
+      "improvement": 0.63116455078125
+    },
+    {
+      "seed": 702,
+      "history": "useful",
+      "assigned": "reset",
+      "best": "reset",
+      "improvement": 0.0
+    },
+    {
+      "seed": 703,
+      "history": "useful",
+      "assigned": "keep",
+      "best": "reset",
+      "improvement": 0.6347808837890625
+    },
+    {
+      "seed": 704,
+      "history": "useful",
+      "assigned": "keep",
+      "best": "reset",
+      "improvement": 0.01092529296875
+    },
+    {
+      "seed": 705,
+      "history": "useful",
+      "assigned": "keep",
+      "best": "keep",
+      "improvement": 0.0
+    }
+  ]
+}

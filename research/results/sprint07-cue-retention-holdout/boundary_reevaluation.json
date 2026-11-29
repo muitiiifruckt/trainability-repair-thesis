@@ -1,0 +1,466 @@
+{
+  "exploratory": true,
+  "rows": [
+    {
+      "seed": 701,
+      "repeat": 0,
+      "results": [
+        {
+          "seed_values": {
+            "eval_env": 4069530957,
+            "eval_cue": 1930597415,
+            "eval_policy": 298957790
+          },
+          "values": {
+            "source": {
+              "rate": 0.8956298828125,
+              "score": 14.218074656188605,
+              "traj": "3e3d83b665e53c40427b2b7ba1161a157632732e69cd73adaa71e95b1b4206a4"
+            },
+            "keep": {
+              "rate": 0.6871337890625,
+              "score": 4.506024096385542,
+              "traj": "b1c1930a0bf9c515ecc5a823cf23ee046962fd207f5051ea5d328b5ff84e05c5"
+            },
+            "reset": {
+              "rate": 0.5787353515625,
+              "score": 3.7169811320754715,
+              "traj": "58f410cec25c0f79d65b0c5363aa214dfb492fe1c41c51421160fa8429e33241"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 1358534356,
+            "eval_cue": 2600508796,
+            "eval_policy": 2781650386
+          },
+          "values": {
+            "source": {
+              "rate": 0.905029296875,
+              "score": 15.071868583162217,
+              "traj": "ba32eb61c454fdf7f5506ecdd0985464abaec4e1c3c6b92c76cca862e6bc49b3"
+            },
+            "keep": {
+              "rate": 0.697265625,
+              "score": 4.56661316211878,
+              "traj": "935d6d5916d29ff8512827a33ed1e483cd1c8d8affd08a59af2b8fec63bbf3ff"
+            },
+            "reset": {
+              "rate": 0.5823974609375,
+              "score": 3.7335423197492164,
+              "traj": "dae48d5ee70316ac81e8084c6f8ea18bc81ce5aba67a4b78c1cb67584f6b6c19"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 4145848198,
+            "eval_cue": 3918727720,
+            "eval_policy": 267737276
+          },
+          "values": {
+            "source": {
+              "rate": 0.899169921875,
+              "score": 14.930041152263374,
+              "traj": "e64f28c73f3c058a8cb87fdf55cd0687bbb27ae4373589ddd2d739b7b2f8dd56"
+            },
+            "keep": {
+              "rate": 0.6884765625,
+              "score": 4.506004803843075,
+              "traj": "ec62af8e3672c341140da8d4a9a8b637fcaff50ed90009117dc0c3634e0a6eb8"
+            },
+            "reset": {
+              "rate": 0.5797119140625,
+              "score": 3.754163362410785,
+              "traj": "7e7e1cca7f7942522fd6412f70e980eccfdaa855053e3315473d167ad761060a"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 2811513815,
+            "eval_cue": 3875972707,
+            "eval_policy": 3868351140
+          },
+          "values": {
+            "source": {
+              "rate": 0.9031982421875,
+              "score": 15.362683438155136,
+              "traj": "97300ba2c6bd566ad4d5e2789fbbc0fead53e9f902305fe40f4bb531c6c5b1a0"
+            },
+            "keep": {
+              "rate": 0.6781005859375,
+              "score": 4.454545454545454,
+              "traj": "a1de377fb720c9a9c63f67fee09acab7ad70c443c74e25ee7dfd67615c77ee28"
+            },
+            "reset": {
+              "rate": 0.573974609375,
+              "score": 3.7003154574132493,
+              "traj": "098023e0e9008520c7cd98ba485ec10af22987239085a34437a669f4a6a1f3e1"
+            }
+          }
+        }
+      ],
+      "checkpoint_sha256": {
+        "keep": "c66d0f324605978f8f8ffe3e3aa161892232192d9440f057eee7f9a583fc0322",
+        "reset": "589c6b9efcd529e5a4bacd8c158f00fd900a9b7671580b9b7ea341127d796d03"
+      }
+    },
+    {
+      "seed": 701,
+      "repeat": 1,
+      "results": [
+        {
+          "seed_values": {
+            "eval_env": 3161931328,
+            "eval_cue": 2290864870,
+            "eval_policy": 1834391540
+          },
+          "values": {
+            "source": {
+              "rate": 0.902099609375,
+              "score": 15.289583333333333,
+              "traj": "bdd56245b741b9188c3a76f3759fa5316832564e731853a474ee413a781721c0"
+            },
+            "keep": {
+              "rate": 0.7186279296875,
+              "score": 4.916247906197655,
+              "traj": "4d7d2ab061e135f4785e4ba9e907a7ad57923c94a8540401d57d72b4bcc96e89"
+            },
+            "reset": {
+              "rate": 0.968505859375,
+              "score": 8.534276387377584,
+              "traj": "1924dd1981335930e8dfd0600ebfde9543ec229779c4b0632709fae10a2d89e6"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 4149454895,
+            "eval_cue": 1549449094,
+            "eval_policy": 2941894447
+          },
+          "values": {
+            "source": {
+              "rate": 0.9090576171875,
+              "score": 15.125256673511293,
+              "traj": "dcecb0b0a1108047815e5ef620878521282d81f1b7aeafb4ec5a7807259da89d"
+            },
+            "keep": {
+              "rate": 0.721923828125,
+              "score": 4.938023450586265,
+              "traj": "1ee495c2c87550493a4bd2b697479e6d0a28621ee0d3a5d3701e33c589e09838"
+            },
+            "reset": {
+              "rate": 0.96435546875,
+              "score": 8.724330357142858,
+              "traj": "16bdd67c1cb00495a29c91d8b73c138471820cbdb0ff5b83cebed869b0601c9d"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 3881852532,
+            "eval_cue": 2762368188,
+            "eval_policy": 640939017
+          },
+          "values": {
+            "source": {
+              "rate": 0.9029541015625,
+              "score": 14.761044176706827,
+              "traj": "878790d8a9b4640137d7cba4a213694c4c326af78ea59391f7da91de8a6afddd"
+            },
+            "keep": {
+              "rate": 0.7200927734375,
+              "score": 4.856079404466501,
+              "traj": "7a72fcbda762d442752163c598c49b3f4acdfe24937f3e8f100428dc12420acd"
+            },
+            "reset": {
+              "rate": 0.9678955078125,
+              "score": 8.891891891891891,
+              "traj": "872d47108a8b11a5370db43e643df0797ca9e4a526a25a1c9f554764134ae58a"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 3852204238,
+            "eval_cue": 3856702083,
+            "eval_policy": 3562438888
+          },
+          "values": {
+            "source": {
+              "rate": 0.9061279296875,
+              "score": 15.59235668789809,
+              "traj": "ccc74a0f884996556ded5f568862451a40a79a53aa0d38428b1d3eee09bdb7aa"
+            },
+            "keep": {
+              "rate": 0.7113037109375,
+              "score": 4.882996632996633,
+              "traj": "6aa50da4f7ca7a8643c02e25f21cbc84bba604238b829e9d3da7bdd5c90cf4df"
+            },
+            "reset": {
+              "rate": 0.965087890625,
+              "score": 8.954545454545455,
+              "traj": "c92167a784baff75a1a25335c3e43e9da8c2c55583ecca8f6b4d0ed05491b04f"
+            }
+          }
+        }
+      ],
+      "checkpoint_sha256": {
+        "keep": "9365b4bcd5378cceb9e4c4494d2ed71195889a3c62479c24d467cad9c7fa1459",
+        "reset": "11c3bac99b05a33bb900f5357d5a903a92aeed6510b2614416804d701cbd989c"
+      }
+    },
+    {
+      "seed": 703,
+      "repeat": 0,
+      "results": [
+        {
+          "seed_values": {
+            "eval_env": 882023839,
+            "eval_cue": 2415591113,
+            "eval_policy": 3341181338
+          },
+          "values": {
+            "source": {
+              "rate": 0.91357421875,
+              "score": 11.870607028753994,
+              "traj": "5d55fba6ccbd80a61d2bea367189c0ccbdfd9a1920c5c23febb17f77d817b6bf"
+            },
+            "keep": {
+              "rate": 0.6064453125,
+              "score": 3.816782140107775,
+              "traj": "d51e13896dd42e50d152726d83933367837b46e60b86b532f7f5f1bfc8c62b3a"
+            },
+            "reset": {
+              "rate": 0.787841796875,
+              "score": 6.839532412327311,
+              "traj": "3d7a963aa4199eb5c5a6cdd84c291d2748eb5635b2ff73cc39ab9e91c2f2e1f2"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 2050100423,
+            "eval_cue": 1699189354,
+            "eval_policy": 2274295952
+          },
+          "values": {
+            "source": {
+              "rate": 0.915771484375,
+              "score": 11.92776886035313,
+              "traj": "70523a2a3045701c4670be0e7f416c57a52887f1cd67c96414515cf6a045ceff"
+            },
+            "keep": {
+              "rate": 0.612060546875,
+              "score": 3.826319816373374,
+              "traj": "7f8a202db994a064c1d7ffe3210298d125fbfd5d4a7114db8495a57270f2fed7"
+            },
+            "reset": {
+              "rate": 0.795654296875,
+              "score": 6.795811518324608,
+              "traj": "df89db29fabbff2337fd98a6411e92b9f818ec93e93cb59d3e16a0d3ae11b008"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 3931787966,
+            "eval_cue": 3091074442,
+            "eval_policy": 3176125294
+          },
+          "values": {
+            "source": {
+              "rate": 0.9100341796875,
+              "score": 11.089955022488756,
+              "traj": "1eb46b4e8092c32742b6cff5d921450847000012929d4fd6e78e97fcd7ae5253"
+            },
+            "keep": {
+              "rate": 0.6080322265625,
+              "score": 3.810727969348659,
+              "traj": "8b6d86716f023df68cda972886d358fbdaa59c972469cb900cf03cb8fc934a27"
+            },
+            "reset": {
+              "rate": 0.7845458984375,
+              "score": 6.70261780104712,
+              "traj": "0a5871e0c948e4a210161f78a4e1c72a3d7018feaa3c2fa1490d1b87b5aadb8e"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 2874625357,
+            "eval_cue": 1116273355,
+            "eval_policy": 1489021820
+          },
+          "values": {
+            "source": {
+              "rate": 0.9114990234375,
+              "score": 11.546875,
+              "traj": "68b32daec7c32ee7d15dad54f8ea2dd6f657812bba06641b40ebcf307719091b"
+            },
+            "keep": {
+              "rate": 0.60986328125,
+              "score": 3.8785992217898833,
+              "traj": "552f59e7f900948f44c31ea2e0bcddfc0251ee4ca1a031d0b251d1974a2e9aa6"
+            },
+            "reset": {
+              "rate": 0.7857666015625,
+              "score": 6.931891891891892,
+              "traj": "0080fbd372895add960f5a7d897cd9e700a0b496dce8d471faac0fa84122d685"
+            }
+          }
+        }
+      ],
+      "checkpoint_sha256": {
+        "keep": "02c04f778a1c7c8ce9e6c76eb694e3d37a7debd26ab5aef0299ca56498346dda",
+        "reset": "1ee3c24ecce9210255fbb001022260bbb7c6e1ac1021ecd5a96430690c90940c"
+      }
+    },
+    {
+      "seed": 703,
+      "repeat": 1,
+      "results": [
+        {
+          "seed_values": {
+            "eval_env": 2036639684,
+            "eval_cue": 189280363,
+            "eval_policy": 3337536242
+          },
+          "values": {
+            "source": {
+              "rate": 0.919921875,
+              "score": 12.063311688311689,
+              "traj": "85c1419d7e3e9834fbc83300613c8e4843a1bee2660b0508906a55e301da9f10"
+            },
+            "keep": {
+              "rate": 0.6536865234375,
+              "score": 4.225832012678288,
+              "traj": "01955db6de311f266c4a0f36bb61fc8e880b25027c259d90542f221de2b0d3b5"
+            },
+            "reset": {
+              "rate": 0.782958984375,
+              "score": 6.7645811240721105,
+              "traj": "d8657c260924d2546c510e9b32649d1f3712746cdf1a0e68e36016f57b024d3d"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 3994486749,
+            "eval_cue": 618943889,
+            "eval_policy": 1890386867
+          },
+          "values": {
+            "source": {
+              "rate": 0.912109375,
+              "score": 12.211920529801324,
+              "traj": "d2dabfc3c24ac5c0df3c83a82dc9a463c99ba221fc367f4f86ffaa99deaf04cf"
+            },
+            "keep": {
+              "rate": 0.6446533203125,
+              "score": 4.171428571428572,
+              "traj": "bf7cf615fce0cd7cc9f946a31b03056526d7f8bd1146bf9ae27f37ed4e0d6670"
+            },
+            "reset": {
+              "rate": 0.78515625,
+              "score": 6.657676348547718,
+              "traj": "c9f351cb30e60438500731d32aa32da315fc7a06ec189ee6fc0f95850ef9781b"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 2602393630,
+            "eval_cue": 1741976192,
+            "eval_policy": 2057376313
+          },
+          "values": {
+            "source": {
+              "rate": 0.9224853515625,
+              "score": 12.955017301038062,
+              "traj": "63600fd990d028790669a0e80e7cf19c5fba9995f097cdff0fca8c9924e7fd25"
+            },
+            "keep": {
+              "rate": 0.6573486328125,
+              "score": 4.259904912836767,
+              "traj": "dfff2beb9894371fab8a1e8a96e5cb0f2779c9c2a79c7ccc5cd8effd57c217a2"
+            },
+            "reset": {
+              "rate": 0.7904052734375,
+              "score": 6.621788283658788,
+              "traj": "60e10f4504a813f4f440186692915f3fc3868da6e778b27cb30229296837241c"
+            }
+          }
+        },
+        {
+          "seed_values": {
+            "eval_env": 3254596011,
+            "eval_cue": 1078550051,
+            "eval_policy": 1366778307
+          },
+          "values": {
+            "source": {
+              "rate": 0.9193115234375,
+              "score": 11.408256880733944,
+              "traj": "fe048ed93e6191f0eb6b14aa469d713ff4ef06488e3d8705777c201b85d6ee1b"
+            },
+            "keep": {
+              "rate": 0.658935546875,
+              "score": 4.342741935483871,
+              "traj": "09fb01cc69d85d46afcca1e52ea9d59c9c5a1db70e5379dd7ab50fe4843fdab0"
+            },
+            "reset": {
+              "rate": 0.7867431640625,
+              "score": 6.668393782383419,
+              "traj": "ecae29da049415275c9bbadb1cd2daf7ebcd1d1ffb13a876f193587eefeefcd5"
+            }
+          }
+        }
+      ],
+      "checkpoint_sha256": {
+        "keep": "52a7fd5d404818c99d052f9025adc2e77eae9014ba610757c2c9f22ab52980c1",
+        "reset": "eef3d296b9575f3c63f64cf5a45aa3790f0878dd7a3176d9299e8c0e3d11a829"
+      }
+    }
+  ],
+  "relative_retention": {
+    "701": {
+      "repeats": [
+        {
+          "keep": 0.7635180918823689,
+          "reset": 0.6424651036725844
+        },
+        {
+          "keep": 0.7933034359510402,
+          "reset": 1.0678423306470648
+        }
+      ],
+      "combined": {
+        "keep": 0.7784462508238554,
+        "reset": 0.8556605208456559
+      }
+    },
+    "703": {
+      "repeats": [
+        {
+          "keep": 0.6673465293566938,
+          "reset": 0.8638491373545539
+        },
+        {
+          "keep": 0.7116892610313663,
+          "reset": 0.8561270600744285
+        }
+      ],
+      "combined": {
+        "keep": 0.6895873608426105,
+        "reset": 0.8599760015998933
+      }
+    }
+  },
+  "live_summary_sha256": "173b98d724ddd88a8c3de4936b63b4804f2caed8045be9bdfd8d9dcf89f412bc",
+  "script_sha256": "beaca25e0c72920c8e2757a1cee6f64b886594095332500fb7e17b73b1b051b6",
+  "evaluations": 48
+}
