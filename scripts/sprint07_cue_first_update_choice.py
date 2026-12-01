@@ -3,10 +3,9 @@
 import argparse
 import json
 import math
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from itertools import combinations
-from statistics import mean, stdev
+from statistics import mean, median, stdev
 from time import perf_counter
 
 import torch
@@ -19,7 +18,7 @@ hold,pilot=inputs.holdout,inputs.holdout.pilot
 age,cue,runner=inputs.age,inputs.cue,inputs.runner
 read,digest,atomic_json,fingerprint=inputs.read,inputs.digest,inputs.atomic_json,inputs.fingerprint
 ROOT=age.ROOT
-OUT=ROOT/"runs/causal-trainability/sprint07_cue_first_update_choice_v2"
+OUT=ROOT/"runs/causal-trainability/sprint07_cue_first_update_choice_v3"
 PROTOCOL=ROOT/"notes/sprint07_cue_first_update_choice.md"
 PUBLISH=ROOT/"research/results/sprint07-cue-retention-holdout"
 ARMS,HISTORIES,REPEATS,TECH=pilot.ARMS,pilot.HISTORIES,pilot.REPEATS,pilot.TECH
@@ -236,18 +235,27 @@ def run(job,seed,repeat,logging,technical):
     return result
 
 
-def calibrate(pool):
+def passes(samples):
+    if len(samples)!=8 or not all(q["bit_equal"] for q in samples):
+        return False
+    cost=[q["on"]/q["off"]-1 for q in samples]
+    return max(mean(cost),median(cost))<=.05
+
+
+def calibrate():
     root=OUT/"calibration"
     attempt=root/f"attempt_{len(list(root.glob('attempt_*'))):03d}"
-    age.launch(pool,[(attempt/"warm"/f"s{s}",s,0,i==0,True) for i,s in enumerate(TECH)],run)
+    age.worker(0,[(attempt/"warm"/f"s{s}",s,0,i==0,True) for i,s in enumerate(TECH)],run)
     samples=[]
-    for r in REPEATS:
-        flags=(not r,bool(r))
-        a,b=(age.launch(pool,[(attempt/f"r{r}"/phase/f"s{s}",s,r,on,True) for s,on in zip(TECH,mask,strict=True)],run)
-             for phase,mask in (("a",flags),("b",flags[::-1])))
-        fields=("first_rollout","arms","heldout_sha256","old_references")
-        samples.extend(age.timing(x,y,fields) for x,y in zip(a,b,strict=True))
-    passed=age.passes(samples)
+    fields=("first_rollout","arms","heldout_sha256","old_references")
+    for block in (0,1):
+        for r in REPEATS:
+            for i,s in enumerate(TECH):
+                first=(i+r+block)%2==0
+                path=attempt/f"block{block}/r{r}/s{s}"
+                a,b=age.worker(0,[(path/p,s,r,on,True) for p,on in (("a",first),("b",not first))],run)
+                samples.append(age.timing(a,b,fields))
+    passed=passes(samples)
     atomic_json(root/"summary.json",dict(identity=contract(),samples=samples,attempt=attempt.name,passed=passed))
     print("CALIBRATION",passed,flush=True)
     return passed
@@ -319,19 +327,18 @@ def main():
     if not path.exists():
         atomic_json(path,contract())
     assert read(path)==contract()
-    with ProcessPoolExecutor(max_workers=2,initializer=runner.worker_init) as pool:
-        if args.phase=="calibrate":
-            if not calibrate(pool):
-                raise SystemExit(1)
-            return
-        gate_path=OUT/"calibration/summary.json"
-        gate=read(gate_path)
-        assert gate["identity"]==contract() and gate["passed"] and age.passes(gate["samples"])
-        jobs=[(OUT/"science"/f"s{s}/r{r}",s,r,True,False) for s in (*pilot.SEEDS,*hold.SEEDS) for r in REPEATS]
-        rows=age.launch(pool,jobs,run)
-        result=summarize(rows)
-        atomic_json(OUT/"summary.json",dict(identity=contract(),gate_sha256=digest(gate_path),rows=rows,**result))
-        print("FIRST_UPDATE_CHOICE",json.dumps({k:result[k] for k in ("scores","contrasts","disagreements","retention_rank_tau","nominated")}),flush=True)
+    if args.phase=="calibrate":
+        if not calibrate():
+            raise SystemExit(1)
+        return
+    gate_path=OUT/"calibration/summary.json"
+    gate=read(gate_path)
+    assert gate["identity"]==contract() and gate["passed"] and passes(gate["samples"])
+    jobs=[(OUT/"science"/f"s{s}/r{r}",s,r,True,False) for s in (*pilot.SEEDS,*hold.SEEDS) for r in REPEATS]
+    rows=age.worker(0,jobs,run)
+    result=summarize(rows)
+    atomic_json(OUT/"summary.json",dict(identity=contract(),gate_sha256=digest(gate_path),rows=rows,**result))
+    print("FIRST_UPDATE_CHOICE",json.dumps({k:result[k] for k in ("scores","contrasts","disagreements","retention_rank_tau","nominated")}),flush=True)
 
 
 if __name__=="__main__":
