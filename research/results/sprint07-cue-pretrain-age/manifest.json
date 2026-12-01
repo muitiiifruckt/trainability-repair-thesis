@@ -1,0 +1,57 @@
+{
+  "files": {
+    "summary.json": "d689a4bfe1c8cc79ff1ed3ea79ee66eeee38924689de1641ce33d1791bd9d104",
+    "dependency_manifest.json": "3a7dcb688e90798594e1b9772922e52b18fd6b8cd4544a6b1a8f4a4d688c586a",
+    "calibration.json": "9d8e136552ef8a0a4ba196574a3bab4d8c76acc2372dc72e8e8e36f26b0f4217"
+  },
+  "git_lf_files": {
+    "summary.json": "c410d2a1197f024bc16ab0c61ae2c5afd761a40dab3cf5f1159b33303b3a5a94",
+    "dependency_manifest.json": "30431f3ab1ef92e79b3e0dd29cb8cb15f47df05d3b15528ec6f620f1db4f15b9",
+    "calibration.json": "54897c50a458c01c48e51d29fe3822711d50548342ecd96a8c4ac24aa42aeddb"
+  },
+  "blocks": 24,
+  "midpoint_cells": 48,
+  "snapshot_evaluations_recomputed": 192,
+  "calibration_overhead": {
+    "mean": 0.007190394964202457,
+    "median": 0.013033289111887503
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_pretrain_age_v1",
+  "exploratory_within_prehistory": {
+    "metric": "end trainability deficit versus reset-minus-keep unconstrained new AUC",
+    "sources_sha256": {
+      "research\\results\\sprint07-cue-body-reset\\summary.json": "1c24ce39a38475e38c0644b03f093daccd9312f37c06ee7d9bba9488447e3297",
+      "research\\results\\sprint07-cue-retention-holdout\\summary.json": "173b98d724ddd88a8c3de4936b63b4804f2caed8045be9bdfd8d9dcf89f412bc"
+    },
+    "cohorts": {
+      "600": {
+        "native": {
+          "n": 6,
+          "kendall_tau": -0.06666666666666667,
+          "positive_pairs": 7,
+          "negative_pairs": 8
+        },
+        "useful": {
+          "n": 6,
+          "kendall_tau": 0.06666666666666667,
+          "positive_pairs": 8,
+          "negative_pairs": 7
+        }
+      },
+      "700": {
+        "native": {
+          "n": 6,
+          "kendall_tau": 0.2,
+          "positive_pairs": 9,
+          "negative_pairs": 6
+        },
+        "useful": {
+          "n": 6,
+          "kendall_tau": -0.3333333333333333,
+          "positive_pairs": 5,
+          "negative_pairs": 10
+        }
+      }
+    }
+  }
+}
