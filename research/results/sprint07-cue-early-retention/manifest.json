@@ -1,0 +1,27 @@
+{
+  "files": {
+    "summary.json": "bb1112eaae8dd23b81bce91c6391f9a89e9669a0745fed93e0e3100b99551748",
+    "dependency_manifest.json": "5f14daabd30e86e71d24522368ae5909374d25f22f908cf20ab24f77b3219816"
+  },
+  "git_lf_files": {
+    "summary.json": "cc4b8ee0011931cd723014915e3c6f10ac0d2a0e835e68485cd1cda78fc410e1",
+    "dependency_manifest.json": "d2b7b9ae3d49a9e451c71df0221dafa597c18ec77b0857514975d6c644c47f58"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_early_retention_v1",
+  "verified_snapshot_hashes": 72,
+  "evaluations": 264,
+  "reproduced_evaluations": 44,
+  "changed_decisions_in_repeats": {
+    "frozen_full": 0,
+    "frozen_half": 0,
+    "switch": 5,
+    "both_halves": 4
+  },
+  "successful_retention_in_repeats": {
+    "frozen_full": 16,
+    "frozen_half": 14,
+    "switch": 14,
+    "both_halves": 14
+  },
+  "threshold_flips_same_stream_from_midpoint": 11
+}
