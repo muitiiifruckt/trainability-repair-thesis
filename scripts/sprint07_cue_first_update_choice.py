@@ -12,14 +12,14 @@ from time import perf_counter
 import torch
 
 from causal_trainability import hybrids
-from causal_trainability.telemetry import Telemetry, TelemetryStore, code_revision, config_hash, record_artifact
+from causal_trainability.telemetry import Telemetry, TelemetryStore, _Writer, code_revision, config_hash, record_artifact
 from scripts import sprint07_cue_pretrain_age as inputs
 
 hold,pilot=inputs.holdout,inputs.holdout.pilot
 age,cue,runner=inputs.age,inputs.cue,inputs.runner
 read,digest,atomic_json,fingerprint=inputs.read,inputs.digest,inputs.atomic_json,inputs.fingerprint
 ROOT=age.ROOT
-OUT=ROOT/"runs/causal-trainability/sprint07_cue_first_update_choice_v1"
+OUT=ROOT/"runs/causal-trainability/sprint07_cue_first_update_choice_v2"
 PROTOCOL=ROOT/"notes/sprint07_cue_first_update_choice.md"
 PUBLISH=ROOT/"research/results/sprint07-cue-retention-holdout"
 ARMS,HISTORIES,REPEATS,TECH=pilot.ARMS,pilot.HISTORIES,pilot.REPEATS,pilot.TECH
@@ -50,6 +50,29 @@ def contract():
                technical=PUBLISH/"live_calibration.json",pilot_retention=hold.probe.PILOT/"old_head_compatibility.json")
     return dict(files={k:digest(v) for k,v in files.items()},revision=code_revision(),cohorts={k:list(v) for k,v in inputs.COHORTS.items()},
                 repeats=list(REPEATS),arms=list(ARMS),features=list(KEYS),floor=FLOOR)
+
+
+class ProbeTelemetryStore(TelemetryStore):
+    """Reuse the verified campaign revision and share immutable anchor tensors."""
+
+    def __init__(self, folder, revision):
+        self.root,self.name=folder,"first_update"
+        (folder/"telemetry").mkdir(parents=True,exist_ok=True)
+        self.path="telemetry/first_update.jsonl"
+        self.writer=_Writer(folder/self.path)
+        self.writer.start()
+        self.snapshots={}
+        (folder/"revision.json").write_text(json.dumps(revision,indent=2),encoding="utf-8")
+
+    def snapshot(self, run_id, update, model, optimizer):
+        super().snapshot(run_id,update,model,optimizer)
+        if update:
+            old=self.snapshots[f"{run_id}_u0"]["model"]
+            new=self.snapshots[f"{run_id}_u{update}"]["model"]
+            for key,tensor in old.items():
+                if key.startswith("anchor."):
+                    assert torch.equal(new[key],tensor)
+                    new[key]=tensor
 
 
 def branch(seed,repeat,arm,technical):
@@ -150,6 +173,7 @@ def verify(folder,result,heldout,refs):
 
 
 def run(job,seed,repeat,logging,technical):
+    identity=contract()
     refs=old_references(seed,technical)
     prior,theta0,batches,_,_=inputs.inputs(seed,repeat,technical)
     heldout=batches[-1]
@@ -170,7 +194,7 @@ def run(job,seed,repeat,logging,technical):
     rng=torch.get_rng_state().clone()
     clock=perf_counter()
     teachers={h:teacher(ref) for h,ref in refs.items()}
-    store=TelemetryStore(folder,"first_update") if logging else None
+    store=ProbeTelemetryStore(folder,identity["revision"]) if logging else None
     scored={}
     for a,(checkpoint,row,sha) in rows.items():
         cfg=row["config"]
@@ -203,7 +227,7 @@ def run(job,seed,repeat,logging,technical):
     assert torch.equal(torch.get_rng_state(),rng)
     assert len({v["rng"] for v in scored.values()})==1
     assert len({v["before"]["new_interaction"] for v in scored.values()})==1
-    result=dict(**expected,arms=scored,seconds=seconds,identity=contract(),first_rollout=reference["first_rollout"],
+    result=dict(**expected,arms=scored,seconds=seconds,identity=identity,first_rollout=reference["first_rollout"],
                 index_sha256=digest(folder/"artifacts.jsonl") if logging else None)
     verify(folder,result,heldout,refs)
     atomic_json(folder/"result.json",result)
