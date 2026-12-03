@@ -1,0 +1,45 @@
+{
+  "files": {
+    "summary.json": "0e9423017722657564a70db2a23bb5ccea736bdb03526c08bf9c5cd8915f8df8",
+    "calibration.json": "ea6a13275031e7da209f840779c87888f3b8681bddf985de22a44e6480c282bf",
+    "dependency_manifest.json": "cc132cc58a4c4dc30dd32e3da91a33fe33f01cf3b658c0a58cfc291f9fc8d7f4",
+    "calibration_v1_first.json": "5beec36199a3bc8ce43fad631050a987e346ee51f4368098ab239effa021cef4",
+    "calibration_v1_repeat.json": "7ea2439eb2356d89c953e767f7e222b6cfdd9024bd86311f62c1dd93c468ecbd",
+    "calibration_v2.json": "a7956740356c4892cfe6e558c045bbb77ea3ba163ac932ee5ba5e72013d2ef9b",
+    "ablation.json": "695223b2cba8bd6d07e7ead815e16be5c8775b28b79639aa881495caa8704732"
+  },
+  "git_lf_files": {
+    "summary.json": "b2869ca8d9bdf61ba58cd09a3dfe7966ffdc27f8ce008694ad5f8f3c4727bb3b",
+    "calibration.json": "df303a921f7ee2cd46868c7d3bf5d05272d100c07d2b1c4f65a8319bd2badb97",
+    "dependency_manifest.json": "587fe004bc76f6d95525d24eb938dc80be543286d5500d152f0233a8ed595372",
+    "calibration_v1_first.json": "bddcf81a6aac6036feb32362d2409170ca18c8adce98cabdafb1023825cc48a3",
+    "calibration_v1_repeat.json": "9504d5edd09b6ce68291bea8046be383573a597f2d9e26e25c6e7fcaa3dc7c3a",
+    "calibration_v2.json": "29c744f66dff9fd7b0f0481a67393ff85466d64a4036f6b85f8673b1dd9bb83a",
+    "ablation.json": "24ef4363f8617d60751c3a871acd44151cb17fb79d393a3f73c8abe41ca3f705"
+  },
+  "run_root": "runs/causal-trainability/sprint07_cue_first_update_choice_v3",
+  "blocks": 24,
+  "validated_snapshot_endpoints": 144,
+  "independent_fit_seeds": [
+    600,
+    601,
+    602,
+    603,
+    604,
+    605
+  ],
+  "scored_seeds": [
+    700,
+    701,
+    702,
+    703,
+    704,
+    705
+  ],
+  "overhead": {
+    "mean": -0.019713476359101978,
+    "median": 0.0033085020825738276
+  },
+  "technical_states_equal_to_v1": 8,
+  "ablation_script_sha256": "ebee859b768a62762da7e9955b2f3a90059ddae13265e6a483178e81f6d14655"
+}

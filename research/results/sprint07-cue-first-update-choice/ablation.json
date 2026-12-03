@@ -1,0 +1,794 @@
+{
+  "exploratory": true,
+  "inputs_sha256": {
+    "sprint07-cue-first-update-choice": "0e9423017722657564a70db2a23bb5ccea736bdb03526c08bf9c5cd8915f8df8",
+    "sprint07-cue-retention-holdout": "173b98d724ddd88a8c3de4936b63b4804f2caed8045be9bdfd8d9dcf89f412bc",
+    "sprint07-cue-early-retention": "bb1112eaae8dd23b81bce91c6391f9a89e9669a0745fed93e0e3100b99551748"
+  },
+  "models": {
+    "start_kl": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "gain32": 0.05891971910993258,
+          "kl_before": 0.3981640470159269
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "gain32": 0.0669522974640131,
+          "kl_before": 0.5734329222407502
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "gain32": 0.008550485896046168,
+        "kl_before": 0.08586892682347151
+      },
+      "coefficient": {
+        "startup": 0.04754142245275701,
+        "adam_body": 0.061343097854483816,
+        "gain8": -0.018051453045290135,
+        "gain32": 0.012920946328064075,
+        "kl_before": -0.07533950620659693
+      }
+    },
+    "after_kl": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "gain32": 0.05891971910993258,
+          "kl_after": 0.49890492010082776
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "gain32": 0.0669522974640131,
+          "kl_after": 0.6477441706244814
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "gain32": 0.008550485896046168,
+        "kl_after": 0.273489732601295
+      },
+      "coefficient": {
+        "startup": 0.03338520078197109,
+        "adam_body": 0.04343410130999484,
+        "gain8": 0.005982633215414716,
+        "gain32": 0.03265112850421285,
+        "kl_after": -0.07708343178614631
+      }
+    },
+    "initial_and_after_kl": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "gain32": 0.05891971910993258,
+          "kl_before": 0.3981640470159269,
+          "kl_after": 0.49890492010082776
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "gain32": 0.0669522974640131,
+          "kl_before": 0.5734329222407502,
+          "kl_after": 0.6477441706244814
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "gain32": 0.008550485896046168,
+        "kl_before": 0.08586892682347151,
+        "kl_after": 0.273489732601295
+      },
+      "coefficient": {
+        "startup": 0.045781085962123894,
+        "adam_body": 0.053033063949110934,
+        "gain8": -0.004235510017842723,
+        "gain32": 0.028215602248661167,
+        "kl_before": -0.05286141226171754,
+        "kl_after": -0.04496878822894402
+      }
+    },
+    "duplicate_start_kl": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "gain32": 0.05891971910993258,
+          "kl_before": 0.3981640470159269,
+          "kl_before_copy": 0.3981640470159269
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "gain32": 0.0669522974640131,
+          "kl_before": 0.5734329222407502,
+          "kl_before_copy": 0.5734329222407502
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "gain32": 0.008550485896046168,
+        "kl_before": 0.08586892682347151,
+        "kl_before_copy": 0.08586892682347151
+      },
+      "coefficient": {
+        "startup": 0.05114874165195233,
+        "adam_body": 0.06252980050220268,
+        "gain8": -0.018165265297729973,
+        "gain32": 0.015021854262774881,
+        "kl_before": -0.04363005057669703,
+        "kl_before_copy": -0.04363005057669701
+      }
+    },
+    "keep_gain": {
+      "center": {
+        "native": {
+          "startup": 0.008733028545975685,
+          "adam_body": 0.11595345606108254,
+          "gain8": 0.07352687853078048,
+          "gain32": 0.05891971910993258,
+          "keep_gain": 0.008610034361481667
+        },
+        "useful": {
+          "startup": -0.7123141658385066,
+          "adam_body": 0.15455645028413234,
+          "gain8": 0.09904361764589946,
+          "gain32": 0.0669522974640131,
+          "keep_gain": 0.04359682835638523
+        }
+      },
+      "response": {
+        "native": -0.4091542561848958,
+        "useful": -0.08906809488932292
+      },
+      "scale": {
+        "startup": 0.05306423184853328,
+        "adam_body": 0.03181458322464318,
+        "gain8": 0.012513287038321406,
+        "gain32": 0.008550485896046168,
+        "keep_gain": 0.0038615195198786686
+      },
+      "coefficient": {
+        "startup": 0.03775311727866024,
+        "adam_body": 0.023610044109200885,
+        "gain8": -0.019828971833164857,
+        "gain32": -0.012491300683389083,
+        "keep_gain": -0.0690532100272779
+      }
+    }
+  },
+  "cases": [
+    {
+      "seed": 700,
+      "history": "native",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.510467529296875,
+        "reset": 0.6261444091796875
+      },
+      "original": {
+        "keep": 0.9610866372980911,
+        "reset": 0.5323054331864905
+      },
+      "alternate": {
+        "keep": 0.9574780058651027,
+        "reset": 0.5513196480938416
+      }
+    },
+    {
+      "seed": 700,
+      "history": "useful",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.5666961669921875,
+        "reset": 0.6261444091796875
+      },
+      "original": {
+        "keep": 0.7937690484253301,
+        "reset": 0.6608872333220454
+      },
+      "alternate": {
+        "keep": 0.7987949360232889,
+        "reset": 0.6650869947870828
+      }
+    },
+    {
+      "seed": 701,
+      "history": "native",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.47308349609375,
+        "reset": 0.63116455078125
+      },
+      "original": {
+        "keep": 0.9310344827586207,
+        "reset": 0.6360968451944241
+      },
+      "alternate": {
+        "keep": 0.9332844574780058,
+        "reset": 0.6458944281524927
+      }
+    },
+    {
+      "seed": 701,
+      "history": "useful",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "reset",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.60516357421875,
+        "reset": 0.63116455078125
+      },
+      "original": {
+        "keep": 0.7870989530563999,
+        "reset": 0.8585612968591692
+      },
+      "alternate": {
+        "keep": 0.7809710576142819,
+        "reset": 0.8569110089261563
+      }
+    },
+    {
+      "seed": 702,
+      "history": "native",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.52655029296875,
+        "reset": 0.6381683349609375
+      },
+      "original": {
+        "keep": 0.9108327192336035,
+        "reset": 0.5615327929255711
+      },
+      "alternate": {
+        "keep": 0.9065489330389993,
+        "reset": 0.5548197203826343
+      }
+    },
+    {
+      "seed": 702,
+      "history": "useful",
+      "options": {
+        "base": "reset",
+        "risk": "reset",
+        "diagnostic": "reset",
+        "frozen": "reset",
+        "keep": "keep",
+        "start_kl": "reset",
+        "after_kl": "reset",
+        "initial_and_after_kl": "reset",
+        "duplicate_start_kl": "reset",
+        "keep_gain": "reset"
+      },
+      "auc": {
+        "keep": 0.5738067626953125,
+        "reset": 0.6381683349609375
+      },
+      "original": {
+        "keep": 0.45285651984300046,
+        "reset": 0.9691234191016136
+      },
+      "alternate": {
+        "keep": 0.4366819797174309,
+        "reset": 0.9584814076449684
+      }
+    },
+    {
+      "seed": 703,
+      "history": "native",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.4997711181640625,
+        "reset": 0.6347808837890625
+      },
+      "original": {
+        "keep": 0.9479940564635958,
+        "reset": 0.5653789004457652
+      },
+      "alternate": {
+        "keep": 0.9510385756676558,
+        "reset": 0.5741839762611276
+      }
+    },
+    {
+      "seed": 703,
+      "history": "useful",
+      "options": {
+        "base": "keep",
+        "risk": "reset",
+        "diagnostic": "reset",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.56964111328125,
+        "reset": 0.6347808837890625
+      },
+      "original": {
+        "keep": 0.6877782946766797,
+        "reset": 0.8592410447265235
+      },
+      "alternate": {
+        "keep": 0.6871866853819932,
+        "reset": 0.8592340084218969
+      }
+    },
+    {
+      "seed": 704,
+      "history": "native",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.50848388671875,
+        "reset": 0.6358795166015625
+      },
+      "original": {
+        "keep": 0.8856932153392331,
+        "reset": 0.6342182890855457
+      },
+      "alternate": {
+        "keep": 0.8772961058045555,
+        "reset": 0.639235855988244
+      }
+    },
+    {
+      "seed": 704,
+      "history": "useful",
+      "options": {
+        "base": "keep",
+        "risk": "reset",
+        "diagnostic": "reset",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "reset",
+        "after_kl": "keep",
+        "initial_and_after_kl": "reset",
+        "duplicate_start_kl": "reset",
+        "keep_gain": "reset"
+      },
+      "auc": {
+        "keep": 0.6249542236328125,
+        "reset": 0.6358795166015625
+      },
+      "original": {
+        "keep": 0.9633033677713673,
+        "reset": 1.0550784918824634
+      },
+      "alternate": {
+        "keep": 0.9585794844253491,
+        "reset": 1.0585392051557465
+      }
+    },
+    {
+      "seed": 705,
+      "history": "native",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.5132904052734375,
+        "reset": 0.634124755859375
+      },
+      "original": {
+        "keep": 0.9183222958057395,
+        "reset": 0.5481972038263428
+      },
+      "alternate": {
+        "keep": 0.9219440353460973,
+        "reset": 0.5500736377025037
+      }
+    },
+    {
+      "seed": 705,
+      "history": "useful",
+      "options": {
+        "base": "keep",
+        "risk": "keep",
+        "diagnostic": "keep",
+        "frozen": "keep",
+        "keep": "keep",
+        "start_kl": "keep",
+        "after_kl": "keep",
+        "initial_and_after_kl": "keep",
+        "duplicate_start_kl": "keep",
+        "keep_gain": "keep"
+      },
+      "auc": {
+        "keep": 0.5845184326171875,
+        "reset": 0.634124755859375
+      },
+      "original": {
+        "keep": 0.8796907285209625,
+        "reset": 0.8363660601213091
+      },
+      "alternate": {
+        "keep": 0.8725163355114015,
+        "reset": 0.8315108681157488
+      }
+    }
+  ],
+  "scores": {
+    "original": {
+      "0.8": {
+        "base": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "risk": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "diagnostic": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "frozen": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "keep": {
+          "score": 0.35342661539713544,
+          "eligible": 8
+        },
+        "start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "after_kl": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "initial_and_after_kl": {
+          "score": 0.4601147969563802,
+          "eligible": 10
+        },
+        "duplicate_start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "keep_gain": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        }
+      },
+      "0.85": {
+        "base": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "risk": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "diagnostic": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "frozen": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "keep": {
+          "score": 0.35342661539713544,
+          "eligible": 8
+        },
+        "start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "after_kl": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "initial_and_after_kl": {
+          "score": 0.4601147969563802,
+          "eligible": 10
+        },
+        "duplicate_start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "keep_gain": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        }
+      },
+      "0.9": {
+        "base": {
+          "score": 0.31552378336588544,
+          "eligible": 7
+        },
+        "risk": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "diagnostic": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "frozen": {
+          "score": 0.31552378336588544,
+          "eligible": 7
+        },
+        "keep": {
+          "score": 0.2623430887858073,
+          "eligible": 6
+        },
+        "start_kl": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "after_kl": {
+          "score": 0.31552378336588544,
+          "eligible": 7
+        },
+        "initial_and_after_kl": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "duplicate_start_kl": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "keep_gain": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        }
+      }
+    },
+    "alternate": {
+      "0.8": {
+        "base": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "risk": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "diagnostic": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "frozen": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "keep": {
+          "score": 0.35342661539713544,
+          "eligible": 8
+        },
+        "start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "after_kl": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "initial_and_after_kl": {
+          "score": 0.4601147969563802,
+          "eligible": 10
+        },
+        "duplicate_start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "keep_gain": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        }
+      },
+      "0.85": {
+        "base": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "risk": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "diagnostic": {
+          "score": 0.46041615804036456,
+          "eligible": 10
+        },
+        "frozen": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "keep": {
+          "score": 0.35342661539713544,
+          "eligible": 8
+        },
+        "start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "after_kl": {
+          "score": 0.40660730997721356,
+          "eligible": 9
+        },
+        "initial_and_after_kl": {
+          "score": 0.4601147969563802,
+          "eligible": 10
+        },
+        "duplicate_start_kl": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        },
+        "keep_gain": {
+          "score": 0.4075177510579427,
+          "eligible": 9
+        }
+      },
+      "0.9": {
+        "base": {
+          "score": 0.31552378336588544,
+          "eligible": 7
+        },
+        "risk": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "diagnostic": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "frozen": {
+          "score": 0.31552378336588544,
+          "eligible": 7
+        },
+        "keep": {
+          "score": 0.2623430887858073,
+          "eligible": 6
+        },
+        "start_kl": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "after_kl": {
+          "score": 0.31552378336588544,
+          "eligible": 7
+        },
+        "initial_and_after_kl": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "duplicate_start_kl": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        },
+        "keep_gain": {
+          "score": 0.31643422444661456,
+          "eligible": 7
+        }
+      }
+    }
+  }
+}
